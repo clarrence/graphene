@@ -2878,8 +2878,9 @@ final class GridView extends View {
             want(0L);
         }
         stroke.setAlpha(255);
-        if (gzSel < 0 || gzSel != namedTarget || n - captureAt >= 10400L)
-            drawSkyLabels(g, n, zz, x, y, ax, ay, markerRadius);
+        // Every name used to vanish for 10 s while a named star showed its big name (Laurie: flicker "destroys the illusion").
+        // Now only that one star's small name gives way to its big one; the rest of the sky keeps its names.
+        drawSkyLabels(g, n, zz, x, y, ax, ay, markerRadius);
         if (gazeMessage.length() > 0) {
             float fade = 1f - soft((n - gazeMessageAt - 6200f) / 1000f);
             if (fade > 0f) {
@@ -3051,7 +3052,8 @@ final class GridView extends View {
                 candidate.y += 0.45f * (float) Math.sin(phase * 0.83f + 1.7f);
             }
             candidate.altitude = sun ? 90f : !up && friend.gazing() && on ? 1f : gzAlt[body];
-            candidate.visible = (on || destination) && (body < 24 || sun && destination);
+            candidate.visible = (on || destination) && (body < 24 || sun && destination)
+                    && !(body == gzSel && gzSel == namedTarget && !flying(n) && n - captureAt < 10400L);
             candidate.pinned = destination;
             candidate.famous = body < 24;
             int star = starOf(body);
