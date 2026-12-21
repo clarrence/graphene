@@ -1135,6 +1135,9 @@ final class GridView extends View {
             removeCallbacks(heldOk);
             if (thrustAt >= 0L) {
                 long n = SystemClock.uptimeMillis(), heldMs = Math.max(0L, n - thrustAt);
+                // The key's own times, not when we got round to it: with the screen busy drawing (just after a speed press) a
+                // quick tap was handled late, measured as a hold, and did nothing (tester, 21 Dec 2026).
+                if (e != null && e.getDownTime() > 0L) heldMs = Math.max(0L, e.getEventTime() - e.getDownTime());
                 if (friend.gazing()) {
                     advanceFlight(n);
                     thrustAt = -1L;
@@ -5019,6 +5022,8 @@ final class GridView extends View {
         }
         if (key == KeyEvent.KEYCODE_MENU) {
             if (friend.gazing()) { if (e.getRepeatCount() == 0) gazeEarth(SystemClock.uptimeMillis()); return true; }
+            // Menu on the Earth goes back to the stars: there was no way back but Back, Up, Up, OK (tester, 21 Dec 2026).
+            if (gazed && friend.on() && friend.word > 0 && starry()) { if (e.getRepeatCount() == 0) gaze(SystemClock.uptimeMillis()); return true; }
             if (person >= 0) { leave(); readSky(); invalidate(); return true; }
             // On the people screen Menu opens the life panel, the slide-over (Laurie, 19 Dec 2026: "get it back to what it used to do").
             // It used to act as OK, which she found wrong. Menu again, or Back, closes it (handled above).
