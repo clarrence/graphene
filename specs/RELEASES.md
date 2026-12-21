@@ -774,3 +774,10 @@ Laurie lost the comet at 333 % and asked for joystick control and better ways to
 - 046c (built 20:05, NOT on the stick: the tester has it): the sky keeps its names while a named star shows its big name. All names used to vanish for about 10 s then (`flightControls` skipped `drawSkyLabels`); now only that star's small name gives way. From Copilot's handover of 21 Dec. Not seen on a screen yet.
 - Open, for Laurie: the studio's strip has no percentage; Laurie had asked for the pace with small icons by the controls. `GridView.STUDIO_COMET = false` brings the worded strip back.
 - 046d (on the stick 20:12): **the rainbow comet is back** (Laurie, of the studio's flat green one: "you've seemingly destroyed the look and feel of the comet"). `GridView.STUDIO_COMET_BODY = false`. The wordless strip stays (Laurie: "Keep it wordless"); its small comet is now the same rainbow wisp, its length the pace. The Earth's disc and edge sign stay. Includes 046c. Rule for next time: a studio answer that changes how the comet or the cast look goes to Laurie as a picture before it goes on the stick. Copy of the build it replaced: `/Volumes/OWC-SSD/_unsorted/claude dumping/stick-rollback-2026-12-21-2010.apk`.
+
+## 047 (21 Dec 2026, about 21:30): the comet cannot leave the screen
+
+- From the QA video (`specs/qa-video-2026-12-21/ANALYSIS.md`): at 333 % with the joystick held full the comet was off the screen for about 6 s. The camera's glide closes 12 % of the gap each frame, and a fast comet outran it. Now, whatever the glide leaves outside a box 240 px in from the sides and 180 px from top and bottom, the camera takes at once.
+- Checked on the stick: 333 %, let go, joystick full right for 7 s, six stills 1.2 s apart and one 6 s after centring. The comet's head is on screen in all seven, near the right side.
+- Not fixed: a comet let go at 333 % still flies into empty sky ("very far", no names). The other faults in ANALYSIS.md are open.
+- Copy of the build it replaced (046d): `/Volumes/OWC-SSD/_unsorted/claude dumping/stick-rollback-2026-12-21-046d.apk`.

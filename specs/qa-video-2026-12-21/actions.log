@@ -1,0 +1,26 @@
+   0.3  Up (home to day line)
+   4.2  Up (big sky)
+   9.3  OK (enter stargazing)
+  20.0  D-pad Right tap
+  24.0  D-pad Up tap
+  28.0  hold OK 1.5 s (thrust, comet bound)
+  36.0  FF x3
+  42.0  tap OK (let go)
+  52.0  hold Left 1 s then hold OK 2 s (aim, thrust)
+  62.0  tap OK (catch a star if free)
+  74.0  voice: pollux
+  90.0  voice: the moon
+ 104.0  voice: jupiter
+ 116.0  FF x60 (to 333 %)
+ 126.0  tap OK (let go at 333 %)
+ 136.0  joystick full right
+ 141.0  joystick full up
+ 145.0  joystick centred
+ 148.4  voice: saturn
+ 160.0  REW x60 (to 33 %)
+ 168.0  voice: sirius
+ 180.0  Menu (to Earth)
+ 187.0  Menu (back to stars)
+ 194.0  voice: betelgeuse
+ 204.0  Back (leave stargazing)
+ 208.0  end of script

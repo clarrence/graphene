@@ -3413,6 +3413,16 @@ final class GridView extends View {
                     float cameraGain = gazeScale * Math.max(0.15f, p);
                     gazeCamX += (sx - targetX) * 0.12f / cameraGain;
                     gazeCamY += (sy - targetY) * 0.12f / cameraGain;
+                    // The glide above closes 12 % of the gap each frame, so a fast comet (333 %, full stick) outran it and left the
+                    // screen for about 6 s (QA video, 21 Dec 2026). Whatever the glide leaves outside this box the camera takes at once.
+                    if (!captured && p > 0.5f) {
+                        float nx = gzOX + (960f - gzOX) * p + gazeScale * (followX - gzOX - p * (gazeCamX - gzOX));
+                        float ny = gzOY + (540f - gzOY) * p + gazeScale * (followY - gzOY - p * (gazeCamY - gzOY));
+                        float overX = nx < 240f ? nx - 240f : nx > 1680f ? nx - 1680f : 0f;
+                        float overY = ny < 180f ? ny - 180f : ny > 900f ? ny - 900f : 0f;
+                        gazeCamX += overX / (gazeScale * p);
+                        gazeCamY += overY / (gazeScale * p);
+                    }
                 }
                 float cameraX = gzOX + (gazeCamX - gzOX) * p;
                 float cameraY = gzOY + (gazeCamY - gzOY) * p;
