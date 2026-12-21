@@ -19,15 +19,18 @@ Laurie used the stick for 12 minutes on 21 Dec while the Mac took a still every 
 
 ### 1. Where is my comet? (pictures 01, 02)
 
-Laurie sped the comet to 333 %, let it go, and it left the screen. He could not find it. The code now gives it a smaller push on release at high speed, so it stays nearer. It can still leave the visible sky.
+Laurie sped the comet to 333 %, let it go, and lost it. The facts, checked in the code and by simulation:
 
-The comet is a dot about 12 px across with a short green tail. In picture 02 it is the only thing on screen and still easy to miss.
+- The camera follows the comet, so the comet never leaves the screen. What leaves is everything else: after a release it keeps its speed for ever (that is on purpose), so in a minute at 333 % it is about 21,000 px from the Sun with no star in view. Picture 02 is that moment.
+- The comet is a dot about 8 px across in a faint halo, with a short rainbow tail.
+- A small arrow by the words "Menu · Earth" points back to the Sun. It is the only clue to where anything is.
+- New on 21 Dec, in the build on the stick: a short tap of OK on a free comet now flies it to the star it is aimed at, or the nearest one. So there is a way back, but nothing on screen says so.
 
-Wanted: how the comet looks so a five-year-old finds it in one second, and what the screen shows when it is off-screen. The off-screen sign must be honest: it points where the comet really is and gives a plain idea of how far.
+Wanted: how the comet looks so a five-year-old finds it in one second; what the screen shows when no star is in view (honest: which way the nearest thing is, and a plain idea of how far); and how the screen teaches "tap to let go, tap to catch" without a line of small text.
 
 ### 2. The strip along the bottom (picture 01)
 
-Three groups of words: "REW · slower" on the left, "Comet · 35%" above "Menu · Earth" in the middle, "faster · FF" on the right. Measured in one still: about 22 to 28 px, mid grey on a mid-dark sky (medium confidence). It is at or under the floor and low in contrast.
+Three groups of words: "REW · slower" on the left, "Comet · 35%" above "Menu · Earth" in the middle, "faster · FF" on the right. Measured in one still: about 22 to 28 px, mid grey on a mid-dark sky (medium confidence). Since then the code instance has raised it to 26 px and made it brighter as a stopgap; the layout and wording are still yours to decide.
 
 Wanted: what stays, what goes, and how the speed is shown. Ask whether the percentage should be a number at all, or a picture a child can read.
 
@@ -57,3 +60,7 @@ Wanted: its place, size and colours so it reads as "I am listening" at ten feet 
 ## What to send back
 
 For each of the five: one recommendation, sizes in px on a 1920 x 1080 screen, colours as hex, one still or sketch, and what to cut. Flag anything that would need a picture file or more than one thing moving at once.
+
+## Added 21 Dec, evening: the controller
+
+The Nintendo Pro Controller now steers the comet: a light push of the left stick aims it, a full push also thrusts, L and R change the speed, + goes back to Earth. The strip along the bottom still only names the remote's keys (REW, FF, Menu). When a controller is connected, what should the strip say or show instead? One answer for remote only, one for controller.

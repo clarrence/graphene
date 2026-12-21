@@ -67,12 +67,19 @@ final class Comet {
         timeScale = Math.max(MIN_SPEED, Math.min(MAX_SPEED, speed));
     }
 
+    static final float MAX_BOOST_POWER = 3f;
+
     void setBooster(float directionX, float directionY, boolean enabled) {
-        if (!enabled) { boosterX = boosterY = 0.0; return; }
+        setBooster(directionX, directionY, enabled ? 1f : 0f);
+    }
+
+    /** Power 1 is the remote's held OK; an analog stick may ask for less, or up to MAX_BOOST_POWER. */
+    void setBooster(float directionX, float directionY, float power) {
         double length = Math.hypot(directionX, directionY);
-        if (length < 1e-6) { boosterX = boosterY = 0.0; return; }
-        boosterX = directionX / length;
-        boosterY = directionY / length;
+        if (!(power > 0f) || length < 1e-6) { boosterX = boosterY = 0.0; return; }
+        double scale = Math.min(MAX_BOOST_POWER, power) / length;
+        boosterX = directionX * scale;
+        boosterY = directionY * scale;
     }
 
     void launch(float x, float y, float vx, float vy, int target, float targetDistance) {
@@ -115,7 +122,7 @@ final class Comet {
         double radius = Math.hypot(x - focusX, y - focusY);
         if (radius > 0.0) {
             double potential = focusGravity / Math.sqrt(radius * radius + focusSoftening * focusSoftening);
-            double escapeSpeed = (Math.sqrt(2.0 * potential) + 12.0) / Math.max(Math.sqrt(timeScale), 0.3);
+            double escapeSpeed = Math.sqrt(2.0 * potential) + 12.0;
             double speed = Math.hypot(vx, vy);
             if (speed < escapeSpeed) {
                 double scale = escapeSpeed / Math.max(speed, 1e-6);

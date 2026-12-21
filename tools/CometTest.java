@@ -123,6 +123,45 @@ public final class CometTest {
         check(Math.hypot(boosted.x - coastX, boosted.y - coastY) > 30,
                 "the comet stopped moving after thrust ended");
 
+        // An analog stick: half power pushes half as hard as held OK, full stick three times as hard, and never more.
+        double[] delta = new double[4];
+        float[] powers = {0.5f, 1f, Comet.MAX_BOOST_POWER, 50f};
+        for (int p = 0; p < powers.length; p++) {
+            Comet stick = new Comet(), still = new Comet();
+            stick.home(0f, 0f); still.home(0f, 0f);
+            stick.launchSunOrbit(220f); still.launchSunOrbit(220f);
+            stick.setBooster(1f, 0f, powers[p]);
+            for (int i = 0; i < 20; i++) {
+                stick.advance(25, new float[0], new float[0], new boolean[0]);
+                still.advance(25, new float[0], new float[0], new boolean[0]);
+            }
+            delta[p] = Math.hypot(stick.vx - still.vx, stick.vy - still.vy);
+        }
+        check(Math.abs(delta[1] - boostDelta) < 0.01, "power 1 must equal the remote's held thrust");
+        check(Math.abs(delta[0] / delta[1] - 0.5) < 0.05, "half stick was not half the push");
+        check(Math.abs(delta[2] / delta[1] - Comet.MAX_BOOST_POWER) < 0.2, "full stick was not the full push");
+        check(Math.abs(delta[3] - delta[2]) < 0.01, "stick power was not capped");
+        Comet idle = new Comet();
+        idle.home(0f, 0f); idle.launchSunOrbit(220f); idle.setBooster(1f, 0f, 0f);
+        Comet idleTwin = new Comet();
+        idleTwin.home(0f, 0f); idleTwin.launchSunOrbit(220f);
+        for (int i = 0; i < 20; i++) {
+            idle.advance(25, new float[0], new float[0], new boolean[0]);
+            idleTwin.advance(25, new float[0], new float[0], new boolean[0]);
+        }
+        check(idle.vx == idleTwin.vx && idle.vy == idleTwin.vy, "zero stick power must not push");
+
+        // A tap-release must leave the Sun at every pace (a wrong fix on 21 Dec 2026 kept it bound above about 108 %).
+        for (float pace : new float[] {0.05f, 0.35f, 1f, 2f, Comet.MAX_SPEED}) {
+            Comet paced = new Comet();
+            paced.home(0f, 0f); paced.launchSunOrbit(220f); paced.setSpeed(pace);
+            paced.releaseOrbit();
+            double kick = Math.hypot(paced.vx, paced.vy);
+            check(Math.abs(kick - 299.0) < 2.0, "release speed changed with pace: " + kick + " at " + pace);
+            for (int i = 0; i < 8; i++) paced.advance(25, new float[0], new float[0], new boolean[0]);
+            check(paced.bound == -1, "tap-release fell back to the Sun at pace " + pace);
+        }
+
         Comet released = new Comet();
         released.home(0f, 0f);
         released.launchSunOrbit(220f);

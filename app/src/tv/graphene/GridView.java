@@ -397,6 +397,23 @@ final class GridView extends View {
             stickY = y * LOOK;
             soon();
         }
+        if (friend.gazing() && flyOn) {
+            float m = (float) Math.hypot(x, y);
+            boolean live = m >= PAD_AIM;
+            if (live || padAim) {
+                long n = SystemClock.uptimeMillis();
+                advanceFlight(n);                                 // the push so far is settled before it changes
+                padAim = live;
+                float thrust = live ? Math.max(0f, Math.min(1f, (m - PAD_THRUST) / (1f - PAD_THRUST))) : 0f;
+                if (thrust > 0f && padThrust == 0f) padThrustAt = n;
+                padThrust = thrust;
+                if (live) { aimX = x / m; aimY = y / m; aimAt = aimReturnAt = n; friend.touch(n); }
+                invalidate();
+                // Swallowed, or the system would also turn the stick into arrow keys and the two would fight over the aim.
+                // The controller's own arrow pad arrives in the same event (the hat), so that is let through.
+                if (e.getAxisValue(android.view.MotionEvent.AXIS_HAT_X) == 0f && e.getAxisValue(android.view.MotionEvent.AXIS_HAT_Y) == 0f) return true;
+            }
+        } else { padAim = false; padThrust = 0f; }
         return super.onGenericMotionEvent(e);                    // not swallowed: the stick still moves the focus
     }
 
@@ -1126,7 +1143,13 @@ final class GridView extends View {
                     if (heldMs < 180L && comet.isBound()) {
                         comet.releaseOrbit();
                         namedTarget = -1;
+                        releaseAt = paceAt = n;
                         advanceFlight(n);
+                    } else if (heldMs < 180L) {
+                        // A tap lets go of a star; a tap in open space catches the next one. A free comet keeps its speed
+                        // for ever, so without this it could only be lost (Laurie lost it at 333 %, 21 Dec 2026).
+                        int body = aimedBody(n);
+                        if (body >= 0) launchFlight(body, n);
                     }
                     sound(Sound.MOVE);
                     invalidate();
@@ -2526,7 +2549,7 @@ final class GridView extends View {
         comet.launchSunOrbit(220f); flyOn = true; gzRang = true; pendingBody = -1; aimReturnAt = n;
         thrustAt = -1L; flightOriginX = gzOX; flightOriginY = gzOY; gazeMessage = "";
         cometAt = captureAt = gzAt = n; automaticFlight = false;
-        aimX = 0f; aimY = -1f; aimKeys = aimTurn = aimTurnKey = 0; aimAt = n;
+        aimX = 0f; aimY = -1f; aimKeys = aimTurn = aimTurnKey = 0; aimAt = n; padAim = false; padThrust = 0f;
         if (sound != null) sound.prime(getContext(), "friend_world");
         postDelayed(new Runnable() { @Override public void run() { if (sound != null && friend.on()) sound.riser(quiet); } }, 200L);
         invalidate();
@@ -2556,6 +2579,9 @@ final class GridView extends View {
     private float flightOriginX = WCX, flightOriginY = WCY, aimX, aimY = -1f;
     private long thrustAt = -1L, gazeMessageAt, aimAt, aimReturnAt, cometAt, captureAt;
     private int aimKeys, aimTurn, aimTurnKey;
+    // The controller's left stick in stargazing: past PAD_AIM it points the comet, past PAD_THRUST it also pushes, harder the further it goes.
+    private boolean padAim; private float padThrust; private long padThrustAt;
+    private static final float PAD_AIM = 0.25f, PAD_THRUST = 0.5f;
     private boolean gazeFramed, automaticFlight;
     private float gazeFit = 1f, gazeScale = 1f, gazeTranslateX, gazeTranslateY;
     private float gazeCamX, gazeCamY;
@@ -2600,7 +2626,7 @@ final class GridView extends View {
     }
 
     private boolean aimReturn(long n) {
-        if (aimKeys != 0 || thrustAt >= 0L || lastAimBody < 0
+        if (aimKeys != 0 || thrustAt >= 0L || padAim || lastAimBody < 0
                 || lastAimBody > GZ) {
             aimReturnAt = n;
             return false;
@@ -2629,6 +2655,23 @@ final class GridView extends View {
             aimReturnAt = n;
             aimUpdate(n);
         }
+    }
+
+    /** The lit body the aim points at, within about 35 degrees; if none, the nearest. The Sun always counts, so there is always a way back. */
+    private int aimedBody(long n) {
+        travelerAt(n);
+        int best = -1, near = -1;
+        float bestCos = 0.82f, nearest = Float.MAX_VALUE;
+        for (int body = 0; body <= GZ; body++) {
+            if (body != Celestial.SUN && (!gzOn[body] || !gzUp[body]
+                    || Float.isNaN(gzAlt[body]) || Float.isInfinite(gzAlt[body]))) continue;
+            float dx = gzBodyX(body) - hx, dy = gzBodyY(body) - hy, d = (float) Math.hypot(dx, dy);
+            if (Float.isNaN(d) || Float.isInfinite(d) || d < 60f) continue;      // not the one it is already at
+            if (d < nearest) { nearest = d; near = body; }
+            float cos = (dx * aimX + dy * aimY) / d;
+            if (cos > bestCos) { bestCos = cos; best = body; }
+        }
+        return best >= 0 ? best : near;
     }
 
     private void freezeTraveler(long n) {
@@ -2692,7 +2735,7 @@ final class GridView extends View {
     private boolean orbiting(long n) { return flyOn && comet.isBound(); }
     private void advanceFlight(long n) {
         if (!flyOn) return;
-        comet.setBooster(aimX, aimY, thrustAt >= 0L);
+        comet.setBooster(aimX, aimY, thrustAt >= 0L ? 1f : padAim ? padThrust * Comet.MAX_BOOST_POWER : 0f);
         comet.advance(Math.max(0L, n - cometAt), gzX, gzY, gzUp);
         cometAt = n;
         int selected = comet.bound == Comet.SUN ? Celestial.SUN : comet.bound;
@@ -2805,15 +2848,15 @@ final class GridView extends View {
         travelerAt(n); camPt(hx, hy, zz); float x = cpx, y = cpy;
         float ax = x + aimX * 45f, ay = y + aimY * 45f;
         float markerRadius = 24f;
-        if (aimKeys != 0 || thrustAt >= 0L) {
+        if (aimKeys != 0 || thrustAt >= 0L || padAim) {
             stroke.setColor(0xFFF6F8FF); stroke.setStrokeWidth(4f);
             stroke.setStrokeCap(Paint.Cap.ROUND); stroke.setAlpha(Math.round(235f * in));
             g.drawLine(ax - aimX * 13f - aimY * 9f, ay - aimY * 13f + aimX * 9f, ax, ay, stroke);
             g.drawLine(ax - aimX * 13f + aimY * 9f, ay - aimY * 13f - aimX * 9f, ax, ay, stroke);
             stroke.setStrokeCap(Paint.Cap.BUTT);
         }
-        if (thrustAt >= 0L) {
-            long held = Math.max(0L, n - thrustAt);
+        if (thrustAt >= 0L || padAim && padThrust > 0f) {
+            long held = Math.max(0L, n - (thrustAt >= 0L ? thrustAt : padThrustAt));
             float pulse = 0.78f + 0.22f * (float) Math.sin(held * 0.018f);
             float length = 22f + Math.min(24f, held * 0.018f);
             markerRadius = 38f;
@@ -2843,6 +2886,7 @@ final class GridView extends View {
                 if (fade < 1f) invalidate(); else want(Math.max(1L, gazeMessageAt + 6200L - n));
             } else gazeMessage = "";
         }
+        if (STUDIO_COMET) { studioStrip(g, n, zz, in); return; }
         boolean earthReturn = friend.gazing() && flyOn;
         float earthHint = earthReturn ? 1f
                 : soft((n - friend.at - 2700f) / 500f) * (1f - soft((n - friend.at - 8500f) / 700f));
@@ -2852,7 +2896,7 @@ final class GridView extends View {
             note.setAlpha(255); note.setTextAlign(Paint.Align.LEFT);
             if (earthReturn) drawEarthArrow(g, x, y, zz, in);
         }
-        note.setTextSize(24f); note.setColor(theme.inkMuted); note.setAlpha(Math.round(185f * in));
+        note.setTextSize(26f); note.setColor(theme.inkMuted); note.setAlpha(Math.round(225f * in));      // was 24 px at 185: under the 26 px floor
         note.setTextAlign(Paint.Align.LEFT); g.drawText("REW  ·  slower", 112f, 1012f, note);
         note.setTextAlign(Paint.Align.CENTER); g.drawText(cometPaceLabel, 960f, 986f, note);
         note.setTextAlign(Paint.Align.RIGHT); g.drawText("faster  ·  FF", 1808f, 1012f, note);
@@ -2867,6 +2911,94 @@ final class GridView extends View {
         }
         stroke.setStrokeCap(Paint.Cap.BUTT); stroke.setAlpha(255);
         note.setAlpha(255); note.setTextAlign(Paint.Align.LEFT);
+    }
+
+    // The studio's answers of 21 Dec 2026 (design/from-design-chat/2026-12-21-stargazing-and-small-text.md): a flat comet whose tail
+    // length is its speed, no words in the strip, and a sign at the screen's edge for the Earth when it is out of view.
+    // false brings back the rainbow comet and the worded strip.
+    private static final boolean STUDIO_COMET = true;
+    private static final int COMET_HEAD = 0xFFFFF7E0, COMET_GLOW = 0xFFFFEDB8, COMET_TAIL = 0xFF5BEA4B, SIGN_INK = 0xFFEEF1F6;
+    private static final float[] TAIL_ALPHA = {0.75f, 0.50f, 0.32f, 0.18f};
+    private static final float[] GLOW_R = {48f, 32f, 20f}, GLOW_A = {0.06f, 0.043f, 0.089f};      // stacked discs: 6 %, 10 %, 18 % where they overlap
+    private final android.graphics.Path cometTail = new android.graphics.Path();
+    private long releaseAt = -1L, paceAt = -100000L;
+    private float signX = Float.NaN, signY;
+
+    /** The comet, pointing along (ux, uy). scale 1 in the sky (head 24 px across, tail 60 to 200 px), smaller for its copy in the strip. */
+    private void cometGlyph(Canvas g, float x, float y, float ux, float uy, float pace, float scale, float alpha) {
+        float length = (60f + 140f * Math.max(0f, Math.min(1f, pace / Comet.MAX_SPEED))) * scale, half = 14f * scale;
+        fill.setColor(COMET_TAIL);
+        for (int k = 0; k < 4; k++) {
+            float a = k / 4f, b = (k + 1) / 4f, wa = half * (1f - a), wb = half * (1f - b);
+            float ax = x - ux * length * a, ay = y - uy * length * a, bx = x - ux * length * b, by = y - uy * length * b;
+            cometTail.rewind();
+            cometTail.moveTo(ax - uy * wa, ay + ux * wa); cometTail.lineTo(ax + uy * wa, ay - ux * wa);
+            cometTail.lineTo(bx + uy * wb, by - ux * wb); cometTail.lineTo(bx - uy * wb, by + ux * wb); cometTail.close();
+            fill.setAlpha(Math.round(255f * TAIL_ALPHA[k] * alpha)); g.drawPath(cometTail, fill);
+        }
+        fill.setColor(COMET_GLOW);
+        for (int k = 0; k < 3; k++) { fill.setAlpha(Math.round(255f * GLOW_A[k] * alpha)); g.drawCircle(x, y, GLOW_R[k] * scale, fill); }
+        fill.setColor(COMET_HEAD); fill.setAlpha(Math.round(255f * alpha)); g.drawCircle(x, y, 12f * scale, fill);
+        fill.setAlpha(255);
+    }
+
+    /** No words: the comet's copy with its tail at the current speed, between the remote's two pairs of chevrons, for 4 s after the speed
+     *  changes or the comet is let go, then gone. The Earth's edge sign takes the place of "Menu · Earth". */
+    private void studioStrip(Canvas g, long n, float zz, float in) {
+        signX = Float.NaN;
+        if (friend.gazing() && flyOn) earthSign(g, zz, in);
+        float show = 1f - soft((n - paceAt - 4000f) / 600f);
+        if (show <= 0f) return;
+        float a = in * show;
+        // the Earth's sign slides along the edge; when it is at the bottom middle the strip sits above it
+        float y = signX == signX && signY > 900f && Math.abs(signX - 960f) < 330f ? 880f : 1000f;
+        cometGlyph(g, 1030f, y, 1f, 0f, comet.speed(), 0.75f, a);
+        stroke.setColor(SIGN_INK); stroke.setStrokeWidth(5f); stroke.setStrokeCap(Paint.Cap.ROUND);
+        stroke.setAlpha(Math.round(255f * 0.7f * a));
+        for (int i = 0; i < 2; i++) {
+            float l = 780f + i * 24f, r = 1116f + i * 24f;
+            g.drawLine(l + 9f, y - 18f, l - 9f, y, stroke); g.drawLine(l - 9f, y, l + 9f, y + 18f, stroke);
+            g.drawLine(r - 9f, y - 18f, r + 9f, y, stroke); g.drawLine(r + 9f, y, r - 9f, y + 18f, stroke);
+        }
+        stroke.setStrokeCap(Paint.Cap.BUTT); stroke.setAlpha(255);
+    }
+
+    /** The Earth when it is out of view: a small copy 40 px in from the edge on the true line from the screen's centre, a chevron
+     *  pointing out, three dots filled by how far (under one screen, one to three, further) and the word for it. Nothing is guessed:
+     *  the line and the distance are the comet's real ones. */
+    private void earthSign(Canvas g, float zz, float alpha) {
+        camPt(gzOX, gzOY, zz);
+        float ex = cpx, ey = cpy;
+        if (ex >= 0f && ex <= 1920f && ey >= 0f && ey <= 1080f) {      // in view: the Earth itself, the same small disc, where it really is
+            fill.setColor(0xFF3D7BE0); fill.setAlpha(Math.round(255f * alpha)); g.drawCircle(ex, ey, 16f, fill);
+            fill.setColor(COMET_TAIL); fill.setAlpha(Math.round(255f * alpha)); g.drawCircle(ex - 4f, ey - 3f, 6f, fill);
+            fill.setAlpha(255);
+            return;
+        }
+        float dx = ex - 960f, dy = ey - 540f, d = (float) Math.hypot(dx, dy);
+        if (Float.isNaN(d) || Float.isInfinite(d) || d < 1f) return;
+        float ux = dx / d, uy = dy / d;
+        float reach = Math.min(Math.abs(ux) > 1e-4f ? 920f / Math.abs(ux) : Float.MAX_VALUE, Math.abs(uy) > 1e-4f ? 500f / Math.abs(uy) : Float.MAX_VALUE);
+        float px = 960f + ux * reach, py = 540f + uy * reach;
+        signX = px; signY = py;
+        int a = Math.round(255f * alpha), far = d < 1920f ? 1 : d < 5760f ? 2 : 3;
+        fill.setColor(0xFF3D7BE0); fill.setAlpha(a); g.drawCircle(px, py, 16f, fill);
+        fill.setColor(COMET_TAIL); fill.setAlpha(a); g.drawCircle(px - 4f, py - 3f, 6f, fill);
+        stroke.setColor(SIGN_INK); stroke.setStrokeWidth(5f); stroke.setStrokeCap(Paint.Cap.ROUND); stroke.setAlpha(a);
+        float tx = px + ux * 36f, ty = py + uy * 36f;
+        g.drawLine(tx, ty, tx - ux * 12f - uy * 18f, ty - uy * 12f + ux * 18f, stroke);
+        g.drawLine(tx, ty, tx - ux * 12f + uy * 18f, ty - uy * 12f - ux * 18f, stroke);
+        stroke.setStrokeWidth(2f);
+        fill.setColor(SIGN_INK);
+        for (int i = 0; i < 3; i++) {
+            float qx = px - ux * (38f + i * 24f), qy = py - uy * (38f + i * 24f);
+            if (i < far) { fill.setAlpha(a); g.drawCircle(qx, qy, 6f, fill); }
+            else g.drawCircle(qx, qy, 5f, stroke);
+        }
+        note.setTextSize(32f); note.setColor(SIGN_INK); note.setAlpha(a); note.setTextAlign(Paint.Align.CENTER);
+        g.drawText(far == 1 ? "near" : far == 2 ? "far" : "very far", px - ux * 134f, py - uy * 134f + 11f, note);
+        note.setAlpha(255); note.setTextAlign(Paint.Align.LEFT);
+        fill.setAlpha(255); stroke.setStrokeCap(Paint.Cap.BUTT); stroke.setAlpha(255);
     }
 
     private void drawEarthArrow(Canvas g, float x, float y, float zz, float alpha) {
@@ -2968,6 +3100,22 @@ final class GridView extends View {
         int colourPhase = (int) (((n - gzAt) / 110L) % FLIGHT_RAINBOW.length);
         travelerAt(n); camPt(hx, hy, zz);
         float headX = cpx, headY = cpy, depth = 1f + (u < 1f ? 0.9f * (float) Math.sin(Math.PI * u) : 0f);
+        if (STUDIO_COMET) {
+            float v = (float) Math.hypot(comet.vx, comet.vy);
+            cometGlyph(g, headX, headY, v > 1f ? comet.vx / v : aimX, v > 1f ? comet.vy / v : aimY, comet.speed(), 1f, fin);
+            if (releaseAt >= 0L) {      // let go: one soft ring, 24 to 96 px across in 600 ms, once
+                float r = (n - releaseAt) / 600f;
+                if (r >= 1f) releaseAt = -1L;
+                else {
+                    float e = 1f - (1f - r) * (1f - r) * (1f - r);
+                    stroke.setColor(COMET_HEAD); stroke.setStrokeWidth(3f); stroke.setAlpha(Math.round(200f * (1f - r) * fin));
+                    g.drawCircle(headX, headY, 12f + 36f * e, stroke); stroke.setAlpha(255);
+                }
+            }
+            travelerAt(n);
+            want(0L);
+            return;
+        }
         float previousX = headX, previousY = headY;
         float trailSpeed = Math.min(1f, comet.speed());
         int segments = Math.max(2, Math.round(16f * trailSpeed));
@@ -4587,7 +4735,7 @@ final class GridView extends View {
     @Override
     public void onWindowFocusChanged(boolean has) {
         super.onWindowFocusChanged(has);
-        if (!has) { aimKeys = 0; thrustAt = -1L; comet.setBooster(0f, 0f, false); }
+        if (!has) { aimKeys = 0; thrustAt = -1L; padAim = false; padThrust = 0f; comet.setBooster(0f, 0f, false); }
         if (has) Fetch.refresh(getContext(), shardBack);      // back from a game: its saves go to the Shard (spec 059)
         if (has) liven(); else { removeCallbacks(idleLife); removeCallbacks(idleJump); idleQueued = false; friend.at = 0; idleWho = -1; if (sound != null) sound.stopOdd(); }
         removeCallbacks(skyTick);
@@ -4690,6 +4838,11 @@ final class GridView extends View {
         }
         if (key == KeyEvent.KEYCODE_BACK && e.getRepeatCount() > 0) return true;      // a held Back is one Back: its repeats used to stop the music
         if (key == KeyEvent.KEYCODE_ESCAPE) key = KeyEvent.KEYCODE_BACK;      // a keyboard's Escape is the remote's Back
+        if (friend.gazing()) {      // the controller's shoulder buttons are the remote's REW and FF; its + is Menu
+            if (key == KeyEvent.KEYCODE_BUTTON_L1) key = KeyEvent.KEYCODE_MEDIA_REWIND;
+            else if (key == KeyEvent.KEYCODE_BUTTON_R1) key = KeyEvent.KEYCODE_MEDIA_FAST_FORWARD;
+            else if (key == KeyEvent.KEYCODE_BUTTON_START) key = KeyEvent.KEYCODE_MENU;
+        }
         if (friend.gazing() && (key == KeyEvent.KEYCODE_MEDIA_REWIND || key == KeyEvent.KEYCODE_MEDIA_FAST_FORWARD)) {
             long n = SystemClock.uptimeMillis();
             advanceFlight(n);
@@ -4699,6 +4852,7 @@ final class GridView extends View {
             friend.touch(n);
             if (comet.speed() != before) {
                 cometPaceLabel = "Comet · " + Math.round(comet.speed() * 100f) + "%";
+                paceAt = n;
                 sound(Sound.MOVE);
             }
             invalidate();
