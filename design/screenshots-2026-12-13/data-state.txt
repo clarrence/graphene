@@ -1,0 +1,54 @@
+DATA STATE SNAPSHOT — virtual telly, 13 Dec 2026, 16:39
+
+Read from the people screen screenshot and the activity dump.
+The virtual telly has no internet and no real apps installed,
+so weather/carry-on data is absent or default.
+
+VISIBLE ON THE PEOPLE SCREEN (01-people-screen.png):
+  Clock:        16:39
+  Date:         Sunday 13 December
+  Sun line:     horizon bar with tick marks, sun position ~60% across
+  Moon:         waxing crescent, top right, gold/grey
+  Bottom left:  "music: listener off"
+  Bottom centre: "Sun up in 16 hours · Moon growing, full in 11 days"
+  Bottom right: "9°  10 km/h"
+  People:       Dillian (grey triangle), Leilani (grey circle),
+                Sam (grey square), Uncle Lol (blue quarter-circle, focused)
+  Carry-on:     "6 hours ago" under Uncle Lol
+  Focus:        Uncle Lol has the orange focus ring
+  Shadows:      dark ellipses under each person
+
+  NOTE: Dillian, Leilani and Sam are grey (unfocused/inactive).
+  Uncle Lol is in his blue (#2A85FF). This may be the child/adult
+  tinting from release S5 (warm for kids, cool for grown-ups).
+
+  The gradient background is visible: dark navy at the bottom,
+  subtle purple/mauve band through the upper third.
+
+VISIBLE ON THE SHELF (02–05, all show Uncle Lol):
+  Header:       "UNCLE LOL · WATCH" then "PLAY" then "LISTEN"
+  Tiles row 1:  Films & TV (not installed), YouTube (not installed, focused),
+                PC games (not installed), NTS, Bandcamp (not installed)
+  Row 2 header: "MORE"
+  Row 2 tiles:  Settings
+  Bottom left:  "music: listener off"
+  Bottom right: "9°  10 km/h"
+  Sun line:     same horizon bar, top
+  Moon:         same, top right
+  Clock:        16:39, top right
+
+  NOTE: navigation didn't switch people — all four screenshots
+  show Uncle Lol's shelf. The virtual telly has no apps installed
+  so tiles show "not installed" under each name.
+
+ACTIVITY DUMP:
+  graphene draws=244 last_us=3813 worst_us=9502
+  ear=-2 (no audio listener)
+  music="music: listener off"
+
+WHAT IS MISSING (virtual telly has no internet):
+  - Real weather data (temperature, wind are from last cached fetch)
+  - Carry-on app history (no real apps to track)
+  - Now-playing track info
+  - Seasonal/frost/river lines (removed in today's build)
+  - The in-season line (removed in today's build)

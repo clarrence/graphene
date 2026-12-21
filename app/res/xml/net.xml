@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Plain http only to the Shard's game server (specs/059), on the home network. Everything else stays https only. -->
+<network-security-config>
+    <domain-config cleartextTrafficPermitted="true">
+        <domain includeSubdomains="false">192.168.0.86</domain>
+    </domain-config>
+</network-security-config>

@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="home_service">Brings gra-phene back when Home is pressed. It can see where a floating picture sits, and never looks at what is in it.</string>
+    <!-- The origin story (Laurie, 14 Dec 2026). No screen shows it. It is carried inside the app, for whoever opens it up. -->
+    <string name="origin">In the beginning there was a wizard. The wizard whispered to the stick, and the stick was a hazel switch. The wizard whispered to the carbon, and the carbon reformed, and was graphene. Then the wizard grew, and whispered to the graphene, and the graphene grew, and was graphene aerogel. This stick is silicon, but this stick is oak. The oaks are older than the king.</string>
+</resources>

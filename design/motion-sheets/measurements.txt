@@ -1,0 +1,47 @@
+== Kids_01_Steps_v4
+  Triangle f67(2.8s): up 2.12 bodies, rise 18f (750ms) half@0.93, hang 16f, fall 12f (500ms) half@0.13, across 2.59, net drop -0.53, turn +140deg, pre-squash sy x1.00 dip 0.09, land sy x1.00 sx x1.00
+  Triangle f174(7.2s): up 1.63 bodies, rise 23f (958ms) half@0.90, hang 20f, fall 16f (667ms) half@0.20, across 1.81, net drop -0.91, turn +11deg, pre-squash sy x1.00 dip 0.17, land sy x1.00 sx x1.00
+  Triangle f296(12.3s): up 0.81 bodies, rise 11f (458ms) half@0.83, hang 8f, fall 2f (83ms) half@0.79, across 0.54, net drop -0.80, turn -43deg, pre-squash sy x1.00 dip 0.25, land sy x1.00 sx x1.00
+  Triangle eyes: 10 closes; blink length median 4f (167ms); gaps between 37-136f (median 4.4s); long squints [(64, 10), (164, 45), (291, 11)]
+  Triangle rest f520-940: turn range 69.9deg, about 2 swings in 18s, bob 30.8px
+== Kids_Masthead_v4
+  Triangle f107(4.5s): up 3.01 bodies, rise 17f (708ms) half@0.89, hang 16f, fall 13f (542ms) half@0.10, across 2.13, net drop -1.36, turn +66deg, pre-squash sy x1.00 dip 0.18, land sy x1.00 sx x1.00
+  Triangle f309(12.9s): up 1.64 bodies, rise 13f (542ms) half@0.71, hang 9f, fall 15f (625ms) half@0.24, across 1.09, net drop +0.11, turn -59deg, pre-squash sy x1.00 dip 0.08, land sy x0.97 sx x1.03
+  Triangle f1299(54.1s): up 0.51 bodies, rise 14f (583ms) half@0.95, hang 14f, fall 6f (250ms) half@0.12, across 0.73, net drop -0.42, turn -5deg, pre-squash sy x1.00 dip 0.03, land sy x1.00 sx x1.00
+  QC f67(2.8s): up 1.68 bodies, rise 10f (417ms) half@0.74, hang 8f, fall 10f (417ms) half@0.39, across 0.01, net drop -1.17, turn -3deg, pre-squash sy x1.00 dip 0.18, land sy x1.00 sx x1.00
+  QC f354(14.8s): up 2.60 bodies, rise 14f (583ms) half@0.83, hang 14f, fall 16f (667ms) half@0.19, across 2.53, net drop -1.43, turn +6deg, pre-squash sy x1.00 dip 0.10, land sy x0.96 sx x1.03
+  QC f1293(53.9s): up 1.09 bodies, rise 13f (542ms) half@0.82, hang 10f, fall 13f (542ms) half@0.09, across 2.36, net drop +1.42, turn -15deg, pre-squash sy x1.00 dip 0.04, land sy x1.00 sx x1.00
+  Circle f136(5.7s): up 0.83 bodies, rise 14f (583ms) half@0.79, hang 11f, fall 14f (583ms) half@0.20, across 1.39, net drop +0.00, turn -1deg, pre-squash sy x1.02 dip 0.23, land sy x1.03 sx x1.03
+  Circle f166(6.9s): up 3.28 bodies, rise 14f (583ms) half@0.84, hang 14f, fall 15f (625ms) half@0.25, across 1.96, net drop -2.45, turn +10deg, pre-squash sy x1.03 dip 0.83, land sy x1.04 sx x1.04
+  Circle f260(10.8s): up 0.69 bodies, rise 13f (542ms) half@0.86, hang 10f, fall 14f (583ms) half@0.15, across 2.20, net drop +1.24, turn +1deg, pre-squash sy x1.05 dip 0.08, land sy x0.99 sx x1.02
+  Circle f1301(54.2s): up 0.58 bodies, rise 15f (625ms) half@0.91, hang 12f, fall 3f (125ms) half@0.14, across 0.65, net drop -0.56, turn -1deg, pre-squash sy x1.00 dip 0.03, land sy x1.00 sx x1.00
+  Square f399(16.6s): up 3.62 bodies, rise 15f (625ms) half@0.71, hang 13f, fall 17f (708ms) half@0.33, across 1.37, net drop -2.55, turn -4deg, pre-squash sy x1.00 dip 0.10, land sy x0.96 sx x1.03
+  Square f1296(54.0s): up 0.47 bodies, rise 14f (583ms) half@0.80, hang 7f, fall 9f (375ms) half@0.16, across 0.02, net drop +0.24, turn -0deg, pre-squash sy x1.00 dip 0.04, land sy x1.00 sx x1.00
+  Triangle eyes: 12 closes; blink length median 5f (208ms); gaps between 67-224f (median 3.3s); long squints [(100, 14), (309, 24)]
+  QC eyes: 9 closes; blink length median 5f (208ms); gaps between 22-318f (median 5.0s); long squints [(353, 15)]
+  Circle eyes: 19 closes; blink length median 5f (208ms); gaps between 8-278f (median 2.6s); long squints [(132, 14), (162, 9), (174, 9), (1299, 16)]
+  Square eyes: 8 closes; blink length median 5f (208ms); gaps between 65-439f (median 6.4s); long squints [(399, 23)]
+  Triangle rest f500-1280: turn range 0.0deg, about 0 swings in 32s, bob 0.3px
+  QC rest f500-1280: turn range 0.0deg, about 0 swings in 32s, bob 0.4px
+  Circle rest f500-1280: turn range 0.0deg, about 0 swings in 32s, bob 1.1px
+  Square rest f500-1280: turn range 0.0deg, about 0 swings in 32s, bob 0.6px
+== Parents_Masthead_v5
+  Circle f185(7.7s): up 0.36 bodies, rise 11f (458ms) half@0.75, hang 10f, fall 12f (500ms) half@0.14, across 0.00, net drop -0.05, turn +0deg, pre-squash sy x1.00 dip 0.14, land sy x1.00 sx x1.00
+  Circle eyes: 10 closes; blink length median 5f (208ms); gaps between 22-128f (median 2.2s); long squints [(16, 9), (77, 9), (128, 9), (182, 10)]
+  Square eyes: 8 closes; blink length median 6f (250ms); gaps between 36-143f (median 2.9s); long squints []
+  Circle rest f480-1140: turn range 0.0deg, about 0 swings in 28s, bob 0.0px
+  Square rest f480-1140: turn range 11.8deg, about 4 swings in 28s, bob 29.0px
+== Teachers_Masthead_v5
+  Triangle f149(6.2s): up 1.54 bodies, rise 24f (1000ms) half@0.82, hang 15f, fall 15f (625ms) half@0.12, across 0.02, net drop -0.09, turn -19deg, pre-squash sy x1.00 dip 0.17, land sy x1.00 sx x1.00
+  Circle f172(7.2s): up 0.90 bodies, rise 14f (583ms) half@0.85, hang 10f, fall 9f (375ms) half@0.11, across 0.00, net drop -0.17, turn +2deg, pre-squash sy x1.00 dip 0.23, land sy x1.00 sx x1.00
+  Triangle eyes: 5 closes; blink length median 5f (208ms); gaps between 149-299f (median 7.2s); long squints [(137, 48), (318, 13)]
+  Circle eyes: 8 closes; blink length median 5f (208ms); gaps between 15-375f (median 4.8s); long squints [(164, 11), (312, 13)]
+  Square eyes: 8 closes; blink length median 4f (167ms); gaps between 35-299f (median 6.8s); long squints [(258, 9)]
+  QuarterCircle eyes: 7 closes; blink length median 5f (208ms); gaps between 32-268f (median 6.6s); long squints [(209, 11)]
+  Triangle rest f400-1080: turn range 10.1deg, about 6 swings in 28s, bob 11.8px
+  Circle rest f400-1080: turn range 359.9deg, about 2 swings in 28s, bob 2.5px
+  Square rest f400-1080: turn range 8.6deg, about 5 swings in 28s, bob 6.9px
+  QuarterCircle rest f400-1080: turn range 4.4deg, about 6 swings in 28s, bob 9.9px
+== Logo_Horizontal_v3
+  Circle eyes: 13 closes; blink length median 6f (250ms); gaps between 22-140f (median 3.0s); long squints [(16, 9), (128, 9), (182, 10), (416, 9), (491, 10), (617, 16), (702, 9), (792, 9)]
+  Circle rest f0-1080: turn range 0.0deg, about 0 swings in 45s, bob 0.0px

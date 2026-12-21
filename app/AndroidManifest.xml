@@ -1,0 +1,98 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    package="tv.graphene"
+    android:versionCode="2"
+    android:versionName="0.1-wireframe">
+
+    <uses-sdk android:minSdkVersion="28" android:targetSdkVersion="29" />
+
+    <!-- One reason only: the weather, twice an hour at most. -->
+    <uses-permission android:name="android.permission.READ_LOGS" />
+    <uses-permission android:name="android.permission.INTERNET" />
+
+    <!-- TEST (specs/014 section 6): hear the remote's microphone. Only the Mac can grant it. -->
+    <uses-permission android:name="android.permission.RECORD_AUDIO" />
+    <uses-permission android:name="android.permission.MODIFY_AUDIO_SETTINGS" />
+
+    <!-- The games folder (16 Dec 2026): to list what is in RetroArch/roms/ps1 on the stick or a USB drive. Read only, never write.
+         Android 11 hides such files from apps that aim at version 30, so this one aims at 29 (legacy storage, below).
+         Granted from the Mac: adb shell pm grant tv.graphene android.permission.READ_EXTERNAL_STORAGE  (undo: pm revoke) -->
+    <uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE" />
+    <!-- Games from the Shard (specs/059, Laurie 19 Dec 2026): a fetched game goes in RetroArch/roms, a save from the Shard
+         beside it, and the oldest fetched game is let go for room. Nothing else is written or deleted.
+         Granted from the Mac: adb shell pm grant tv.graphene android.permission.WRITE_EXTERNAL_STORAGE  (undo: pm revoke) -->
+    <uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE" />
+
+    <!-- The ear on the stick (tv.graphene.ear, specs/050): signed with our key, so only we may use it. -->
+    <uses-permission android:name="tv.graphene.permission.HEAR" />
+
+    <!-- Android 11 hides other apps unless we say which kind we need to see. -->
+    <queries>
+        <package android:name="tv.graphene.ear" />
+        <intent>
+            <action android:name="android.intent.action.MAIN" />
+            <category android:name="android.intent.category.LEANBACK_LAUNCHER" />
+        </intent>
+        <intent>
+            <action android:name="android.intent.action.MAIN" />
+            <category android:name="android.intent.category.LAUNCHER" />
+        </intent>
+    </queries>
+
+    <application
+        android:label="gra-phene"
+        android:icon="@mipmap/launcher_icon_brand"
+        android:roundIcon="@mipmap/launcher_icon_brand"
+        android:banner="@drawable/launcher_banner"
+        android:allowBackup="false"
+        android:requestLegacyExternalStorage="true"
+        android:networkSecurityConfig="@xml/net"
+        android:theme="@android:style/Theme.Black.NoTitleBar.Fullscreen">
+        <activity
+            android:name=".MainActivity"
+            android:label="gra-phene"
+            android:icon="@mipmap/launcher_icon_brand"
+            android:banner="@drawable/launcher_banner"
+            android:exported="true"
+            android:launchMode="singleTask"
+            android:hardwareAccelerated="true"
+            android:screenOrientation="landscape"
+            android:configChanges="keyboard|keyboardHidden|navigation|orientation|screenSize">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.HOME" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.LAUNCHER" />
+                <category android:name="android.intent.category.LEANBACK_LAUNCHER" />
+            </intent-filter>
+            <!-- The remote's Prime Video button ends in this request, and with that app switched off nothing
+                 answers it (specs/031-the-remote). We answer: the button opens gra-phene. Remove to undo. -->
+            <intent-filter>
+                <action android:name="com.amazon.firebat.action.YAC_LAUNCH" />
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+        </activity>
+        <!-- The Home button helper. Does nothing until it is switched on in secure settings. -->
+        <service
+            android:name=".HomeService"
+            android:exported="true"
+            android:label="gra-phene Home"
+            android:permission="android.permission.BIND_ACCESSIBILITY_SERVICE">
+            <intent-filter>
+                <action android:name="android.accessibilityservice.AccessibilityService" />
+            </intent-filter>
+            <meta-data android:name="android.accessibilityservice" android:resource="@xml/home_service" />
+        </service>
+        <!-- The ear: lets the launcher read what a shelf app is playing. Reads no notifications.
+             Off until the Mac allows it; switch-on and undo in specs/011-music.md. -->
+        <service
+            android:name=".Ear"
+            android:exported="true"
+            android:label="gra-phene music"
+            android:permission="android.permission.BIND_NOTIFICATION_LISTENER_SERVICE">
+            <intent-filter>
+                <action android:name="android.service.notification.NotificationListenerService" />
+            </intent-filter>
+        </service>
+    </application>
+</manifest>

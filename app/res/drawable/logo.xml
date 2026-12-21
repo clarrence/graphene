@@ -1,0 +1,89 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:aapt="http://schemas.android.com/aapt"
+    android:width="320dp"
+    android:height="180dp"
+    android:viewportWidth="320"
+    android:viewportHeight="180">
+
+    <!-- Sky: a gradient from deep blue-black at the top to the night field at the horizon -->
+    <path android:pathData="M0,0h320v180H0z">
+        <aapt:attr name="android:fillColor">
+            <gradient android:type="linear"
+                android:startX="160" android:startY="0"
+                android:endX="160" android:endY="180">
+                <item android:offset="0.0" android:color="#FF141B2D" />
+                <item android:offset="0.35" android:color="#FF0F1420" />
+                <item android:offset="1.0" android:color="#FF0A0D12" />
+            </gradient>
+        </aapt:attr>
+    </path>
+
+    <!-- Stars: small dots in the sky, different brightnesses -->
+    <path android:fillColor="#FFFFFF" android:fillAlpha="0.7"
+        android:pathData="M42,18 a1.5,1.5,0,1,1,0.01,0z M128,12 a1.2,1.2,0,1,1,0.01,0z M205,22 a1.5,1.5,0,1,1,0.01,0z M270,8 a1.0,1.0,0,1,1,0.01,0z M88,32 a1.0,1.0,0,1,1,0.01,0z M172,8 a1.3,1.3,0,1,1,0.01,0z M302,28 a1.0,1.0,0,1,1,0.01,0z" />
+    <path android:fillColor="#FFFFFF" android:fillAlpha="0.3"
+        android:pathData="M24,38 a1.0,1.0,0,1,1,0.01,0z M66,8 a0.8,0.8,0,1,1,0.01,0z M148,30 a1.0,1.0,0,1,1,0.01,0z M238,16 a0.8,0.8,0,1,1,0.01,0z M290,42 a1.0,1.0,0,1,1,0.01,0z M110,20 a0.8,0.8,0,1,1,0.01,0z" />
+
+    <!-- Horizon line: thin, muted -->
+    <path android:strokeColor="#5D6B85" android:strokeWidth="1"
+        android:pathData="M0,74 L320,74" />
+
+    <!-- Moon: waxing crescent, upper right -->
+    <path android:fillColor="#FFD166"
+        android:pathData="M282,36 a14,14,0,1,0,0.01,0z" />
+    <path android:fillColor="#141B2D"
+        android:pathData="M277,36 a10,10,0,1,0,0.01,0z" />
+
+    <!-- The cast on the couch: sitting ON the horizon, slightly overlapping, looking right
+         (toward the telly). Staggered heights — Dillian and Leilani (kids) in front,
+         Sam and Uncle Lol (grown-ups) behind. All eyes looking right. -->
+
+    <!-- Sam (green square) — behind, left of centre -->
+    <path android:fillColor="#AAEA49"
+        android:pathData="M88,30 h44 v44 h-44z" />
+    <!-- Eyes looking right -->
+    <path android:fillColor="#0F173E"
+        android:pathData="M103,50 a3,4,0,1,1,6,0 a3,4,0,1,1,-6,0
+                          M115,50 a3,4,0,1,1,6,0 a3,4,0,1,1,-6,0" />
+    <!-- Shadow under Sam -->
+    <path android:fillColor="#000000" android:fillAlpha="0.15"
+        android:pathData="M94,74 a16,4,0,1,1,32,0 a16,4,0,1,1,-32,0" />
+
+    <!-- Uncle Lol (blue quarter-circle) — behind, right of centre -->
+    <path android:fillColor="#2A85FF"
+        android:pathData="M194,30 L238,30 A44,44,0,0,1,194,74z" />
+    <!-- Eyes looking right -->
+    <path android:fillColor="#0F173E"
+        android:pathData="M207,50 a3,4,0,1,1,6,0 a3,4,0,1,1,-6,0
+                          M219,50 a3,4,0,1,1,6,0 a3,4,0,1,1,-6,0" />
+    <!-- Shadow -->
+    <path android:fillColor="#000000" android:fillAlpha="0.15"
+        android:pathData="M200,74 a19,4,0,1,1,38,0 a19,4,0,1,1,-38,0" />
+
+    <!-- Dillian (gold triangle) — in front, left -->
+    <path android:fillColor="#FFB900"
+        android:pathData="M56,34 L82,74 L30,74z" />
+    <!-- Eyes looking right -->
+    <path android:fillColor="#0F173E"
+        android:pathData="M49,56 a3,4,0,1,1,6,0 a3,4,0,1,1,-6,0
+                          M59,56 a3,4,0,1,1,6,0 a3,4,0,1,1,-6,0" />
+    <!-- Shadow -->
+    <path android:fillColor="#000000" android:fillAlpha="0.15"
+        android:pathData="M42,74 a14,3,0,1,1,28,0 a14,3,0,1,1,-28,0" />
+
+    <!-- Leilani (orange circle) — in front, right -->
+    <path android:fillColor="#EE5A22"
+        android:pathData="M160,52 a22,22,0,1,1,0.01,0z" />
+    <!-- Eyes looking right -->
+    <path android:fillColor="#0F173E"
+        android:pathData="M153,49 a3,4,0,1,1,6,0 a3,4,0,1,1,-6,0
+                          M163,49 a3,4,0,1,1,6,0 a3,4,0,1,1,-6,0" />
+    <!-- Shadow -->
+    <path android:fillColor="#000000" android:fillAlpha="0.15"
+        android:pathData="M145,74 a15,3,0,1,1,30,0 a15,3,0,1,1,-30,0" />
+
+    <!-- gra·phene wordmark, bottom right, very quiet -->
+    <path android:fillColor="#5D6B85"
+        android:pathData="M220,166 L220,166" />
+
+</vector>

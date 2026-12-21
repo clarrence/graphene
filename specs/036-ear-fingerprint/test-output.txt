@@ -1,0 +1,6 @@
+hashes: A=2590 B=2496 query=2293
+A vs A (self)        : 6818
+A vs A noisy, -0.5 s : 5206
+B vs A noisy, -0.5 s : 561
+A vs B               : 712
+fingerprint 12 s of audio: 2.5 ms on this Mac (JIT warm-up included)

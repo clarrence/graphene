@@ -1,0 +1,21 @@
+20:13:10 graphene on_screen=tv.graphene CPU=43.599 GPU=33.91 BATTERY=33.2 SKIN=33.757  353%idle
+20:14:11 graphene on_screen=tv.graphene CPU=43.63 GPU=33.849 BATTERY=33.122 SKIN=33.696  365%idle
+20:15:12 graphene on_screen=tv.graphene CPU=43.183 GPU=33.71 BATTERY=32.994 SKIN=33.563  348%idle
+20:16:12 graphene on_screen=tv.graphene CPU=43.018 GPU=33.621 BATTERY=32.891 SKIN=33.475  361%idle
+20:17:13 graphene on_screen=tv.graphene CPU=42.89 GPU=33.505 BATTERY=32.773 SKIN=33.386  355%idle
+20:18:14 graphene on_screen=tv.graphene CPU=42.9 GPU=33.491 BATTERY=32.758 SKIN=33.347  359%idle
+20:19:14 graphene on_screen=tv.graphene CPU=42.731 GPU=33.417 BATTERY=32.67 SKIN=33.264  369%idle
+20:20:15 graphene on_screen=tv.graphene CPU=42.65 GPU=33.374 BATTERY=32.639 SKIN=33.221  353%idle
+20:21:16 graphene on_screen=tv.graphene CPU=42.536 GPU=33.284 BATTERY=32.583 SKIN=33.179  345%idle
+20:22:16 graphene on_screen=tv.graphene CPU=42.424 GPU=33.228 BATTERY=32.534 SKIN=33.129  355%idle
+20:23:24 stockhome on_screen=com.amazon.tv.launcher CPU=44.031 GPU=33.716 BATTERY=32.984 SKIN=33.587  356%idle
+20:24:24 stockhome on_screen=com.amazon.tv.launcher CPU=44.594 GPU=33.963 BATTERY=33.235 SKIN=33.832  359%idle
+20:25:25 stockhome on_screen=com.amazon.tv.launcher CPU=45.12 GPU=34.147 BATTERY=33.42 SKIN=34.023  355%idle
+20:26:26 stockhome on_screen=com.amazon.tv.launcher CPU=44.638 GPU=34.222 BATTERY=33.511 SKIN=34.088  69%idle
+20:27:27 stockhome on_screen=com.amazon.tv.launcher CPU=45.059 GPU=34.37 BATTERY=33.682 SKIN=34.267  359%idle
+20:28:27 stockhome on_screen=com.amazon.tv.launcher CPU=45.541 GPU=34.54 BATTERY=33.835 SKIN=34.42  347%idle
+20:29:28 stockhome on_screen=com.amazon.tv.launcher CPU=45.714 GPU=34.643 BATTERY=33.922 SKIN=34.514  284%idle
+20:30:29 stockhome on_screen=com.amazon.tv.launcher CPU=45.369 GPU=34.674 BATTERY=33.956 SKIN=34.526  369%idle
+20:31:29 stockhome on_screen=com.amazon.tv.launcher CPU=45.717 GPU=34.774 BATTERY=34.044 SKIN=34.621  348%idle
+20:32:30 stockhome on_screen=com.amazon.tv.launcher CPU=45.846 GPU=34.863 BATTERY=34.182 SKIN=34.759  356%idle
+done

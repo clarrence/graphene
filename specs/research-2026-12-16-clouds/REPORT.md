@@ -1,0 +1,47 @@
+# Cloud study and technique (photo-derived v2)
+
+All paths under /private/tmp/claude-501/s/703662347501/scratchpad/clouds/ . Final stills: stills2/*.png (1920x1080, horizon y=400). Contact sheet: contact.png. Textures: textures/*.webp (+ .png/.pgm). Code: extract.py (photo -> maps), r2.py (render = what the Canvas does). Older noise-based attempt (rejected): stills/, render.py.
+
+## 1. What the six EXRs showed
+MEASURED (sky only, trees masked; exposure differs per picture so compare shapes and ratios, not absolute values; 19-55 is night, noise only, excluded; the 08-00 15-12 file has a blurred stitch patch; no picture contains visible rain):
+- Brightness rises with height under cloud: overcast noon 12-36 median luminance 0.54 (7-15 deg) to 1.16 (52-60 deg), x2.1; 15-49 0.29 to 0.65 (x2.3); 08-00 16-12 0.20 to 0.58 (x2.9); 08-50 15-12 only x1.4. The horizon is the darkest part of an overcast sky.
+- Colour: overcast noon is near neutral cool (B/R 1.15-1.17 at every height). 15-49 is bluer-grey (B/R 1.38-1.41). 08-00 16-12 is violet (B/R 1.5, G low). 08-50 15-12 goes from B/R 1.15 low to 1.41 high (haze greys the horizon). Dawn: sun-side horizon (az ~ -150, el 4-8) rgb 0.67/0.32/0.24, up to 22 deg 0.75/0.51/0.47; away side 2 stops darker (0.16/0.13/0.16); non-pink sky lavender 0.38/0.38/0.48; pink lit cloud 0.60/0.38/0.37, only 4.5% of pixels, mostly below 25 deg.
+- Cloud vs gap (08-50 15-12, split by B/R, threshold 1.49): gaps B/R 1.7 and 0.58x the luminance of cloud (cloud 0.50/0.54/0.59, gap 0.26/0.32/0.44); 38% of pixels were gap. At dawn it reverses: blue gaps 1.31x brighter than pink-grey cloud. Dark vs light quartile of cloud: 0.78 stops (overcast) to 1.2 stops (broken).
+- Structure by height (std of detrended log2 luminance, stops): overcast noon 0.31 at 15-22 deg, 0.17 at 22-30, 0.08 at 30-37, 0.04-0.06 above 37. Broken (08-50): 0.31/0.21/0.18/0.19/0.13. So contrast fades fast with height under overcast; this is why a flat grey sky feels "empty" when the structure is only low and soft.
+- Feature size (autocorrelation half-width): across 2.7-6 deg at 15-30 deg up, 6-13 deg at 30-45, 25+ deg overhead (bands); up/down 2.2-3.7 deg low, 4-6 mid, 7-15 high. Across/up ratio ~0.9-1.3 at 15-22 deg and 1.6-3.5 above. So the plain "stretched toward the horizon" idea is NOT clearly supported: perspective theory says 1/sin(el), the data show roughly round features near the horizon and elongated ones higher. Photographed bands are layered strata, not a stretched noise.
+- Edges: |gradient| of log2 luminance (stops/deg, 1 deg blur) median 0.024 (overcast) vs 0.043-0.048 (broken); 90th percentile 0.049 vs 0.09-0.10; i.e. overcast edges are about 2x softer. Spectrum slope (1D power, horizontal) -1.4 to -2.3, vertical -1.6 to -2.7 (smoother vertically).
+- Light side: in the two low-sun pictures the brighter side of a cloud edge faces the sun side (mean signed azimuthal gradient / mean abs = +0.30 dawn, +0.39 08-50); under overcast ~ +0.07 (none). Light edge only appears when the sun is there.
+GUESS: clear-day colours (no clear picture exists), rain look (no rain in the photographs), the idea that light maps correlate with lit sides for every picture.
+
+## 2. What makes each sky read (looked at the strips)
+- Overcast noon: no features above 35 deg; smudged darker masses low down; edges dissolve; bright zenith, dark rim all round.
+- Broken cloud with blue (08-50): thin semi-transparent veils and a contrail; blue is darker than cloud; glow in one low corner.
+- Dawn pink: rows of tiny altocumulus flecks, pink only on their undersides facing the low sun, lavender between; warm band at the horizon on one side only.
+- 15-49: big bruise-coloured soft masses with fuzzy edges over a flat dark lower band, a lighter high deck.
+
+## 3. Technique (photo cut-outs, 3 pairs of 256x96 8-bit maps)
+Extraction (extract.py, once on the Mac): take el 3-52 deg, 360 deg; mask trees (dark connected components touching the bottom, dilated 2 deg), fill holes by normalised blur; divide luminance by a mask-aware blur (sigma 9 deg up, 24 deg across) -> light = log2 ratio; cue = log(B/R) minus its blur; keep 14-50 deg; average to 256x96. Coverage map: A = -cue (grey = cloud, blue = gap); C and D = -light (darker than surroundings = thick belly). Light map = brightness against surroundings (A: only inside cloud, light*clip((cov-0.35)/0.3)). Both maps blurred (sigma 0.9 texel up, 1.4 across) then histogram-equalised (rank to 0..255), so a cover slider c equals the area fraction exactly. Textures: A = broken/veils (08-50 15-12), C = bruised masses (15-49), D = overcast smudges (12-36). Total 11,816 bytes WebP q70 (below).
+
+Draw (r2.py clouds()): per sky pixel row y<400: el = 2 + (400-y)/8.3 deg, v = clamp((50-el)/48*95, 0, 95); column x: u = ((x-960)/11 + az0 + drift)/360*256 (wraps). 11 px/deg across, 8.3*1.33 = 11 px/deg up (true proportions). Bilinear. Engine equivalent: one drawBitmap with matrix scale (sx=15.4 px/texel, sy=4.2 px/texel), tiled twice for the wrap; drift = translate, ~0.1 px/s or only with the time slider.
+- base sky = 3-stop gradient (zenith y=0, middle y=200, horizon y=400) from the launcher rows, then toward navy #0A0D12 (x0.92, power 0.8) between y=400 and 1080. Day: #2456C8 / #6FA0E0 / #FFE9B8. Dusk (sun 2 deg): rows h=0 and h=5 mixed 0.4: zen #1B2A5C..#2A4E9C, mid #8A4A7A..#C88A8A, hor #FF7A3C..#FFC27A. Grey pull as the launcher: colour = mix(colour, grey_row, cloud^2 * 0.66), grey rows #5E7A90 / #8FA3B0 / #B9C4C0. Rain: mix toward navy by wet (0.20 in the still).
+- coverage alpha a = clamp((cov - (1-c)) / soft + 0.5, 0, 1) * Amax * (1 - haze), soft = 0.22 + 0.30 c^2 (overcast stills use 0.55), haze = smoothstep(260, 400, y). Pixel = mix(pixel, SHADE, a).
+- light alpha b = clamp((light - th)/(1 - th), 0, 1)^1.3 * Bmax * clamp(1.6 c, 0, 1) [* yl(y) at dusk]. Pixel = mix(pixel, SUN, b). Engine: the thresholds are one ColorMatrix gain/bias on an ALPHA_8 bitmap (gain = 1/soft, bias = 0.5 - (1-c)/soft), changed only when cover changes; light layer drawn the same way with its own matrix.
+Parameters used: clear c=0.10 A az0 40, SHADE #DDE8F4 Amax .55, SUN #FFF, Bmax .7, th .15; broken c=0.40 A az0 40, SHADE #8FA3B8 Amax .85, SUN #FFF8E8, Bmax 1.0, th .15; overcast c=0.92 D az0 250, SHADE #566878 Amax .62, SUN #EDF1F3 Bmax .40 th .35 soft .55; drizzle same with Amax .55 Bmax .32; rain c=0.97 C az0 160, SHADE #3A4856 Amax .60 SUN #8A9AA8 Bmax .30 th .45 soft .55; sunset c=0.45 A az0 200, SHADE #7A4C66 Amax .62, SUN #FFA070 Bmax 1.0 th .12, yl = 0.55 + 0.45*smoothstep(150, 380, y), soft .45, then one radial coral glow (#FF8A55, centre (1380,392), radii 1300x260, alpha 0.75*(1-r)^1.4, screen blend) and a darkening away from the sun (max 0.35 x smoothstep(0,1900,|x-1380|) x smoothstep(0,400,y)).
+- Rain (no texture): dark base = mix toward #10151C by 0.38 * smoothstep(0,150,y)*(1-smoothstep(190,330,y)); horizon mist = mix toward #B4BFC4 by 0.45*smoothstep(230,400,y); 6 veils, each a vertical Gaussian soft stripe, alpha exp(-1.2 dx^2), colour #93A3B1, (centre x, width px, alpha, slant px/px) = (200,190,.55,.14) (520,95,.45,.12) (820,250,.50,.15) (1130,130,.46,.13) (1450,210,.55,.14) (1760,100,.40,.12), vertical profile smoothstep(0,.35,t)*(1-smoothstep(.82,1,t)) from y=170 to 400. Engine: one tiny shared 64x128 Gaussian-stripe bitmap, drawn 6 times with a skew matrix (or six drawRect with a RadialGradient scaled), no per-frame work. 40 very short streaks (22-55 px, slant 0.2, alpha 0.075 = 19/255, #DCE6F0) as drawLine, real rain only.
+- Drizzle: pale even veil mix toward #C4CDCC by 0.40*smoothstep(40,400,y); then toward the sky's own mean by 0.18 (contrast down). No streaks.
+Cost: 3 maps pairs 6 x 24 KB A8 (147 KB RAM if all loaded; load just the pair in use: 49 KB), 2-3 drawBitmap + 2 ColorFilters per redraw, a few gradient fills; no per-pixel shader, no allocation per frame; at rest zero frames.
+
+## 4. Texture bytes (WebP quality 70, method 6)
+A_cov 2194, A_light 2268, C_cov 1978, C_light 2000, D_cov 1676, D_light 1700 = 11,816 bytes total (limit 25,000). Files in textures/. Note: 8-bit equalised maps; WebP q70 may show faint blocking on the maps (not yet checked in a render).
+
+## 5. Stills (stills2/)
+1_clear, 2_broken40, 3_overcast90, 4_drizzle, 5_rain, 6_sunset_broken (.png and .ppm). Revisions: v1 noise textures (rejected: speckle, barcode rain), v2 photo maps hard edged (cut-out look), v3 smoothed + re-equalised maps, light layer inside clouds, haze fade at the horizon, rain redone as veils; v4 widened horizon haze (140 px) and lighter veils.
+
+## 6. Still weak (honest)
+- Cloud interiors are only two-tone (belly colour + lit colour); real lit sides vary more. 
+- Maps stretched from 14-50 deg over the full sky height, so the lowest 12 deg of picture comes from the higher texture rows; fine near-horizon structure is missing.
+- Some "liquid" contours remain from the tree hole filling and the vertical stretch (sunset left side, C map bottom). Fine horizontal hatching just visible on overcast (8-bit rank maps).
+- Overcast reads as blue-grey with pale patches, because the launcher's grey rows are blue; the photograph is neutral grey (B/R 1.15).
+- Rain veils are Gaussian stripes, not tied to the cloud above; texture C has no rain-specific structure. Drizzle is a wash, possibly too plain.
+- Only 3 photographs used; with 3 repeating looks, drift reveals the same shapes. The dawn photo (B) gave unusable maps (terracing) and was dropped.
+- Not run on the stick; no timing measured.

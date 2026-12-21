@@ -1,0 +1,13 @@
+# Laurie's skies, packed (specs/038). One line a sky, made by tools on the Mac from her full-circle photographs.
+# key | kind | light: across 0-360 from the picture's left, degrees up | median light | overhead, mid sky, horizon, ground colours | skyline: 72 steps round the circle, each a height 0-f where f is that sky's 'top' degrees | top
+# kind is my reading: day = median light over 0.05, dusk = a low sun or glow, night = dark with a point light (the moon). Not known: when each was taken, or north.
+0625a54e|day|28,71|0.0675|D6E1E5,B7C9D1,768580,5B6F52|553222223688888998bcdeeeeeddddaaaabcdeedcbaaaa9988776337b9cfffefeefdcc9b|42
+1e863749|night|149,34|0.0029|929295,A2A0A2,A8A29E,5F5E5B|777788988554acc922211222420025664468cdcdec9889aa53343368afff743332288877|19
+415f8823|dusk|62,6|0.0205|B7C9D4,C7D0D7,998273,5F5D47|becec1112122222227a99986567aceefffffeddda85679abccba97776666533338baeffe|40
+73520073|day|156,78|0.1082|CFD2CD,C0C4BD,737669,6A713D|3423223322662333344664355ccba99aacedcb897aeffffa668cc88974556bb811111111|30
+84a9c8ce|day|47,4|0.0808|C9D8DD,BCCDD3,606E6D,5B6C4C|2345433445544334443663355434666659999bbb86665bcd989ab87799ffffc9764aa732|35
+aedd21e4|day|209,16|0.2139|7D8FB0,899FBD,646D73,5A6B5F|e951000212121222224455228bb934435668878aa95789cddbcffeaaacffd87677676688|22
+bfccebc3|night|107,47|0.0027|ADAAAF,BAB6BA,B1A49F,68665B|544112221dffb335567655659bb9bdeed99bb86666667eff86322112a321220016110255|20
+c2264588|day|98,0|0.0985|BDD0D7,A5BCC6,62756D,566B49|aabcdcbb66665566bcffb4444558895569aaa8adecefebbbdd98cb8898bce9744444affd|23
+cd2c89ac|deep night|12,0|0.0012|7A7A7A,888B8A,808384,757575|db9aabbba9ddfebcb414f80b0b0507adb63a06ff88000e00000000009000000000000b39|7
+e35e422e|night|171,47|0.0048|939097,A39EA2,A09188,5D5849|333222223222100101100002224ab7874566426667bdefff668888659955554556654334|26

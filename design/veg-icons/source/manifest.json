@@ -1,0 +1,259 @@
+{
+  "project": "Graphene",
+  "collection": "fruits-and-vegetables",
+  "format": "svg",
+  "png_size": null,
+  "preset": null,
+  "icons": [
+    {
+      "id": 513695,
+      "slug": "broccoli",
+      "title": "Broccoli",
+      "collection": "fruits-and-vegetables-line-icons-2",
+      "source": "https://www.svgrepo.com/svg/513695/broccoli/",
+      "license": "SVG Repo License",
+      "license_url": "https://www.svgrepo.com/page/licensing/#SVG%20Repo",
+      "file": "513695-broccoli.svg"
+    },
+    {
+      "id": 513696,
+      "slug": "banana",
+      "title": "Banana",
+      "collection": "fruits-and-vegetables-line-icons-2",
+      "source": "https://www.svgrepo.com/svg/513696/banana/",
+      "license": "SVG Repo License",
+      "license_url": "https://www.svgrepo.com/page/licensing/#SVG%20Repo",
+      "file": "513696-banana.svg"
+    },
+    {
+      "id": 513697,
+      "slug": "blueberry",
+      "title": "Blueberry",
+      "collection": "fruits-and-vegetables-line-icons-2",
+      "source": "https://www.svgrepo.com/svg/513697/blueberry/",
+      "license": "SVG Repo License",
+      "license_url": "https://www.svgrepo.com/page/licensing/#SVG%20Repo",
+      "file": "513697-blueberry.svg"
+    },
+    {
+      "id": 513698,
+      "slug": "avocado",
+      "title": "Avocado",
+      "collection": "fruits-and-vegetables-line-icons-2",
+      "source": "https://www.svgrepo.com/svg/513698/avocado/",
+      "license": "SVG Repo License",
+      "license_url": "https://www.svgrepo.com/page/licensing/#SVG%20Repo",
+      "file": "513698-avocado.svg"
+    },
+    {
+      "id": 513699,
+      "slug": "avocados",
+      "title": "Avocados",
+      "collection": "fruits-and-vegetables-line-icons-2",
+      "source": "https://www.svgrepo.com/svg/513699/avocados/",
+      "license": "SVG Repo License",
+      "license_url": "https://www.svgrepo.com/page/licensing/#SVG%20Repo",
+      "file": "513699-avocados.svg"
+    },
+    {
+      "id": 513700,
+      "slug": "carrot",
+      "title": "Carrot",
+      "collection": "fruits-and-vegetables-line-icons-2",
+      "source": "https://www.svgrepo.com/svg/513700/carrot/",
+      "license": "SVG Repo License",
+      "license_url": "https://www.svgrepo.com/page/licensing/#SVG%20Repo",
+      "file": "513700-carrot.svg"
+    },
+    {
+      "id": 513701,
+      "slug": "food",
+      "title": "Food",
+      "collection": "fruits-and-vegetables-line-icons-2",
+      "source": "https://www.svgrepo.com/svg/513701/food/",
+      "license": "SVG Repo License",
+      "license_url": "https://www.svgrepo.com/page/licensing/#SVG%20Repo",
+      "file": "513701-food.svg"
+    },
+    {
+      "id": 513702,
+      "slug": "chilli",
+      "title": "Chilli",
+      "collection": "fruits-and-vegetables-line-icons-2",
+      "source": "https://www.svgrepo.com/svg/513702/chilli/",
+      "license": "SVG Repo License",
+      "license_url": "https://www.svgrepo.com/page/licensing/#SVG%20Repo",
+      "file": "513702-chilli.svg"
+    },
+    {
+      "id": 513703,
+      "slug": "eggplant",
+      "title": "Eggplant",
+      "collection": "fruits-and-vegetables-line-icons-2",
+      "source": "https://www.svgrepo.com/svg/513703/eggplant/",
+      "license": "SVG Repo License",
+      "license_url": "https://www.svgrepo.com/page/licensing/#SVG%20Repo",
+      "file": "513703-eggplant.svg"
+    },
+    {
+      "id": 513704,
+      "slug": "corn",
+      "title": "Corn",
+      "collection": "fruits-and-vegetables-line-icons-2",
+      "source": "https://www.svgrepo.com/svg/513704/corn/",
+      "license": "SVG Repo License",
+      "license_url": "https://www.svgrepo.com/page/licensing/#SVG%20Repo",
+      "file": "513704-corn.svg"
+    },
+    {
+      "id": 513705,
+      "slug": "cherry",
+      "title": "Cherry",
+      "collection": "fruits-and-vegetables-line-icons-2",
+      "source": "https://www.svgrepo.com/svg/513705/cherry/",
+      "license": "SVG Repo License",
+      "license_url": "https://www.svgrepo.com/page/licensing/#SVG%20Repo",
+      "file": "513705-cherry.svg"
+    },
+    {
+      "id": 513706,
+      "slug": "garlic",
+      "title": "Garlic",
+      "collection": "fruits-and-vegetables-line-icons-2",
+      "source": "https://www.svgrepo.com/svg/513706/garlic/",
+      "license": "SVG Repo License",
+      "license_url": "https://www.svgrepo.com/page/licensing/#SVG%20Repo",
+      "file": "513706-garlic.svg"
+    },
+    {
+      "id": 513707,
+      "slug": "lemon",
+      "title": "Lemon",
+      "collection": "fruits-and-vegetables-line-icons-2",
+      "source": "https://www.svgrepo.com/svg/513707/lemon/",
+      "license": "SVG Repo License",
+      "license_url": "https://www.svgrepo.com/page/licensing/#SVG%20Repo",
+      "file": "513707-lemon.svg"
+    },
+    {
+      "id": 513708,
+      "slug": "lettuce",
+      "title": "Lettuce",
+      "collection": "fruits-and-vegetables-line-icons-2",
+      "source": "https://www.svgrepo.com/svg/513708/lettuce/",
+      "license": "SVG Repo License",
+      "license_url": "https://www.svgrepo.com/page/licensing/#SVG%20Repo",
+      "file": "513708-lettuce.svg"
+    },
+    {
+      "id": 513709,
+      "slug": "leek",
+      "title": "Leek",
+      "collection": "fruits-and-vegetables-line-icons-2",
+      "source": "https://www.svgrepo.com/svg/513709/leek/",
+      "license": "SVG Repo License",
+      "license_url": "https://www.svgrepo.com/page/licensing/#SVG%20Repo",
+      "file": "513709-leek.svg"
+    },
+    {
+      "id": 513710,
+      "slug": "grapes",
+      "title": "Grapes",
+      "collection": "fruits-and-vegetables-line-icons-2",
+      "source": "https://www.svgrepo.com/svg/513710/grapes/",
+      "license": "SVG Repo License",
+      "license_url": "https://www.svgrepo.com/page/licensing/#SVG%20Repo",
+      "file": "513710-grapes.svg"
+    },
+    {
+      "id": 513711,
+      "slug": "kiwi",
+      "title": "Kiwi",
+      "collection": "fruits-and-vegetables-line-icons-2",
+      "source": "https://www.svgrepo.com/svg/513711/kiwi/",
+      "license": "SVG Repo License",
+      "license_url": "https://www.svgrepo.com/page/licensing/#SVG%20Repo",
+      "file": "513711-kiwi.svg"
+    },
+    {
+      "id": 513712,
+      "slug": "mango",
+      "title": "Mango",
+      "collection": "fruits-and-vegetables-line-icons-2",
+      "source": "https://www.svgrepo.com/svg/513712/mango/",
+      "license": "SVG Repo License",
+      "license_url": "https://www.svgrepo.com/page/licensing/#SVG%20Repo",
+      "file": "513712-mango.svg"
+    },
+    {
+      "id": 513713,
+      "slug": "paprika",
+      "title": "Paprika",
+      "collection": "fruits-and-vegetables-line-icons-2",
+      "source": "https://www.svgrepo.com/svg/513713/paprika/",
+      "license": "SVG Repo License",
+      "license_url": "https://www.svgrepo.com/page/licensing/#SVG%20Repo",
+      "file": "513713-paprika.svg"
+    },
+    {
+      "id": 513714,
+      "slug": "strawberry",
+      "title": "Strawberry",
+      "collection": "fruits-and-vegetables-line-icons-2",
+      "source": "https://www.svgrepo.com/svg/513714/strawberry/",
+      "license": "SVG Repo License",
+      "license_url": "https://www.svgrepo.com/page/licensing/#SVG%20Repo",
+      "file": "513714-strawberry.svg"
+    },
+    {
+      "id": 513715,
+      "slug": "potatoes",
+      "title": "Potatoes",
+      "collection": "fruits-and-vegetables-line-icons-2",
+      "source": "https://www.svgrepo.com/svg/513715/potatoes/",
+      "license": "SVG Repo License",
+      "license_url": "https://www.svgrepo.com/page/licensing/#SVG%20Repo",
+      "file": "513715-potatoes.svg"
+    },
+    {
+      "id": 513716,
+      "slug": "mushrooms",
+      "title": "Mushrooms",
+      "collection": "fruits-and-vegetables-line-icons-2",
+      "source": "https://www.svgrepo.com/svg/513716/mushrooms/",
+      "license": "SVG Repo License",
+      "license_url": "https://www.svgrepo.com/page/licensing/#SVG%20Repo",
+      "file": "513716-mushrooms.svg"
+    },
+    {
+      "id": 513717,
+      "slug": "orange",
+      "title": "Orange",
+      "collection": "fruits-and-vegetables-line-icons-2",
+      "source": "https://www.svgrepo.com/svg/513717/orange/",
+      "license": "SVG Repo License",
+      "license_url": "https://www.svgrepo.com/page/licensing/#SVG%20Repo",
+      "file": "513717-orange.svg"
+    },
+    {
+      "id": 513718,
+      "slug": "paprikas",
+      "title": "Paprikas",
+      "collection": "fruits-and-vegetables-line-icons-2",
+      "source": "https://www.svgrepo.com/svg/513718/paprikas/",
+      "license": "SVG Repo License",
+      "license_url": "https://www.svgrepo.com/page/licensing/#SVG%20Repo",
+      "file": "513718-paprikas.svg"
+    },
+    {
+      "id": 513719,
+      "slug": "water",
+      "title": "Water",
+      "collection": "fruits-and-vegetables-line-icons-2",
+      "source": "https://www.svgrepo.com/svg/513719/water/",
+      "license": "SVG Repo License",
+      "license_url": "https://www.svgrepo.com/page/licensing/#SVG%20Repo",
+      "file": "513719-water.svg"
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+# S2 research: music from three apps (draft, Sonnet helper, 12 Dec 2026)
+
+Thin in places; gaps stated. Confidence in brackets. Measured lines added by the code instance.
+
+1. **SmartTube MediaSession:** helper could not read the code [low]. **Measured on the stick 12 Dec 16:4x:** `app.smarttube.fdroid` holds the media-button session, `PlaybackState state=3`, position and actions present. So it has one.
+2. **nts-tv:** Media3 `MediaSessionService` in `PlaybackService.kt`, one ExoPlayer; plays on after leaving the app; remote play/pause works outside it (README) [med-high]. **Measured 17:1x:** session present, state 3. Whether it sets title metadata: unread.
+3. **Grant recipe:** `adb shell cmd notification allow_listener tv.graphene/<full.Service>` (Fire2MQTT does disallow then allow on Fire OS, Android 11 based: https://github.com/Harrypulvirenti/Fire2MQTT) [med-high]. cleanyourtv PR 173 falls back to `settings put secure enabled_notification_listeners` on Android 8 (https://github.com/Gathin23/cleanyourtv/pull/173). Verify with `settings get secure enabled_notification_listeners`; do not trust the exit code. **Measured:** `cmd notification` exists on this stick.
+4. **Grant surviving updates:** no report either way [low]. Check `NotificationManager.isNotificationListenerAccessGranted(component)` at start; show a plain "listener off" state if false.
+5. **Media keys:** stock Android sends KEYCODE_MEDIA_PLAY_PAUSE to the last active session unless the foreground app handles it first; nts-tv's README supports this on Fire OS [med]. `dispatchMediaKeyEvent` follows the same path [med]. More reliable: `MediaController.getTransportControls()` on the chosen session (needs the grant). Test: `adb shell input keyevent 85` only with Laurie's yes (amendment 6 spirit).
+6. **Bandcamp on TV:** no reports [low]. Touch app, no leanback; probably poor with a D-pad; plays in background on phones with a notification [med-low]. **Measured:** declares two VIEW intent filters (album links may open).
+7. **Deep links:** NTS declares none (**measured**). Bandcamp: likely https App Links [low]. SmartTube: accepts youtube.com VIEW intents [med-low].
+8. Apps on the stick cannot open local ADB to grant themselves anything (https://aftvnews.com/amazon-blocks-long-running-fire-tv-capability-breaking-popular-apps-with-no-warning-and-giving-developers-the-runaround). All grants from the Mac.
+
+**Recommended minimal design.** One empty `NotificationListenerService` subclass; `getActiveSessions(listenerComponent)` on coming back / key / minute tick (no callbacks held at rest); read `getMetadata()` title and `getPlaybackState()` of the first playing session whose package is on a shelf; `getTransportControls()` for play/pause/next; grant once from the Mac and keep a one-line re-grant; draw "listener off" when the grant is missing. Before building: `dumpsys media_session` while each app plays (two of three now measured).

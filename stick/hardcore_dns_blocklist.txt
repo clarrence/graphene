@@ -1,0 +1,22 @@
+# Hardcore ad and tracker blocking for the stick's NextDNS profile. Written 3 Dec 2026. NOT YET ADDED.
+# The 45 names already blocked are in _archive/stick-liberation/scripts/firestick_nextdns_blocklist.txt. None is repeated here.
+# Tags: LIST = on common public block lists, not yet seen in the stick's own log. GUESS = from the name only.
+# Add by hand: my.nextdns.io -> the stick's profile -> Denylist. Undo one: the cross beside it.
+# Undo all DNS blocking at once: adb shell settings put global private_dns_mode off
+
+# 1. Switch on a whole maintained list instead of guessing names (recommended first step):
+#    Privacy -> Blocklists -> add "HaGeZi - Multi PRO" (LIST of ads and trackers, kept up to date by its author).
+#    Privacy -> Native Tracking -> also switch on "Amazon" if it is offered (Alexa is already on).
+#    Expect: the stock home loses picture rows. gra-phene, Stremio and Moonlight do not use them.
+
+# 2. Single names:
+mobileanalytics.us-east-1.amazonaws.com   # LIST: app analytics
+avs-alexa-eu.amazon.com                   # LIST: Alexa voice. Voice is out of scope
+avs-alexa-na.amazon.com                   # LIST: Alexa voice
+api.amazonalexa.com                       # LIST: Alexa
+
+# 3. Asked separately, because it stops system updates (the law: firmware changes need a written undo and a yes):
+# softwareupdates.amazon.com              # LIST: OTA updates. Stopping them also stops security fixes.
+
+# 4. Before adding more names: read the stick's own log (NextDNS -> Logs, filter by the stick) for a day
+#    after the debloat, and add only names that are seen there. That is how the 20:50 list was made.

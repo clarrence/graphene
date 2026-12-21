@@ -1,0 +1,658 @@
+--- /Volumes/OWC-SSD/claude dumping/HomeService.before-count-fix.java	2026-12-13 23:43:39
++++ app/src/tv/graphene/HomeService.java	2026-12-13 23:43:39
+@@ -12,7 +12,7 @@
+  * Off until someone switches it on; the undo is in specs/003-home-and-back.md.
+  */
+ public final class HomeService extends AccessibilityService {
+-    private long last, quietUntil, settings;   // settings: when their Settings screen was last seen
++    private long last, quietUntil, settings, launched;   // settings: when their Settings screen was last seen
+     private int recent;                        // redirects close together
+     private boolean stockFront;                // the last thing we heard was the stock home arriving
+ 
+@@ -64,13 +64,17 @@
+         // Three presses inside eight seconds is someone asking for the stock home on purpose.
+         // Count every press, including ones too close together to act on, or a fast triple-tap
+         // would never reach three.
++        android.util.Log.w("graphene", "home via=window dt=" + (now - last) + " recent=" + recent + " sinceLaunch=" + (now - launched));
++        // One press can announce itself twice, and the second announcement used to be counted as a second press:
++        // two honest presses then read as three, and Home went quiet for thirty seconds (13 Dec 2026). An
++        // announcement within half a second of our own answer is that same press, and is not counted at all.
++        if (now - launched < 500) return;
+         recent = now - last < 8000 ? recent + 1 : 1;
+-        boolean tooSoon = now - last < 400;    // one Home press can announce itself twice
+         last = now;
+         if (recent >= 3) { recent = 0; quietUntil = now + 30000; return; }
+-        if (tooSoon) return;
+         stockFront = false;
+         try {
++            launched = now;
+             startActivity(new Intent(this, MainActivity.class).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK));
+         } catch (RuntimeException refused) {
+             quietUntil = now + 30000;          // the system said no; do not crash, do not nag
+@@ -102,13 +106,14 @@
+             // never just after their Settings opened. Presses are counted as consider() counts them, so
+             // three in a row still mean "leave me on the stock home".
+             if (!stockFront || MainActivity.onScreen || now < quietUntil || now - settings < 4000) return;
++            android.util.Log.w("graphene", "home via=key dt=" + (now - last) + " recent=" + recent + " sinceLaunch=" + (now - launched));
++            if (now - launched < 500) return;
+             recent = now - last < 8000 ? recent + 1 : 1;
+-            boolean tooSoon = now - last < 400;
+             last = now;
+             if (recent >= 3) { recent = 0; quietUntil = now + 30000; return; }
+-            if (tooSoon) return;
+             stockFront = false;
+             try {
++                launched = now;
+                 startActivity(new Intent(HomeService.this, MainActivity.class).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK));
+             } catch (RuntimeException refused) {
+                 quietUntil = now + 30000;
+--- /Volumes/OWC-SSD/claude dumping/GridView.before-almanac.java	2026-12-13 23:43:10
++++ app/src/tv/graphene/GridView.java	2026-12-13 23:49:56
+@@ -140,7 +140,7 @@
+                 postDelayed(idleBlink, BLINK_MS[(person < 0 ? mover : person) & 3]);
+             }
+             if (m == DOZE) { moment = NONE; lock(); }
+-            else if (m == HOP) { person = mover; build(); wipe(mover, 820f); }
++            else if (m == HOP) { person = mover; build(); wipe(mover, 1150f); irisFly = true; }
+             else if (m == HOLD) carryOn(true);
+             else if (m == CLOSED) {        // all eyes open together, one blink; the code prompt gets its 30 s again
+                 wrong = 0;
+@@ -535,7 +535,7 @@
+ 
+     /** Back to the people screen, remembering who left and which tile they were on. */
+     private void leave() {
+-        if (person >= 0) { wasOn = person; spot[person] = focusRow * 8 + focusCol; wipe(person, 560f); }
++        if (person >= 0) { wasOn = person; spot[person] = focusRow * 8 + focusCol; wipe(person, 800f); }
+         person = -1;
+         build();
+     }
+@@ -666,7 +666,7 @@
+                 String p = Apps.TILES[i][0];
+                 boolean console = p.startsWith("console:");
+                 pkgAt[r][c] = Apps.SETTINGS.equals(p) || Apps.DEVICE.equals(p) ? null : console ? p.length() > 8 ? p.substring(8) : null : p;
+-                under[r][c] = console ? open[i] == null ? "not set up" : Apps.TILES[i][4] : open[i] == null ? "not installed" : null;
++                under[r][c] = console ? open[i] == null ? "not set up" : null : open[i] == null ? "not installed" : null;
+                 iconAt[r][c] = icon[i];
+                 if (console) consoleAt[r][c] = ++consoles;
+                 if (++c == PER_LINE) { c = 0; r++; }
+@@ -893,10 +893,10 @@
+         blob(veilCanvas, SKY_L + (SKY_R - SKY_L) * sky.dayFraction, HORIZON + (person < 0 ? 300f : 0f), 1200f, light(), 80f);
+         if (soft == null) { soft = android.graphics.Bitmap.createBitmap(1920, 1080, android.graphics.Bitmap.Config.ARGB_8888); soft.setHasAlpha(false); }
+         new Canvas(soft).drawBitmap(veil, null, SCREEN, airPaint);
+-        int[] veg = Season.MONTH[month];
+-        for (int i = 0; i < 3; i++)
+-            vegHas[i] = i < veg.length && Season.shape(vegLine[i], vegAcc[i], veg[i], -55f, -55f, 110f / 85f);   // centred on nothing: sticker() places them
+-        lifeAt = -1;
++        almOff = 0;
++        almMoon = false;
++        almanac();
++        pillFromX = pillX; pillFromY = pillY;
+         lifeOpen = true;
+         morph();
+         sound(Sound.LAND);
+@@ -929,12 +929,16 @@
+      */
+     private boolean iris;
+     private int irisWho;
+-    private float irisX, irisLen = 1f;
++    private float irisX, irisY, irisLen = 1f;
++    private boolean irisFly;              // going in from the people: the person shrinks across to their mark, to follow by eye
++    private float markY() { return rowCount() > 0 ? rowY[0] - LABEL_TO_TILE : FIRST_LABEL_TOP; }
+     private long irisAt;
+ 
+     private void wipe(int who, float ms) {
+         irisWho = who & 3;
+         irisX = px(who);
++        irisY = P_TOP + ((who & 3) == 0 ? 100f : P_SIZE / 2f);   // the triangle's middle is two thirds of the way down it
++        irisFly = false;
+         irisLen = ms;
+         irisAt = SystemClock.uptimeMillis();
+         iris = true;
+@@ -946,7 +950,7 @@
+         float go = Math.max(0f, (u - 0.2f) / 0.8f);
+         float r = 78f * (1f - 0.28f * (float) Math.sin(Math.PI * Math.min(1f, u / 0.28f)))   // the breath in
+                 * (float) Math.pow(46.0, go * Math.sqrt(go));                                  // and the rush
+-        float turn = go * (0.9f - layer * 0.25f), cy = P_TOP + P_SIZE / 2f, run = u * 9f + layer * 2f;
++        float turn = go * (0.9f - layer * 0.25f), cy = irisY, run = u * 9f + layer * 2f;
+         path.rewind();
+         for (int i = 0; i < 72; i++) {
+             float a = i * 0.0872665f, c = (float) Math.cos(a), sn = (float) Math.sin(a), q;
+@@ -1151,65 +1155,189 @@
+         g.restore();
+     }
+ 
+-    /** The life view: five small cards along the bottom, over the softened scene. Two are real, three are placeholders. */
+-    private void life(Canvas g, Theme t) {
+-        float top = 600f, w = 320f, h = 368f;
+-        note.setTextSize(28f);
+-        for (int k = 0; k < 5; k++) {
+-            float x = LEFT + k * 352f;
+-            fill.setColor(t.tile);
+-            fill.setAlpha(k == 0 ? 0 : 225);        // the stickers lie loose, not in a box
+-            box.set(x, top, x + w, top + h);
+-            g.drawRoundRect(box, 20f, 20f, fill);
+-            fill.setAlpha(255);
+-            head.setColor(t.inkMuted);
+-            if (k > 0) g.drawText(LIFE[k], x + 24f, top + 50f, head);
+-            note.setColor(t.ink);
+-            if (k == 0) {            // in season: a pile of stickers, bottom left. The chosen one is drawn last, on top.
+-                continue;        // drawn after the cards, so a chosen one's name sits over them
+-            } else if (k == 1) {     // the moon, moved here from the day line
+-                moon(g, x + w / 2f, top + 156f, 64f, sky.moonLit, sky.moonWaxing, t);
+-                note.setTextAlign(Paint.Align.CENTER);
+-                g.drawText(sky.moonWaxing ? "growing" : "shrinking", x + w / 2f, top + 276f, note);
+-                note.setColor(t.inkMuted);
+-                g.drawText(moonSoon, x + w / 2f, top + 316f, note);
+-                note.setTextAlign(Paint.Align.LEFT);
+-            } else {
+-                stroke.setColor(k == 2 ? P_COLOUR[3] : t.inkMuted);
+-                stroke.setStrokeWidth(3f);
+-                if (k == 2) {        // water: three waves. Rivers, sea and swimming places are to come.
+-                    for (int i = 0; i < 3; i++) for (int j = 0; j < 6; j++)
+-                        g.drawLine(x + 28f + j * 44f, top + 110f + i * 34f + (j % 2) * 12f, x + 72f + j * 44f, top + 122f + i * 34f - (j % 2) * 12f, stroke);
+-                    g.drawText(weather.tide, x + 24f, top + 244f, note);
+-                    g.drawText(weather.avon, x + 24f, top + 284f, note);
+-                    note.setColor(t.inkMuted);
+-                    g.drawText(weather.river, x + 24f, top + 324f, note);
+-                    if (weather.waterAge.length() > 0) g.drawText(weather.waterAge, x + 160f, top + 50f, note);
+-                    stroke.setStrokeWidth(BORDER_W);
+-                    continue;
+-                } else if (k == 3) { // a shopping list: three empty lines
+-                    for (int i = 0; i < 3; i++) {
+-                        g.drawRoundRect(x + 28f, top + 88f + i * 46f, x + 54f, top + 114f + i * 46f, 5f, 5f, stroke);
+-                        g.drawLine(x + 72f, top + 102f + i * 46f, x + 250f - i * 40f, top + 102f + i * 46f, stroke);
+-                    }
+-                    g.drawText("shopping", x + 24f, top + 262f, note);
+-                } else {             // the month as dots, today marked: that much is real
+-                    for (int d = 0; d < calDays; d++) {
+-                        boolean today = d + 1 == calToday;
+-                        fill.setColor(today ? t.accent : t.inkMuted);
+-                        g.drawCircle(x + 40f + (calStart + d) % 7 * 40f, top + 86f + (calStart + d) / 7 * 30f, today ? 10f : 5f, fill);
+-                    }
+-                    g.drawText("dates", x + 24f, top + 290f, note);
+-                }
+-                note.setColor(t.inkMuted);
+-                g.drawText("to come", x + 24f, top + 334f, note);
+-                stroke.setStrokeWidth(BORDER_W);
++    /*
++     * The almanac (Laurie, 13 Dec 2026: "the vegetables thing is an absolute mess", "moon is meaningless. If you
++     * can't click it, then you can't see the full moon cycle", "why can't we see when the sun comes up the next day
++     * ... attached to the calendar ... scan through the days", "folklore ... the Green Man, but like subtly").
++     * One screen over the softened scene: a month you walk through, and for the chosen day its sun, the next
++     * morning's sunrise, its moon, and one line of old lore. OK opens the whole moon. Studio proposal:
++     * design/studio-grunts/2026-12-13-almanac.md. Everything written here is worked out in almanac(), on a key
++     * press, never while drawing.
++     */
++    private final java.util.Calendar alm = java.util.Calendar.getInstance();
++    private final Sky aSky = new Sky(), bSky = new Sky();
++    private int almOff, almDom, almMonth, almDays, almStart, almTodayDom;
++    private boolean almMoon, aGreen;
++    private float pillX, pillY, pillFromX, pillFromY, aRise, aSet, aNextRise, aAge;
++    private String aMonth = "", aYear = "", aDate = "", aRel = "", aLore = "", aUp = "", aDown = "", aNext = "", aLen = "", aDiff = "", aMoon1 = "", aMoon2 = "", aDayOf = "";
++    private final int[] aMark = new int[32];                     // each day of the month: 0, or 1 new, 2 first quarter, 3 full, 4 last quarter
++    private final String[] aQ = {"", "", "", ""};                // the next of each after the chosen day, with its date
++    private static final String[] QNAME = {"New", "First quarter", "Full", "Last quarter"}, NUM = new String[32];
++    static { for (int i = 0; i < 32; i++) NUM[i] = String.valueOf(i); }
++    private static final int GOLD = 0xFFFFB900, DEEP = 0xFF0B1230;
++
++    private static String hm(float f) { int m = Math.round(f * 1440f) % 1440; return "" + m / 600 + m / 60 % 10 + ":" + m % 60 / 10 + m % 10; }
++    private void skyOn(Sky s, java.util.Calendar c) { long ms = c.getTimeInMillis(); s.update(ms, zone.getOffset(ms)); }
++    /** Which quarter of the moon falls on a day whose moon is this old at noon: 0 to 3, or -1. */
++    private static int quarter(float age) {
++        for (int q = 0; q < 4; q++) {
++            float d = Math.abs(age - q * 7.382647f);
++            if (d < 0.5f || q == 0 && 29.530588f - age < 0.5f) return q;
++        }
++        return -1;
++    }
++
++    private void almanac() {
++        alm.setTimeInMillis(System.currentTimeMillis());
++        alm.set(java.util.Calendar.HOUR_OF_DAY, 12); alm.set(java.util.Calendar.MINUTE, 0); alm.set(java.util.Calendar.SECOND, 0);
++        int tDom = alm.get(java.util.Calendar.DAY_OF_MONTH), tMon = alm.get(java.util.Calendar.MONTH), tYear = alm.get(java.util.Calendar.YEAR);
++        alm.add(java.util.Calendar.DAY_OF_MONTH, almOff);
++        almDom = alm.get(java.util.Calendar.DAY_OF_MONTH);
++        almMonth = alm.get(java.util.Calendar.MONTH);
++        int year = alm.get(java.util.Calendar.YEAR);
++        almTodayDom = almMonth == tMon && year == tYear ? tDom : -1;
++        skyOn(aSky, alm);
++        aRise = aSky.riseFraction; aSet = aSky.setFraction; aAge = aSky.moonAge;
++        aDate = android.text.format.DateFormat.format("EEEE d MMMM", alm).toString();
++        aMonth = android.text.format.DateFormat.format("MMMM", alm).toString();
++        aYear = String.valueOf(year);
++        aRel = almOff == 0 ? "today" : almOff == 1 ? "tomorrow" : almOff == -1 ? "yesterday" : almOff > 0 ? "in " + almOff + " days" : -almOff + " days ago";
++        aLore = Lore.line(almMonth, almDom);
++        aGreen = Lore.old(almMonth, almDom);
++        float len = aSet - aRise;
++        java.util.Calendar c = (java.util.Calendar) alm.clone();
++        c.add(java.util.Calendar.DAY_OF_MONTH, -1); skyOn(bSky, c);
++        int diff = Math.round((len - (bSky.setFraction - bSky.riseFraction)) * 86400f), ad = Math.abs(diff);
++        c.add(java.util.Calendar.DAY_OF_MONTH, 2); skyOn(bSky, c);
++        aNextRise = bSky.riseFraction;
++        int lm = Math.round(len * 1440f), old = Math.round(aAge);
++        aUp = hm(aRise); aDown = hm(aSet); aNext = hm(aNextRise);
++        aLen = lm / 60 + " h " + lm % 60 + " min of daylight";
++        aDiff = ad < 5 ? "the same as the day before" : (ad >= 60 ? ad / 60 + " min " : "") + ad % 60 + " s " + (diff > 0 ? "longer" : "shorter") + " than the day before";
++        aMoon1 = (aSky.moonWaxing ? "Growing, " : "Shrinking, ") + old + (old == 1 ? " day old" : " days old");
++        aMoon2 = Math.round(aSky.moonLit * 100f) + "% lit";
++        aDayOf = "day " + old + " of 29\u00bd";
++        // The next of each quarter after the chosen day. Worked from the moon's average month, so a date can be a day out.
++        for (int q = 0; q < 4; q++) aQ[q] = "";
++        for (int n = 1; n <= 30; n++) {
++            c.setTimeInMillis(alm.getTimeInMillis()); c.add(java.util.Calendar.DAY_OF_MONTH, n); skyOn(bSky, c);
++            int q = quarter(bSky.moonAge);
++            if (q >= 0 && aQ[q].length() == 0) aQ[q] = QNAME[q] + "   " + android.text.format.DateFormat.format("EEE d MMM", c);
++        }
++        // The month's grid, Monday first, and the four quarter days in it.
++        c.setTimeInMillis(alm.getTimeInMillis());
++        almDays = c.getActualMaximum(java.util.Calendar.DAY_OF_MONTH);
++        for (int d = 1; d <= almDays; d++) {
++            c.set(java.util.Calendar.DAY_OF_MONTH, d); skyOn(bSky, c);
++            aMark[d] = quarter(bSky.moonAge) + 1;
++            if (d == 1) almStart = (c.get(java.util.Calendar.DAY_OF_WEEK) + 5) % 7;
++        }
++        int at = almStart + almDom - 1;
++        pillX = 160f + at % 7 * 128f; pillY = 244f + at / 7 * 96f;
++    }
++
++    private static float lit(float age) { return (1f - (float) Math.cos(2 * Math.PI * age / 29.530588)) / 2f; }
++
++    private void life(Canvas g, Theme t) {
++        g.drawColor(0xC80B1230);
++        // The month, on the left.
++        text.setTextSize(56f); text.setColor(t.ink);
++        g.drawText(aMonth, 96f, 118f, text);
++        note.setTextSize(30f); note.setColor(t.inkMuted);
++        g.drawText(aYear, 116f + text.measureText(aMonth), 118f, note);
++        note.setTextSize(28f); note.setTextAlign(Paint.Align.CENTER);
++        for (int i = 0; i < 7; i++) g.drawText("MTWTFSS", i, i + 1, 160f + i * 128f, 182f, note);
++        float px = pillFromX + (pillX - pillFromX) * morph, py = pillFromY + (pillY - pillFromY) * morph;
++        fill.setColor(GOLD);
++        g.drawRoundRect(px - 56f, py - 40f, px + 56f, py + 40f, 40f, 40f, fill);     // the chosen day
++        text.setTextSize(36f); text.setTextAlign(Paint.Align.CENTER);
++        for (int d = 1; d <= almDays; d++) {
++            int at = almStart + d - 1, m = aMark[d];
++            float cx = 160f + at % 7 * 128f, cy = 244f + at / 7 * 96f;
++            boolean on = d == almDom;
++            if (d == almTodayDom && !on) { stroke.setColor(GOLD); stroke.setStrokeWidth(3f); g.drawRoundRect(cx - 56f, cy - 40f, cx + 56f, cy + 40f, 40f, 40f, stroke); }
++            text.setColor(on ? DEEP : t.ink);
++            g.drawText(NUM[d], cx, cy + (m > 0 ? 7f : 13f), text);
++            if (m > 0) {             // a quarter of the moon falls on this day: its small sign under the number
++                int ink = on ? DEEP : t.ink;
++                float my = cy + 25f;
++                stroke.setColor(ink); stroke.setStrokeWidth(2f); fill.setColor(ink);
++                if (m == 3) g.drawCircle(cx, my, 7f, fill);
++                else {
++                    g.drawCircle(cx, my, 6f, stroke);
++                    if (m != 1) { box.set(cx - 6f, my - 6f, cx + 6f, my + 6f); g.drawArc(box, m == 2 ? -90f : 90f, 180f, true, fill); }
++                }
+             }
+         }
+-        int n = Math.min(3, Season.MONTH[month].length);
+-        for (int i = 0; i < n; i++) if (i != lifeAt) sticker(g, t, i);
+-        if (lifeAt >= 0) sticker(g, t, lifeAt);
+-        note.setColor(t.inkMuted);
++        // The chosen day, on the right.
++        text.setTextAlign(Paint.Align.LEFT); note.setTextAlign(Paint.Align.LEFT);
++        text.setTextSize(52f); text.setColor(t.ink);
++        g.drawText(aDate, 1088f, 116f, text);
++        // The Green Man, small, top right: a ring of leaves round a face. His eyes are shut, except on the eight old days.
++        fill.setColor(0xFF3E6B45);
++        g.drawCircle(1776f, 112f, 27f, fill);
++        fill.setAlpha(178);
++        for (int i = 0; i < 12; i++) { g.save(); g.rotate(i * 30f, 1776f, 112f); g.drawOval(1754f, 68f, 1798f, 88f, fill); g.restore(); }
++        fill.setAlpha(255);
++        fill.setColor(NAVY); stroke.setColor(NAVY); stroke.setStrokeWidth(3f);
++        for (int k = -1; k <= 1; k += 2) { if (aGreen) g.drawCircle(1776f + k * 10f, 110f, 4f, fill); else g.drawLine(1776f + k * 10f - 6f, 111f, 1776f + k * 10f + 6f, 111f, stroke); }
++        if (almMoon) {
++            // The whole moon: thirty moons in a ring, new at the top, running clockwise; the chosen day's is ringed.
++            int at = Math.round(aAge * 30f / 29.530588f) % 30;
++            for (int i = 0; i < 30; i++) {
++                double a = 2 * Math.PI * i / 30 - Math.PI / 2;
++                float mx = 1456f + 230f * (float) Math.cos(a), my = 400f + 230f * (float) Math.sin(a), age = i * 29.530588f / 30f;
++                moon(g, mx, my, 18f, lit(age), age < 14.765f, t);
++                if (i == at) { stroke.setColor(GOLD); stroke.setStrokeWidth(3f); g.drawCircle(mx, my, 20f + 10f * morph, stroke); }
++            }
++            moon(g, 1456f, 380f, 75f, aSky.moonLit, aSky.moonWaxing, t);
++            note.setTextSize(30f); note.setColor(t.inkMuted); note.setTextAlign(Paint.Align.CENTER);
++            g.drawText(aDayOf, 1456f, 510f, note);
++            note.setTextAlign(Paint.Align.LEFT);
++            text.setTextSize(34f); text.setColor(t.ink);
++            for (int q = 0; q < 4; q++) g.drawText(aQ[q], 1100f, 760f + q * 52f, text);
++            note.setTextSize(26f);
++            g.drawText("worked from the moon's average month: a date can be a day out", 1100f, 968f, note);
++        } else {
++            note.setTextSize(30f); note.setColor(t.inkMuted);
++            g.drawText(aRel, 1088f, 162f, note);
++            note.setTextSize(28f);
++            g.drawText(aLore, 1088f, 222f, note);
++            // The sun: a day and a half on one line, midnight to the next noon, so the next morning is already there.
++            float x0 = 1088f, hour = 736f / 36f, ly = 400f;
++            stroke.setColor(t.inkMuted); stroke.setStrokeWidth(4f);
++            g.drawLine(x0, ly, 1824f, ly, stroke);
++            g.drawLine(x0 + 24f * hour, ly - 22f, x0 + 24f * hour, ly + 10f, stroke);        // midnight
++            fill.setColor(GOLD);
++            g.drawRect(x0 + aRise * 24f * hour, ly - 18f, x0 + aSet * 24f * hour, ly - 2f, fill);
++            stroke.setColor(GOLD); stroke.setStrokeWidth(3f);
++            g.drawRect(x0 + (24f + aNextRise * 24f) * hour, ly - 17f, 1822f, ly - 3f, stroke);  // the next day's light, not yet: an outline
++            text.setTextSize(44f);
++            g.drawText(aUp, x0 + aRise * 24f * hour, ly + 62f, text);
++            g.drawText(aDown, x0 + aSet * 24f * hour, ly + 62f, text);
++            note.setTextSize(26f);
++            g.drawText("up", x0 + aRise * 24f * hour, ly + 96f, note);
++            g.drawText("down", x0 + aSet * 24f * hour, ly + 96f, note);
++            text.setTextAlign(Paint.Align.RIGHT); note.setTextAlign(Paint.Align.RIGHT);
++            g.drawText(aNext, 1824f, ly + 62f, text);
++            g.drawText("next morning", 1824f, ly + 96f, note);
++            text.setTextAlign(Paint.Align.LEFT); note.setTextAlign(Paint.Align.LEFT);
++            text.setTextSize(36f);
++            g.drawText(aLen, 1088f, 584f, text);
++            note.setTextSize(30f);
++            g.drawText(aDiff, 1088f, 628f, note);
++            // The moon of that day.
++            moon(g, 1163f, 800f, 75f, aSky.moonLit, aSky.moonWaxing, t);
++            text.setTextSize(34f); text.setColor(t.ink);
++            g.drawText(aMoon1, 1270f, 780f, text);
++            g.drawText(aMoon2, 1270f, 824f, note);
++            g.drawText(aQ[2], 1270f, 866f, note);
++        }
++        note.setTextSize(26f); note.setColor(t.inkMuted);
++        g.drawText(almMoon ? "left right: a day     up down: a week     OK or Back: the day" : "left right: a day     up down: a week     OK: the whole moon     Back: out", 96f, 1020f, note);
++        note.setTextSize(28f);
++        text.setTextSize(36f);
++        stroke.setStrokeWidth(BORDER_W);
+     }
+ 
+     /*
+@@ -1371,12 +1499,22 @@
+         pressedAt = SystemClock.elapsedRealtime();
+         if (lifeOpen && (key == KeyEvent.KEYCODE_BACK || key == KeyEvent.KEYCODE_MENU || key == KeyEvent.KEYCODE_ENTER
+                 || key >= KeyEvent.KEYCODE_DPAD_UP && key <= KeyEvent.KEYCODE_DPAD_CENTER)) {
+-            int n = Math.min(3, Season.MONTH[month].length);
+-            if (key == KeyEvent.KEYCODE_DPAD_LEFT && lifeAt >= 0 || key == KeyEvent.KEYCODE_DPAD_RIGHT && lifeAt < n - 1) {
+-                lifeAt += key == KeyEvent.KEYCODE_DPAD_LEFT ? -1 : 1;      // left and right walk along the stickers; -1 is none
+-                sound(Sound.MOVE);
+-                morph();
+-            } else if (e.getRepeatCount() == 0) { lifeOpen = false; shut(1); }   // any other press puts the life view away
++            // The almanac: left and right walk a day, up and down a week; OK opens the whole moon; Back goes out.
++            int step = key == KeyEvent.KEYCODE_DPAD_LEFT ? -1 : key == KeyEvent.KEYCODE_DPAD_RIGHT ? 1
++                    : key == KeyEvent.KEYCODE_DPAD_UP ? -7 : key == KeyEvent.KEYCODE_DPAD_DOWN ? 7 : 0;
++            if (step != 0) {
++                if (Math.abs(almOff + step) > 400) return true;
++                float fx = pillFromX + (pillX - pillFromX) * morph, fy = pillFromY + (pillY - pillFromY) * morph;
++                int was = almMonth;
++                almOff += step;
++                almanac();
++                boolean snap = was != almMonth || e.getRepeatCount() > 0;    // a new month, or a held key: no glide
++                pillFromX = snap ? pillX : fx; pillFromY = snap ? pillY : fy;
++                if (e.getRepeatCount() == 0) { sound(Sound.MOVE); morph(); } else invalidate();
++            } else if (e.getRepeatCount() > 0) return true;
++            else if (key == KeyEvent.KEYCODE_DPAD_CENTER || key == KeyEvent.KEYCODE_ENTER) { almMoon = !almMoon; sound(Sound.LAND); morph(); }
++            else if (almMoon) { almMoon = false; morph(); }
++            else { lifeOpen = false; shut(1); }
+             return true;
+         }
+         if (key == KeyEvent.KEYCODE_F12 || key == KeyEvent.KEYCODE_F11) { Mic.listen(this, key == KeyEvent.KEYCODE_F11); return true; }   // TEST: specs/014 section 6
+@@ -1400,7 +1538,7 @@
+             if (Apps.LOCK && Apps.GROWN_UP[next]) return true;    // cannot skip into a locked shelf
+             spot[person] = focusRow * 8 + focusCol;
+             int col = focusCol;
+-            person = next; build(); wipe(next, 560f);
++            person = next; build(); wipe(next, 800f); irisX = LEFT + 14f; irisY = markY() + 4f + P_EYE_Y[next & 3] * 0.17f;   // from shelf to shelf it opens out of their mark
+             focusCol = rowCount() > 0 ? Math.min(col, label[0].length - 1) : 0;   // keep roughly the same column
+             readSky(); invalidate();
+             return true;
+@@ -1520,6 +1658,16 @@
+                 g.clipOutPath(path);
+                 g.drawColor(k == 0 ? P_COLOUR[irisWho] : blend(P_COLOUR[irisWho], 0xFFFFFFFF, k * 0.36f));
+                 g.restore();
++            }
++            if (irisFly) {       // the person themself: across the colour to their mark, shrinking as they go
++                float f = ease(Math.max(0f, Math.min(1f, (iu - 0.1f) / 0.75f))), sc = 1f - 0.83f * f;
++                float tx = irisX + (LEFT + 14f - irisX) * f, ty = P_TOP + (markY() + 4f - P_TOP) * f;
++                fill.setColor(P_COLOUR[irisWho]);
++                g.save(); g.translate(tx, ty); g.scale(sc, sc); body(g, irisWho, 0f, 0f); g.restore();
++                fill.setColor(NAVY);
++                float er = EYE_R + (2.2f - EYE_R) * f, eg = EYE_GAP / 2f + (4.5f - EYE_GAP / 2f) * f;
++                g.drawCircle(tx - eg, ty + P_EYE_Y[irisWho] * sc, er, fill);
++                g.drawCircle(tx + eg, ty + P_EYE_Y[irisWho] * sc, er, fill);
+             }
+             invalidate();        // it draws itself on until it is open
+         } else iris = false;
+@@ -1585,7 +1733,7 @@
+         boolean slow = wokeUp && pokeAt == wakeAt && e < 667;
+         boolean on = !slow && pokeN > 0 && pokeAt > 0 && e < POKE_MS[kind];
+         float up = 0f, turn = 0f, p = e / 750f;
+-        float rest = !night ? 1f : late && !wokeUp ? 0f : 0.4f;                   // 1 wide, 0.4 half shut, 0 shut
++        float rest = late && !wokeUp ? 0f : 1f;   // shut is the one special mode (asleep, late); otherwise wide. The half-shut night rest read as wrong (Laurie, 13 Dec).                   // 1 wide, 0.4 half shut, 0 shut
+         long es = e - (pokeAt == wakeAt && wokeUp ? 667 : POKE_MS[kind]);         // time since they stopped acting
+         boolean settle = !on && !slow && rest < 1f && pokeAt > 0 && es >= 0 && es < 417;
+         open = open2 = slow ? ease(e / 667f) : on ? 1f : settle ? 1f - (1f - rest) * ease(es / 417f) : rest;
+@@ -1959,31 +2107,25 @@
+             // wiggle" of its own, a pixel or two. They only move while something else is moving.
+             fill.setColor(blend(0xFFF1E9EC, 0xFFFFC9A8, tw));
+             fill.setAlpha(190);
+-            float sec = SystemClock.uptimeMillis() % 1000000L / 1000f;
++            // Clouds from the family's own geometry (Laurie, 13 Dec 2026: "more considered ... towards the brand", and
++            // no eyes: "that's a bit lazy"; studio proposal the same night). Three rigid flat pieces on one flat base:
++            // a quarter circle (Uncle Lol's shape), a circle (Leilani's), a smaller quarter circle turned the other
++            // way. A hard strip of shadow under it does the acting, not a face. One colour; it only scales, never squashes.
++            boolean dayNow = sky.sunHeight > 0f, heavy = weather.cloud > 0.8f || drops > 0;
++            int body = dayNow ? heavy ? 0xFF9AA5BD : blend(0xFFF4F7FB, 0xFFFFC9A8, tw) : heavy ? 0xFF56627F : 0xFF6B7799;
+             for (int i = 0; i < clouds; i++) {
+-                float cx = CLOUD_X[i] - blow * far;          // they come in from upwind and settle
+-                float cy = HORIZON - 28f - (i % 2) * 14f - 60f * grown, cw = CLOUD_W[i] * 0.5f;
+-                // One cloud at a time, cut off dead flat along its base: the bumps used to hang below it
+-                // (Laurie, 13 Dec 2026: "annoying little blobby underhanging bits").
++                float k = CLOUD_W[i] * 0.5f / 68f * 1.15f, ox = CLOUD_X[i] - blow * far, base = HORIZON - 10f - 60f * grown;
+                 path.rewind();
+-                path.addRoundRect(cx, cy - 6f, cx + cw, cy + 18f, 6f, 6f, android.graphics.Path.Direction.CW);
+-                for (int j = 0; j < 3; j++)
+-                    path.addCircle(cx + cw * (0.26f + 0.24f * j) + 1.5f * (float) Math.sin(sec * 0.9f + i * 2f + j * 2.1f),
+-                            cy - (j == 1 ? 15f : 4f) + 1.5f * (float) Math.sin(sec * 0.7f + i + j * 1.7f),
+-                            cw * (j == 1 ? 0.29f : j == 0 ? 0.15f : 0.18f), android.graphics.Path.Direction.CW);
+-                g.save();
+-                g.clipRect(cx - 40f, cy - 200f, cx + cw + 40f, cy + 6f);
++                path.moveTo(ox, base); path.lineTo(ox, base - 20f * k);
++                box.set(ox - 20f * k, base - 20f * k, ox + 20f * k, base + 20f * k); path.arcTo(box, -90f, 90f); path.close();
++                path.addCircle(ox + 32f * k, base - 22f * k, 22f * k, android.graphics.Path.Direction.CW);
++                path.moveTo(ox + 68f * k, base); path.lineTo(ox + 68f * k, base - 16f * k);
++                box.set(ox + 52f * k, base - 16f * k, ox + 84f * k, base + 16f * k); path.arcTo(box, -90f, -90f); path.close();
++                path.addRect(ox, base - 6f * k, ox + 68f * k, base, android.graphics.Path.Direction.CW);
++                fill.setColor(body);
+                 g.drawPath(path, fill);
+-                g.restore();
+-                // Back to the brand (Laurie, 13 Dec 2026): everything of ours has eyes, so the clouds do too. Two
+-                // navy dots. They look towards the sun or the moon, and along the wind while the weather moves.
+-                int was = fill.getColor();
+-                fill.setColor(NAVY);
+-                float ex = cx + cw * 0.5f + skyX * 0.3f + (SKY_L + w * sky.dayFraction > cx ? 1.5f : -1.5f), ey = cy - 9f + skyY * 0.3f, gap = cw * 0.075f + 1.5f;
+-                g.drawCircle(ex - gap, ey, 2.6f, fill);
+-                g.drawCircle(ex + gap, ey, 2.6f, fill);
+-                fill.setColor(was);
+-                fill.setAlpha(190);
++                fill.setColor(blend(body, 0xFF000000, 0.22f));
++                g.drawRect(ox, base, ox + 68f * k, base + 5f * k, fill);
+             }
+             fill.setAlpha(255);
+             fill.setColor(t.inkMuted);
+@@ -2097,23 +2239,40 @@
+                     if (con > 0) { spin(x + TILE_W / 2f, y + TILE_H / 2f, 40f + con * 70f); edge.setStrokeWidth(BORDER_W); edge.setAlpha(150); g.drawRoundRect(box, RADIUS, RADIUS, edge); }
+                     else g.drawRoundRect(box, RADIUS, RADIUS, stroke);
+                 }
++                /*
++                 * The tile is the sign (studio proposal, 13 Dec 2026, after Laurie: "tiny little icons in the corner ...
++                 * laughable", "Empire of Signs"). One large gesture fills the top of the tile with room left empty round
++                 * it; the name is a caption, bottom left. An app wears its own icon, large. A thing no app owns is
++                 * drawn here from flat shapes with the person's colour as its face. Chosen, the eyes belong to the
++                 * sign: on the face of a drawn sign, or peeping over the top edge of an icon.
++                 */
++                if (lit) pose(c, true);
+                 android.graphics.drawable.Drawable pic = iconAt[r][c];
+-                if (pic != null) {                           // the app's own logo, top left, small
+-                    pic.setBounds((int) x + 24, (int) y + 18, (int) x + 72, (int) y + 66);
+-                    pic.setAlpha(missing ? 90 : 255);
++                boolean set = launch[r][c] != null;
++                if (pic != null) {
++                    if (lit) eyes(g, x + 160f, y + 30f, t.ink);     // half hidden behind the icon's top edge
++                    pic.setBounds((int) x + 110, (int) y + 28, (int) x + 210, (int) y + 128);
++                    pic.setAlpha(255);
+                     pic.draw(g);
++                } else if (con > 0 || pkgAt[r][c] == null) sign(g, t, con, x, y, set, lit);
++                else {                                           // an app that is not on this telly: an empty, dashed package
++                    stroke.setColor(t.inkMuted); stroke.setStrokeWidth(3f); stroke.setPathEffect(MISSING);
++                    g.drawRoundRect(x + 72f, y + 26f, x + 248f, y + 122f, 10f, 10f, stroke);
++                    stroke.setPathEffect(null); stroke.setStrokeWidth(BORDER_W);
++                    note.setColor(t.inkMuted); note.setTextAlign(Paint.Align.CENTER);
++                    g.drawText("not installed", x + 160f, y + 83f, note);
++                    note.setTextAlign(Paint.Align.LEFT);
+                 }
+-                if (con > 0) glyph(g, t, con, x + 24f, y + 18f);
+-                text.setColor(missing ? t.inkMuted : t.ink);
+-                g.drawText(label[r][c], x + 24f, y + 102f, text);   // one baseline, note or no note (014)
+-                if (small != null) {
+-                    note.setColor(t.inkMuted);
+-                    g.drawText(small, x + 24f, y + TILE_H - 30f, note);
++                text.setTextSize(30f);
++                text.setColor(set ? t.ink : t.inkMuted);
++                g.drawText(label[r][c], x + 20f, y + 160f, text);
++                text.setTextSize(36f);
++                if (small != null && (con > 0 || pkgAt[r][c] == null)) {      // "not set up", on the name's own line, at the right
++                    note.setColor(t.inkMuted); note.setTextAlign(Paint.Align.RIGHT);
++                    g.drawText(small, x + 300f, y + 160f, note);
++                    note.setTextAlign(Paint.Align.LEFT);
+                 }
+                 if (lit) {
+-                    // Eyes, top right, wherever the moment has got to.
+-                    pose(c, true);
+-                    eyes(g, x + TILE_W - 40f - EYE_GAP / 2f, y + 44f, t.ink);
+                     float back = 1f - ease((SystemClock.uptimeMillis() - glideAt) / 167f);   // the ring glides in, four drawings
+                     box.set(x, y, x + TILE_W, y + TILE_H);
+                     box.offset((glideX - x) * back, (glideY - y) * back);
+@@ -2166,7 +2325,74 @@
+         sweep.setLocalMatrix(turn);
+     }
+ 
+-    /** A console's drawing, 48 px, top left of its tile: white line, one gold part. Made here, no picture file. */
++    private static final android.graphics.DashPathEffect MISSING = new android.graphics.DashPathEffect(new float[] {10f, 8f}, 0f);
++
++    /**
++     * A drawn sign, for a thing no app owns: 0 settings, 1 arcade, 2 sixteen-bit, 3 handheld, 4 the Shard. Flat
++     * shapes inside the tile's box at x, y. The person's colour is its face; the eyes sit on the face when chosen.
++     * Not set up: the face goes grey. Generic forms only, nobody's product.
++     */
++    private void sign(Canvas g, Theme t, int which, float x, float y, boolean set, boolean lit) {
++        int face = set ? P_COLOUR[person & 3] : t.inkMuted, ink = set ? t.ink : t.inkMuted;
++        float ex = 160f, ey = 36f, es = 0.55f;
++        stroke.setColor(ink);
++        stroke.setStrokeCap(Paint.Cap.ROUND);
++        switch (which) {
++            case 0:    // settings: three sliders, a knob on each
++                stroke.setStrokeWidth(8f);
++                for (int i = 0; i < 3; i++) g.drawLine(x + 70f, y + 30f + i * 32f, x + 250f, y + 30f + i * 32f, stroke);
++                fill.setColor(face);
++                g.drawCircle(x + 110f, y + 30f, 18f, fill); g.drawCircle(x + 200f, y + 62f, 18f, fill); g.drawCircle(x + 140f, y + 94f, 18f, fill);
++                ex = 200f; ey = 61f; es = 0.4f;
++                break;
++            case 1:    // arcade: a slab, a shaft, a ball for a face, one button
++                fill.setColor(ink);
++                g.drawRoundRect(x + 80f, y + 96f, x + 240f, y + 120f, 6f, 6f, fill);
++                g.drawCircle(x + 216f, y + 84f, 9f, fill);
++                stroke.setStrokeWidth(10f);
++                g.drawLine(x + 160f, y + 96f, x + 160f, y + 50f, stroke);
++                fill.setColor(face);
++                g.drawCircle(x + 160f, y + 38f, 24f, fill);
++                ey = 37f;
++                break;
++            case 2:    // sixteen-bit: a wide pad, a cross and two buttons
++                fill.setColor(face);
++                g.drawRoundRect(x + 60f, y + 30f, x + 260f, y + 104f, 16f, 16f, fill);
++                fill.setColor(NAVY);
++                g.drawRect(x + 86f, y + 61f, x + 122f, y + 73f, fill); g.drawRect(x + 98f, y + 49f, x + 110f, y + 85f, fill);
++                g.drawCircle(x + 216f, y + 74f, 9f, fill); g.drawCircle(x + 240f, y + 58f, 9f, fill);
++                ex = 163f; ey = 62f; es = 0.6f;
++                break;
++            case 3:    // handheld: a tall body, a screen where the eyes live, a cross and two buttons
++                fill.setColor(face);
++                g.drawRoundRect(x + 118f, y + 10f, x + 202f, y + 122f, 12f, 12f, fill);
++                fill.setColor(ink);
++                g.drawRoundRect(x + 130f, y + 22f, x + 190f, y + 64f, 4f, 4f, fill);
++                fill.setColor(NAVY);
++                g.drawRect(x + 132f, y + 88f, x + 152f, y + 96f, fill); g.drawRect(x + 138f, y + 82f, x + 146f, y + 102f, fill);
++                g.drawCircle(x + 176f, y + 90f, 5f, fill); g.drawCircle(x + 188f, y + 100f, 5f, fill);
++                ey = 43f; es = 0.5f;
++                break;
++            default:   // the Shard: a splinter standing on the attic floor
++                fill.setColor(face);
++                path.rewind(); path.moveTo(x + 130f, y + 122f); path.lineTo(x + 158f, y + 6f); path.lineTo(x + 186f, y + 28f); path.lineTo(x + 202f, y + 122f); path.close();
++                g.drawPath(path, fill);
++                stroke.setStrokeWidth(6f);
++                g.drawLine(x + 96f, y + 122f, x + 236f, y + 122f, stroke);
++                ex = 168f; ey = 70f;
++        }
++        stroke.setStrokeCap(Paint.Cap.BUTT);
++        stroke.setStrokeWidth(BORDER_W);
++        if (lit) {
++            g.save();
++            g.translate(x + ex, y + ey);
++            g.scale(es, es);
++            eyes(g, 0f, 0f, NAVY);
++            g.restore();
++        }
++    }
++
++    /** (The first console drawings, 48 px in a corner: replaced by sign(). Kept out of the build by nobody calling it.) */
+     private void glyph(Canvas g, Theme t, int which, float x, float y) {
+         stroke.setColor(t.ink);
+         stroke.setStrokeWidth(3f);
+=== NEW FILE Lore.java
+package tv.graphene;
+
+/**
+ * Old days and old customs, for the almanac. English and West Country lore, one quiet line each, never
+ * explained and never a forecast. Written and checked by the studio, 13 Dec 2026
+ * (design/studio-grunts/2026-12-13-almanac.md): the month lines marked "medium" there are customs that are
+ * real but whose date or place varies. Moon names are left out on purpose: only two English ones are well
+ * attested, and the popular list is North American.
+ */
+final class Lore {
+    private static final String[] MONTH = {
+        "Old Twelvey: the orchards are wassailed",
+        "Candlemas: the Christmas greenery comes down",
+        "Lady Day: the old new year, until 1752",
+        "All Fools': the joke ends at noon",
+        "Jack-in-the-Green walks out, all leaves",
+        "Midsummer fires on the hills at night",
+        "St Swithin's Day: the apples are christened",
+        "Lammas: the first loaf of the harvest",
+        "Michaelmas: the goose, the rent, the hiring fair",
+        "Punkie Night: lanterns carved from mangolds",
+        "Soul cakes for All Souls'",
+        "The ashen faggot burns on Christmas Eve",
+    };
+    // The eight old days, as month * 100 + day. The solstices and equinoxes move by a day from year to year.
+    private static final int[] DAY = {1221, 202, 320, 501, 621, 801, 922, 1031};
+    private static final String[] OLD = {
+        "Midwinter: the shortest day, and the turn",
+        "Candlemas: a little more light",
+        "Equinox: day and night stand level",
+        "May Day: hawthorn, garlands, the Jack",
+        "Midsummer: the longest day",
+        "Lammas: the first loaf",
+        "Equinox: the night begins to win",
+        "Hallowe'en: the old year's door stands open",
+    };
+
+    /** Is this one of the eight old days? month is 0 for January. */
+    static boolean old(int month, int day) {
+        for (int i = 0; i < DAY.length; i++) if (DAY[i] == (month + 1) * 100 + day) return true;
+        return false;
+    }
+
+    static String line(int month, int day) {
+        for (int i = 0; i < DAY.length; i++) if (DAY[i] == (month + 1) * 100 + day) return OLD[i];
+        return MONTH[month];
+    }
+
+    private Lore() {}
+}

@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- gra-phene's ear: turns a few seconds of sound into words, on the stick itself, with no internet (specs/051-voice-helper.md).
+     Only an app signed with gra-phene's own key may use it. It loads its model only while gra-phene holds it. -->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    package="tv.graphene.ear" android:versionCode="1" android:versionName="0.1">
+    <uses-sdk android:minSdkVersion="28" android:targetSdkVersion="30" />
+    <permission android:name="tv.graphene.permission.HEAR" android:protectionLevel="signature"
+        android:label="hear for gra-phene" />
+    <application android:label="gra-phene ear" android:allowBackup="false" android:extractNativeLibs="true" android:hasCode="true">
+        <service android:name=".Ear" android:exported="true" android:permission="tv.graphene.permission.HEAR" />
+    </application>
+</manifest>

@@ -1,0 +1,15 @@
+build/
+*.keystore
+.DS_Store
+*.apk
+tools/heard/
+
+# the Shard game server login (spec 059), never in git
+shard/romserver/login.txt
+
+# game data from Sam's own discs (004-USM-port tests): owned, never in git, never shared
+/Ultimate98-sam rip test/
+/Ultimate 98-99 addon sam rip test/
+
+# uncompressed research stills (6 MB each)
+*.ppm

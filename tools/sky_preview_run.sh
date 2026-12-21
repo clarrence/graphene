@@ -1,0 +1,2 @@
+#!/bin/bash
+cd "/private/tmp/claude-501/s/430778492874/scratchpad/h"; /opt/homebrew/opt/openjdk@17/bin/javac -cp /Users/laurie/Library/Android/sdk/platforms/android-35/android.jar -d out /Volumes/WorkDrive-2TB/Dropbox/WORK/2026-GrapheneCouch/001-GrapheneCouch/app/src/tv/graphene/Skies.java Prev.java && /opt/homebrew/opt/openjdk@17/bin/java -cp out:/Users/laurie/Library/Android/sdk/platforms/android-35/android.jar tv.graphene.Prev "$@"

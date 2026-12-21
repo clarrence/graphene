@@ -1,0 +1,246 @@
+--- /Volumes/OWC-SSD/claude dumping/Music.before-ear.java	2026-12-13 22:21:37
++++ 001-GrapheneCouch/app/src/tv/graphene/Music.java	2026-12-13 22:21:37
+@@ -22,7 +22,65 @@
+     boolean playing;                      // the session we found is playing right now
+     static int seen = -2;                 // sessions the ear counted when first allowed: -2 never, -1 refused
+     static String last = "";              // the last line read, for the dump
++    String again;                         // no session, but we heard this shelf app playing before it shut its player: OK opens it again
+ 
++    /*
++     * The memory (13 Dec 2026). YouTube shuts its player the moment it leaves the screen, so by the time we are
++     * back in front there is no session left to read. So we listen while we are away: Android tells us when a
++     * shelf app's player starts, changes its title, stops or goes, and we keep the last title and when it stopped.
++     * Nothing is asked on a clock; with no player running nothing here runs. Lost if our process is closed.
++     */
++    static String leftPkg, leftTitle;     // the shelf app last heard playing, and what
++    static long leftAt;                   // when it stopped or went (elapsedRealtime)
++    private static boolean live, watching;
++    private static final java.util.ArrayList<Object> known = new java.util.ArrayList<Object>();
++
++    static void watch(final Context c) {
++        if (watching) return;
++        try {
++            MediaSessionManager m = (MediaSessionManager) c.getSystemService(Context.MEDIA_SESSION_SERVICE);
++            m.addOnActiveSessionsChangedListener(new MediaSessionManager.OnActiveSessionsChangedListener() {
++                @Override public void onActiveSessionsChanged(List<MediaController> all) { hear(all); }
++            }, new ComponentName(c, Ear.class));
++            watching = true;
++            hear(sessions(c));
++        } catch (SecurityException refused) { }
++    }
++
++    private static void hear(List<MediaController> all) {
++        for (int i = 0; all != null && i < all.size(); i++) {
++            final MediaController mc = all.get(i);
++            if (known.contains(mc.getSessionToken())) continue;
++            boolean ours = false;
++            for (int t = 0; t < Apps.TILES.length; t++) ours |= Apps.TILES[t][0].equals(mc.getPackageName());
++            if (!ours) continue;
++            known.add(mc.getSessionToken());
++            mc.registerCallback(new MediaController.Callback() {
++                @Override public void onPlaybackStateChanged(PlaybackState s) { note(mc, false); }
++                @Override public void onMetadataChanged(MediaMetadata m) { note(mc, false); }
++                @Override public void onSessionDestroyed() { known.remove(mc.getSessionToken()); note(mc, true); }
++            });
++            note(mc, false);
++        }
++    }
++
++    private static void note(MediaController mc, boolean gone) {
++        PlaybackState s = gone ? null : mc.getPlaybackState();
++        int st = s == null ? PlaybackState.STATE_NONE : s.getState();
++        String pkg = mc.getPackageName();
++        if (st == PlaybackState.STATE_PLAYING || st == PlaybackState.STATE_BUFFERING) {
++            MediaMetadata md = mc.getMetadata();
++            String title = md == null ? null : md.getString(MediaMetadata.METADATA_KEY_TITLE);
++            if (title == null && md != null) title = md.getString(MediaMetadata.METADATA_KEY_DISPLAY_TITLE);
++            if (title != null || !pkg.equals(leftPkg)) leftTitle = title;
++            leftPkg = pkg;
++            live = true;
++        } else if (live && pkg.equals(leftPkg)) {
++            live = false;
++            leftAt = SystemClock.elapsedRealtime();
++        }
++    }
++
+     /** How many sessions can be seen. Logged once by the ear when it is first allowed. */
+     static int count(Context c) {
+         try { return sessions(c).size(); } catch (SecurityException refused) { return -1; }
+@@ -39,6 +97,7 @@
+         now = null;
+         playing = false;
+         line = "";
++        again = null;
+         try { find(c, paint, width, was); } catch (SecurityException refused) { line = "music: listener off"; }
+         last = line;
+     }
+@@ -65,7 +124,19 @@
+                     now = mc; s = ps; best = rank;
+                 }
+         }
+-        if (now == null) return;
++        if (now == null) {
++            // Nothing to read now. If we heard a shelf app playing before its player went, say so, with how long ago.
++            long min = (SystemClock.elapsedRealtime() - leftAt) / 60000L;
++            if (leftPkg == null || live || min > 360) return;
++            for (int t = 0; t < Apps.TILES.length; t++)
++                if (Apps.TILES[t][0].equals(leftPkg)) name = Apps.TILES[t].length > 3 ? Apps.TILES[t][3] : leftPkg;
++            if (name == null) return;
++            again = leftPkg;
++            String head = leftTitle == null || leftTitle.length() == 0 ? name : name + ": " + leftTitle;
++            String tail = "  \u00b7  stopped" + (min < 1 ? "" : min < 60 ? " " + min + " min" : " " + min / 60 + " h");
++            line = TextUtils.ellipsize(head, paint, width - paint.measureText(tail), TextUtils.TruncateAt.END) + tail;
++            return;
++        }
+         playing = best == 2;
+         MediaMetadata md = now.getMetadata();
+         String title = md == null ? null : md.getString(MediaMetadata.METADATA_KEY_TITLE);
+--- /Volumes/OWC-SSD/claude dumping/GridView.before-ear.java	2026-12-13 22:21:37
++++ 001-GrapheneCouch/app/src/tv/graphene/GridView.java	2026-12-13 22:22:33
+@@ -397,6 +397,7 @@
+             readSky();
+             weather.refreshIfStale(GridView.this);
+             music.read(getContext(), note, RIGHT - LEFT);   // and what a shelf app is playing (specs/011)
++            twinkle++;                                      // the stars shift with the minute, as the sky does
+             ((android.app.Activity) getContext()).setMediaController(music.now);
+             if (!hasMusic() && footAt == 0) { footAt = -1; glow(); }
+             removeCallbacks(beat);
+@@ -442,6 +443,7 @@
+         readSky();
+ 
+         pm = c.getPackageManager();
++        Music.watch(c.getApplicationContext());   // listen for shelf apps' players while we are away (see Music)
+         build();
+     }
+ 
+@@ -843,7 +845,7 @@
+     /** OK on the bottom row: the music button plays or pauses; the life button opens the life view. */
+     private void footOk() {
+         if (footAt == 0) {
+-            if (music.now == null) return;
++            if (music.now == null) { if (music.again != null) reopen(); return; }
+             if (music.playing) music.now.getTransportControls().pause(); else music.now.getTransportControls().play();
+             music.playing = !music.playing;       // shown at once; the truth is read again in a moment
+             removeCallbacks(beat);
+@@ -960,7 +962,18 @@
+       halo.setShader(new android.graphics.SweepGradient(0f, 0f, new int[] {P_COLOUR[0], P_COLOUR[1], AUDIO, P_COLOUR[3], P_COLOUR[2], P_COLOUR[0]}, null)); }
+     // A test switch: FAKEMUSIC=1 ./build.sh sets it, to see the playing effect with no player. Never on the stick.
+     private static final boolean FAKE_MUSIC = false;
+-    private boolean hasMusic() { return FAKE_MUSIC || music.now != null; }
++    private boolean hasMusic() { return FAKE_MUSIC || music.now != null || music.again != null; }
++
++    /** The player went when its app left the screen (YouTube does this). Open the app again: it is the only way back to it. */
++    private void reopen() {
++        Intent in = pm.getLeanbackLaunchIntentForPackage(music.again);
++        if (in == null) in = pm.getLaunchIntentForPackage(music.again);
++        if (in == null) { line = "would not open"; invalidate(); return; }
++        try {
++            getContext().startActivity(in);
++            ((android.app.Activity) getContext()).overridePendingTransition(android.R.anim.fade_in, android.R.anim.fade_out);
++        } catch (RuntimeException refused) { line = "would not open"; invalidate(); }
++    }
+     private int beats;
+     private float mix;                    // the music button: 0 paused (a triangle), 1 playing (two bars), between: crossfading
+     private static final int AUDIO = 0xFFA78BFF;   // the audio signal's own colour: a violet none of the four people has
+@@ -1182,7 +1195,15 @@
+         float w = SKY_R - SKY_L, y = HORIZON + (person < 0 ? 300f : 0f), h = sky.sunHeight;
+         float dim = weather.known ? 1f - 0.6f * weather.cloud : 1f;
+         if (h > -6f) blob(airCanvas, SKY_L + w * sky.dayFraction, y, 900f, light(), (h > 6f ? 34 : 52) * dim);
+-        else if (sky.moonHeight > 0f) blob(airCanvas, 960f, y - 200f, 800f, light(), 40f * (0.3f + sky.moonLit) * dim);
++        else {
++            // Night keeps its lights (Laurie, 13 Dec 2026: "the guide that is nature"). The moon's, from where the
++            // moon is, as strong as it is lit; with no moon up, the stars' own faint light; and the sun, under the
++            // line where it really is, as a low ember.
++            float nx = SKY_L + w * sky.dayFraction;
++            if (sky.moonHeight > 0f) blob(airCanvas, nx, y - 160f, 800f, light(), 40f * (0.3f + sky.moonLit) * dim);
++            else blob(airCanvas, 960f, y - 260f, 1000f, 0x8FA8D8, 14f * dim);
++            blob(airCanvas, nx, y + 170f, 520f, 0xFF9A4A, 16f);
++        }
+         if (weather.known) blob(airCanvas, 960f + 700f * (float) Math.sin(Math.toRadians(weather.windDir)), 780f, 900f,
+                 weather.cloud > 0.5f ? 0x7F8FA6 : 0x2F6FB0, 16f + 26f * weather.cloud);
+         if (skyAt >= 0) blob(airCanvas, SKY_L + w * (skyAt == 0 ? sky.riseFraction : skyAt == 1 ? sky.setFraction : sky.dayFraction), y, 620f,
+@@ -1319,6 +1340,9 @@
+         // cannot see each other since Android 11, so it thinks gra-phene does not exist (specs/011).
+         if (key >= KeyEvent.KEYCODE_MEDIA_PLAY_PAUSE && key <= KeyEvent.KEYCODE_MEDIA_FAST_FORWARD
+                 || key == KeyEvent.KEYCODE_MEDIA_PLAY || key == KeyEvent.KEYCODE_MEDIA_PAUSE) {
++            // No player left to hand the key to, but we heard one before it went: Play opens that app again.
++            if (music.now == null && music.again != null && e.getRepeatCount() == 0
++                    && (key == KeyEvent.KEYCODE_MEDIA_PLAY_PAUSE || key == KeyEvent.KEYCODE_MEDIA_PLAY)) { reopen(); return true; }
+             removeCallbacks(skyTick);         // the app answers in its own time (NTS: 300 ms): look again once,
+             postDelayed(skyTick, 700);        // one drawing, and the tick books its own next minute from there
+         }
+@@ -1815,8 +1839,10 @@
+         // Light round the sun while it is up, and a fainter light round the moon: rings, each wider and fainter.
+         for (int k = 1; k <= 5; k++) {
+             float gr = k * (5f + 9f * grown);
+-            if (sky.sunHeight > 0f) { fill.setColor(t.accent); fill.setAlpha(26); g.drawCircle(SKY_L + w * sky.dayFraction, HORIZON - sky.sunHeight * deg, 12f + gr, fill); }
+-            if (sky.moonHeight > 0f && grown == 0f) { fill.setColor(t.ink); fill.setAlpha(Math.round(6f + 12f * sky.moonLit)); g.drawCircle(SKY_L + w * sky.dayFraction, HORIZON - sky.moonHeight * deg, 9f + gr, fill); }
++            fill.setColor(t.accent); fill.setAlpha(sky.sunHeight > 0f ? 26 : 8);      // under the line the sun still glows, faintly
++            g.drawCircle(SKY_L + w * sky.dayFraction, HORIZON - sky.sunHeight * deg, 12f + gr, fill);
++            // The moon's light: on the small line always; on the grown sky only by night, and softer (the crit cut it by day).
++            if (sky.moonHeight > 0f && (grown == 0f || sky.sunHeight < 0f)) { fill.setColor(t.ink); fill.setAlpha(Math.round((6f + 12f * sky.moonLit) * (1f - 0.4f * grown))); g.drawCircle(SKY_L + w * sky.dayFraction, HORIZON - sky.moonHeight * deg, 9f + gr, fill); }
+         }
+         fill.setAlpha(255);
+         // The sun is the one accent shape: filled above the line by day, hollow below it by night.
+@@ -1887,17 +1913,22 @@
+             fill.setColor(blend(0xFFF1E9EC, 0xFFFFC9A8, tw));
+             fill.setAlpha(190);
+             float sec = SystemClock.uptimeMillis() % 1000000L / 1000f;
+-            path.rewind();
+             for (int i = 0; i < clouds; i++) {
+                 float cx = CLOUD_X[i] - blow * far;          // they come in from upwind and settle
+                 float cy = HORIZON - 28f - (i % 2) * 14f - 60f * grown, cw = CLOUD_W[i] * 0.5f;
+-                path.addRoundRect(cx, cy - 6f, cx + cw, cy + 6f, 6f, 6f, android.graphics.Path.Direction.CW);
++                // One cloud at a time, cut off dead flat along its base: the bumps used to hang below it
++                // (Laurie, 13 Dec 2026: "annoying little blobby underhanging bits").
++                path.rewind();
++                path.addRoundRect(cx, cy - 6f, cx + cw, cy + 18f, 6f, 6f, android.graphics.Path.Direction.CW);
+                 for (int j = 0; j < 3; j++)
+                     path.addCircle(cx + cw * (0.26f + 0.24f * j) + 1.5f * (float) Math.sin(sec * 0.9f + i * 2f + j * 2.1f),
+                             cy - (j == 1 ? 15f : 4f) + 1.5f * (float) Math.sin(sec * 0.7f + i + j * 1.7f),
+                             cw * (j == 1 ? 0.29f : j == 0 ? 0.15f : 0.18f), android.graphics.Path.Direction.CW);
++                g.save();
++                g.clipRect(cx - 40f, cy - 200f, cx + cw + 40f, cy + 6f);
++                g.drawPath(path, fill);
++                g.restore();
+             }
+-            g.drawPath(path, fill);
+             fill.setAlpha(255);
+             fill.setColor(t.inkMuted);
+             for (int i = 0; i < drops; i++) {
+@@ -1943,14 +1974,24 @@
+         if (night && sky.sunHeight < -6f) {
+             int show = weather.known ? Math.round(STARS * (1f - weather.cloud)) : STARS;
+             fill.setColor(t.ink);
++            float glint = (SystemClock.uptimeMillis() - gustAt) / GUST_MS;
++            if (glint < 1f) soon();
+             for (int i = 0; i < show; i++) {
+                 if (starY[i] > HORIZON - 8f) continue;             // stars live above the sky line (014)
+                 int h = (i * 7919 + twinkle * 104729) & 0xFF;      // a different shuffle each key press
+                 boolean newMoon = sky.moonLit < 0.05f;
+                 boolean bright = newMoon || h < 40 + burst * 30;  // new moon: all bright (darkest sky)
+-                fill.setAlpha(bright ? 255 : 60 + (h & 63));
++                // Coming back, the bright ones glitter for as long as the weather moves (GUST_MS), then hold still.
++                int a = bright ? glint < 1f ? Math.round(155f + 100f * (float) Math.sin(glint * 19f + i * 2.4f)) : 255 : 60 + (h & 63);
++                fill.setAlpha(a);
+                 g.drawCircle(starX[i], starY[i], bright ? 3.5f : 2f, fill);
++                if (bright) {                                      // four small rays: the dazzle
++                    stroke.setColor(t.ink); stroke.setStrokeWidth(1.5f); stroke.setAlpha(a * 3 / 5);
++                    g.drawLine(starX[i] - 8f, starY[i], starX[i] + 8f, starY[i], stroke);
++                    g.drawLine(starX[i], starY[i] - 8f, starX[i], starY[i] + 8f, stroke);
++                }
+             }
++            stroke.setAlpha(255);
+             fill.setAlpha(255);
+         }
+ 
+@@ -1970,6 +2011,9 @@
+         g.scale(0.17f, 0.17f);
+         body(g, person, 0f, 0f);
+         g.restore();
++        // Tiny eyes on the mark (Laurie, 13 Dec 2026). Two still dots: at this size a lid or a glance would not read.
++        fill.setColor(NAVY);
++        for (int k = -1; k <= 1; k += 2) g.drawCircle(LEFT + 14f + k * 4.5f, headY + 4f + P_EYE_Y[person & 3] * 0.17f, 2.2f, fill);
+         head.setColor(t.inkMuted);
+         for (int r = 0; r < rowCount(); r++) {
+             for (int c = 0; c < tilesInRow(r); c++) {

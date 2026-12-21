@@ -1,0 +1,6 @@
+-keep class tv.graphene.MainActivity { <init>(); }
+-keep class tv.graphene.HomeService { <init>(); }
+-keep class tv.graphene.Ear { <init>(); }
+-allowaccessmodification
+-repackageclasses ""
+-assumenosideeffects class android.util.Log { public static int i(...); }

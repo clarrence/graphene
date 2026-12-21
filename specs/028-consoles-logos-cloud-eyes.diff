@@ -1,0 +1,219 @@
+--- /Volumes/OWC-SSD/claude dumping/Apps.before-consoles.java	2026-12-13 22:53:35
++++ app/src/tv/graphene/Apps.java	2026-12-13 22:53:35
+@@ -50,6 +50,12 @@
+         // bounced back to us. The real Settings app (com.amazon.tv.settings.v2) has no all-settings
+         // home outside the launcher; its working entry is DeviceActivity, which "The stick" opens.
+         // Verified on the stick 13 Dec 2026, see specs/013-stick-fixes.md. SETTINGS constant kept for DEVICE's shared branch.
++        // Consoles (Laurie, 13 Dec 2026): a first sketch of a new part. "console:" lines are not apps. Three are
++        // games that would run on the stick itself, and are not set up; the last one opens the PC in the attic.
++        {"console:",              "CONSOLES", GROWN_UPS, "Arcade",    "runs on this stick"},
++        {"console:",              "CONSOLES", GROWN_UPS, "16-bit",    "runs on this stick"},
++        {"console:",              "CONSOLES", GROWN_UPS, "Handheld",  "runs on this stick"},
++        {"console:com.limelight", "CONSOLES", GROWN_UPS, "The Shard", "the PC in the attic"},
+         {DEVICE,                 "MORE",  GROWN_UPS, "Settings"},    // the usual name for it (Laurie asked, 13 Dec 2026)
+     };
+ 
+--- /Volumes/OWC-SSD/claude dumping/GridView.before-consoles.java	2026-12-13 22:53:35
++++ app/src/tv/graphene/GridView.java	2026-12-13 22:55:42
+@@ -31,7 +31,7 @@
+     private static final float RING_GROW = 9f, RING_RADIUS = 17f, RING_W = 6f, BORDER_W = 2f;
+     private static final int PER_LINE = 5;
+     private static final float SUGGEST_X = LEFT + 3 * (TILE_W + GAP);   // wireframe: beside the first three tiles
+-    private static final String[] ORDER = {"WATCH", "PLAY", "LISTEN", "MORE"};
++    private static final String[] ORDER = {"WATCH", "PLAY", "LISTEN", "CONSOLES", "MORE"};
+ 
+     // The screen is rebuilt whenever the person changes (build()), never while drawing.
+     private String[] rowTitle;            // heading for the row, or null if it continues the group above
+@@ -62,6 +62,8 @@
+     private final String[] backToName = new String[4];
+     private int backToCount;
+     private String backToLine = "";                     // built in readSky, drawn on the shelf
++    private android.graphics.drawable.Drawable[][] iconAt;   // [row][col] the app's own picture, read from the app itself, or null
++    private int[][] consoleAt;            // [row][col] 0: an ordinary tile; 1 to 4: which console drawing it carries
+     private String[][] pkgAt;             // [row][col] the tile's package, null for the settings tiles
+     private int asking = -1;              // the grown-up whose code we are waiting for, or -1
+     private int codePos;
+@@ -556,6 +558,8 @@
+             label = new String[][] {Apps.PEOPLE};
+             launch = new Intent[][] {new Intent[people]};
+             pkgAt = new String[][] {new String[people]};
++            iconAt = new android.graphics.drawable.Drawable[][] {new android.graphics.drawable.Drawable[people]};
++            consoleAt = new int[][] {new int[people]};
+             under = new String[][] {new String[people]};
+             for (int i = 0; i < people; i++) under[0][i] = Apps.LOCK && Apps.GROWN_UP[i] ? "locked" : null;
+             rowY = new float[] {FIRST_LABEL_TOP + LABEL_TO_TILE};
+@@ -566,10 +570,19 @@
+         String[] heading = new String[n];
+         String[] name = new String[n];
+         Intent[] open = new Intent[n];
++        android.graphics.drawable.Drawable[] icon = new android.graphics.drawable.Drawable[n];
+         for (int i = 0; i < n; i++) {
+             if (!Apps.sees(person, i)) continue;         // heading stays null, so the tile is in no row
+             String pkg = Apps.TILES[i][0];
+             heading[i] = Apps.TILES[i][1];
++            if (pkg.startsWith("console:")) {            // a console: a name, a drawing, and perhaps an app behind it
++                name[i] = Apps.TILES[i][3];
++                if (pkg.length() > 8) {
++                    open[i] = pm.getLeanbackLaunchIntentForPackage(pkg.substring(8));
++                    if (open[i] == null) open[i] = pm.getLaunchIntentForPackage(pkg.substring(8));
++                }
++                continue;
++            }
+             if (Apps.SETTINGS.equals(pkg) || Apps.DEVICE.equals(pkg)) {
+                 boolean device = Apps.DEVICE.equals(pkg);
+                 name[i] = device ? Apps.TILES[i][3] : "Settings";
+@@ -585,6 +598,7 @@
+             try {
+                 ApplicationInfo ai = pm.getApplicationInfo(pkg, 0);
+                 name[i] = pm.getApplicationLabel(ai).toString();
++                icon[i] = pm.getApplicationIcon(ai);     // the app's own logo, from the app: nothing of theirs is inside ours
+                 if (Apps.TILES[i].length > 3) name[i] = Apps.TILES[i][3];   // a shorter name we chose
+                 Intent in = pm.getLeanbackLaunchIntentForPackage(pkg);
+                 if (in == null) in = pm.getLaunchIntentForPackage(pkg);
+@@ -625,6 +639,8 @@
+             }
+         rowTitle = new String[rows];
+         groupHead = new String[rows][];
++        iconAt = new android.graphics.drawable.Drawable[rows][];
++        consoleAt = new int[rows][];
+         label = new String[rows][];
+         launch = new Intent[rows][];
+         pkgAt = new String[rows][];
+@@ -634,8 +650,11 @@
+             label[r] = new String[width[r]];
+             launch[r] = new Intent[width[r]];
+             pkgAt[r] = new String[width[r]];
++            iconAt[r] = new android.graphics.drawable.Drawable[width[r]];
++            consoleAt[r] = new int[width[r]];
+             under[r] = new String[width[r]];
+         }
++        int consoles = 0;
+         for (int k = 0; k < ORDER.length; k++) {
+             int r = startRow[k], c = startCol[k];
+             boolean first = true;
+@@ -645,8 +664,11 @@
+                 label[r][c] = name[i];
+                 launch[r][c] = open[i];
+                 String p = Apps.TILES[i][0];
+-                pkgAt[r][c] = Apps.SETTINGS.equals(p) || Apps.DEVICE.equals(p) ? null : p;
+-                under[r][c] = open[i] == null ? "not installed" : null;
++                boolean console = p.startsWith("console:");
++                pkgAt[r][c] = Apps.SETTINGS.equals(p) || Apps.DEVICE.equals(p) ? null : console ? p.length() > 8 ? p.substring(8) : null : p;
++                under[r][c] = console ? open[i] == null ? "not set up" : Apps.TILES[i][4] : open[i] == null ? "not installed" : null;
++                iconAt[r][c] = icon[i];
++                if (console) consoleAt[r][c] = ++consoles;
+                 if (++c == PER_LINE) { c = 0; r++; }
+             }
+         }
+@@ -1938,6 +1960,15 @@
+                 g.clipRect(cx - 40f, cy - 200f, cx + cw + 40f, cy + 6f);
+                 g.drawPath(path, fill);
+                 g.restore();
++                // Back to the brand (Laurie, 13 Dec 2026): everything of ours has eyes, so the clouds do too. Two
++                // navy dots. They look towards the sun or the moon, and along the wind while the weather moves.
++                int was = fill.getColor();
++                fill.setColor(NAVY);
++                float ex = cx + cw * 0.5f + skyX * 0.3f + (SKY_L + w * sky.dayFraction > cx ? 1.5f : -1.5f), ey = cy - 9f + skyY * 0.3f, gap = cw * 0.075f + 1.5f;
++                g.drawCircle(ex - gap, ey, 2.6f, fill);
++                g.drawCircle(ex + gap, ey, 2.6f, fill);
++                fill.setColor(was);
++                fill.setAlpha(190);
+             }
+             fill.setAlpha(255);
+             fill.setColor(t.inkMuted);
+@@ -2039,13 +2070,23 @@
+                 if (groupHead[r][c] != null) group++;
+                 float fo = lit ? Math.min(1f, (SystemClock.uptimeMillis() - glideAt) / 167f)           // the fill arrives with the ring
+                         : r == glideR && c == glideC ? 1f - Math.min(1f, (SystemClock.uptimeMillis() - glideAt) / 167f) : 0f;
++                int con = consoleAt[r][c];
+                 fill.setColor(blend(blend(t.tile, t.tileFocus, fo), P_COLOUR[person & 3], 0.06f * group + 0.04f + 0.10f * fo));
++                if (con > 0) fill.setColor(blend(fill.getColor(), 0xFF1B1140, 0.6f));   // consoles sit in a deeper, electric dark
+                 g.drawRoundRect(box, RADIUS, RADIUS, fill);
+                 if (!lit) {                                  // focus is the ring alone, not three lines deep (014)
+                     stroke.setColor(t.line);
+                     stroke.setStrokeWidth(BORDER_W);
+-                    g.drawRoundRect(box, RADIUS, RADIUS, stroke);
++                    if (con > 0) { spin(x + TILE_W / 2f, y + TILE_H / 2f, 40f + con * 70f); edge.setStrokeWidth(BORDER_W); edge.setAlpha(150); g.drawRoundRect(box, RADIUS, RADIUS, edge); }
++                    else g.drawRoundRect(box, RADIUS, RADIUS, stroke);
+                 }
++                android.graphics.drawable.Drawable pic = iconAt[r][c];
++                if (pic != null) {                           // the app's own logo, top left, small
++                    pic.setBounds((int) x + 24, (int) y + 18, (int) x + 72, (int) y + 66);
++                    pic.setAlpha(missing ? 90 : 255);
++                    pic.draw(g);
++                }
++                if (con > 0) glyph(g, t, con, x + 24f, y + 18f);
+                 text.setColor(missing ? t.inkMuted : t.ink);
+                 g.drawText(label[r][c], x + 24f, y + 102f, text);   // one baseline, note or no note (014)
+                 if (small != null) {
+@@ -2062,7 +2103,18 @@
+                     box.inset(-RING_GROW, -RING_GROW);
+                     stroke.setColor(skyAt >= 0 || footAt >= 0 ? t.line : P_COLOUR[person & 3]);   // the ring goes quiet while the sky is chosen
+                     stroke.setStrokeWidth(RING_W);
+-                    g.drawRoundRect(box, RING_RADIUS, RING_RADIUS, stroke);
++                    if (con > 0 && skyAt < 0 && footAt < 0) {
++                        // The electric edge: the ring is a turning sweep of colour with two wider, fainter copies as its
++                        // glow. It turns for six seconds after the ring lands, slowing all the way, then holds still.
++                        float u = Math.min(1f, (SystemClock.uptimeMillis() - glideAt) / 6000f);
++                        if (u < 1f) soon();
++                        spin(box.centerX(), box.centerY(), 40f + con * 70f + 720f * (1f - (1f - u) * (1f - u)));
++                        for (int k = 2; k >= 0; k--) {
++                            edge.setStrokeWidth(RING_W + k * 10f);
++                            edge.setAlpha(k == 0 ? 255 : 70 >> (k - 1));
++                            g.drawRoundRect(box, RING_RADIUS, RING_RADIUS, edge);
++                        }
++                    } else g.drawRoundRect(box, RING_RADIUS, RING_RADIUS, stroke);
+                 }
+             }
+         }
+@@ -2084,5 +2136,50 @@
+         note.setTextAlign(Paint.Align.LEFT);
+     }
+ 
++    // The consoles' edge: one sweep of colour, turned about the tile's own middle.
++    private final Paint edge = new Paint(Paint.ANTI_ALIAS_FLAG);
++    private final android.graphics.Matrix turn = new android.graphics.Matrix();
++    private final android.graphics.SweepGradient sweep = new android.graphics.SweepGradient(0f, 0f,
++            new int[] {AUDIO, 0xFF35D0FF, 0xFF2B3BFF, 0xFFFF5FD2, 0xFFFFD166, AUDIO}, null);
++    { edge.setStyle(Paint.Style.STROKE); edge.setShader(sweep); }
++
++    private void spin(float cx, float cy, float deg) {
++        turn.setRotate(deg);
++        turn.postTranslate(cx, cy);
++        sweep.setLocalMatrix(turn);
++    }
++
++    /** A console's drawing, 48 px, top left of its tile: white line, one gold part. Made here, no picture file. */
++    private void glyph(Canvas g, Theme t, int which, float x, float y) {
++        stroke.setColor(t.ink);
++        stroke.setStrokeWidth(3f);
++        fill.setColor(0xFFFFD166);
++        switch (which) {
++            case 1:    // arcade: a stick with a gold ball, on a base
++                g.drawRoundRect(x + 4f, y + 34f, x + 44f, y + 46f, 4f, 4f, stroke);
++                g.drawLine(x + 24f, y + 34f, x + 24f, y + 16f, stroke);
++                g.drawCircle(x + 24f, y + 11f, 7f, fill);
++                break;
++            case 2:    // 16-bit: the cross of a direction pad, a gold middle
++                g.drawRoundRect(x + 17f, y + 5f, x + 31f, y + 43f, 4f, 4f, stroke);
++                g.drawRoundRect(x + 5f, y + 17f, x + 43f, y + 31f, 4f, 4f, stroke);
++                g.drawCircle(x + 24f, y + 24f, 4f, fill);
++                break;
++            case 3:    // handheld: a body, a gold screen, two buttons
++                g.drawRoundRect(x + 9f, y + 2f, x + 39f, y + 46f, 6f, 6f, stroke);
++                g.drawRect(x + 15f, y + 8f, x + 33f, y + 24f, fill);
++                fill.setColor(t.ink);
++                g.drawCircle(x + 19f, y + 35f, 2.5f, fill);
++                g.drawCircle(x + 29f, y + 35f, 2.5f, fill);
++                break;
++            default:   // the Shard: a tall splinter, one gold facet
++                path.rewind(); path.moveTo(x + 26f, y + 1f); path.lineTo(x + 41f, y + 46f); path.lineTo(x + 8f, y + 46f); path.close();
++                g.drawPath(path, stroke);
++                stroke.setColor(0xFFFFD166);
++                g.drawLine(x + 26f, y + 1f, x + 21f, y + 46f, stroke);
++        }
++        stroke.setStrokeWidth(BORDER_W);
++    }
++
+     private static final float STATUS_Y = 1000f;   // the one reading baseline (014 tokens)
+ }

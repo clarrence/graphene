@@ -1,0 +1,14 @@
+# S7 research: the Pro remote, keys, voice, movement (draft, Sonnet helper, 12 Dec 2026)
+
+Shallow search; "not found" is not proof of absence. Confidence in brackets.
+
+1. **Buttons 1 and 2 → apps:** no report of a key code reaching apps. Amazon: extra remote buttons "can't be mapped to events in third-party apps" (https://developer.amazon.com/docs/fire-tv/remote-input.html) [med]. Settle with `getevent -l` on the stick.
+2. **Buttons as app openers:** officially open an app, a voice command or a Fire TV area (https://digprjsurvey.amazon.com/csad/help/node/G73ADFYTCFNU83Y5). Workaround for sideloaded apps via a sacrificial store app plus a remapper (https://www.aftvnews.com/how-to-open-sideloaded-apps-using-the-fire-tv-pro-remotes-customizable-buttons/); sources conflict on reliability [low-med]. Launches an app; never a key into a running one.
+3. **Remote finder / backlight:** no app, intent or adb trigger found (https://www.aftvnews.com/how-to-trigger-the-remote-finder-alarm-on-the-fire-tv-alexa-voice-remote-pro/) [med, absence].
+4. **Mic:** voice button is a system event apps cannot intercept; no GitHub project reads the remote's mic audio found; on Fire OS 8 a sideloaded app loses RECORD_AUDIO at every reboot (https://raw.githubusercontent.com/jxlarrea/kiosk-satellite/master/docs/fire.md) [med]. Old Nordic note: Android TV remotes expose an ALSA device via hid-atv-remote (https://devzone.nordicsemi.com/f/nordic-q-a/25002/android-tv-voice-input-with-smart-remote-3), not Fire-specific.
+5. **Voice key code:** no 2025–26 change found; one gist says 130 (https://gist.github.com/bnhf/474c1bc768710afe848e81f77d76b4d6), our notes say 217 [low]. Trust our own getevent.
+6. **Keys delivered to apps (Amazon doc, fetched):** Back, Menu, D-pad, Select, Play/Pause, Rewind, Fast-forward, Channel up/down. Home and mic reserved. Nothing on long-press [high on the list]. A snippet claiming Menu cannot be captured conflicts; verify on the stick.
+7. **Switch Pro gyro/rumble:** Android keylayout lists accelerometer and gyro axes (https://android.googlesource.com/platform/frameworks/base/+/c2be0bcad747/data/keyboards/Vendor_057e_Product_2009.kl); SDL fixed Pro sensors on Android May 2026 (https://discourse.libsdl.org/t/sdl-fixed-nintendo-switch-pro-controller-sensors-on-android/67995). The per-controller sensor API arrived in Android 12, so Android 11 likely lacks it [low-med inference]. Unconfirmed on Fire OS 8.
+8. **Movement without a camera:** ADB over LAN is the established inbound route (python-androidtv, Home Assistant). A tiny LAN socket in the launcher is feasible but is new inbound network behaviour: Laurie's decision [med].
+
+**Verdict.** "Clever with the remote" means the ordinary keys and their timing: holds, repeats, rhythm. Buttons 1 and 2 can at best launch gra-phene. Mic, Home, finder and backlight are closed. Movement, if ever, comes from a Pro-controller gyro (test first) or a phone over LAN (a decision).

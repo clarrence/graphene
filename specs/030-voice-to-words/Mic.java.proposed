@@ -1,0 +1,97 @@
+package tv.graphene;
+
+// PROPOSAL, not applied (specs/030-voice-to-words). Not compiled: written by reading Mic.java and GridView.java.
+// Smallest change to app/src/tv/graphene/Mic.java. What differs from the current file is marked  // NEW  or  // CHANGED.
+// GridView is untouched: it already calls Mic.listen(this, wake) on F11/F12 and Mic.draw(g, ink) once per frame.
+// No new permission: INTERNET is already declared (Weather uses it). RECORD_AUDIO is granted from the Mac as today.
+
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.media.AudioDeviceInfo;
+import android.media.AudioFormat;
+import android.media.AudioManager;
+import android.media.AudioRecord;
+import android.media.MediaRecorder;
+import android.util.Log;
+import java.io.OutputStream;            // NEW
+import java.net.HttpURLConnection;      // NEW
+import java.net.URL;                    // NEW
+
+final class Mic {
+    // NEW. Set at build, never committed: the Mac's LAN address and the shared phrase (the same one in HEAR_KEY).
+    private static final String HEAR_URL = "http://192.168.0.0:8765/hear";   // set at build, never committed
+    private static final String HEAR_KEY = "";                               // set at build, never committed
+    private static final int KEEP = 16000 * 8;                               // NEW: up to 8 s of samples, in memory only
+
+    static volatile boolean on;
+    private static volatile int level;
+    private static volatile String what = "";   // CHANGED: now also holds the four honest states below
+    private static final Paint P = new Paint(Paint.ANTI_ALIAS_FLAG);
+
+    static void listen(final GridView v, final boolean wake) {
+        if (on) return;
+        on = true; level = 0; what = "listening";
+        new Thread() {
+            @Override public void run() {
+                AudioRecord r = null;
+                short[] kept = new short[KEEP];     // NEW
+                int n = 0, quiet = 0;               // NEW: samples kept; ticks of silence since sound began
+                try {
+                    // ... unchanged: pick the "Remote" input, build the AudioRecord, optional wake message, startRecording ...
+                    short[] buf = new short[1600];
+                    for (int i = 0; i < 80; i++) {
+                        Thread.sleep(100);
+                        int got = r.read(buf, 0, buf.length, AudioRecord.READ_NON_BLOCKING), peak = 0;
+                        for (int j = 0; j < got; j++) peak = Math.max(peak, Math.abs(buf[j]));
+                        level = peak;
+                        // NEW: keep what arrives (sound only flows while the button is held, so "got > 0" is "someone is talking")
+                        if (got > 0) { int k = Math.min(got, KEEP - n); System.arraycopy(buf, 0, kept, n, k); n += k; quiet = 0; }
+                        else if (n > 0 && ++quiet >= 8) break;   // NEW: 0.8 s of nothing after sound = button let go: stop early
+                        if (n >= KEEP) break;                    // NEW: full (8 s)
+                        v.postInvalidate();
+                    }
+                    r.stop();                                   // NEW (was only release in finally)
+                    if (n < 16000 / 2) { what = ""; return; }   // NEW: under half a second heard: say nothing at all
+                    what = "sent";                              // NEW: shown as "sent..." while we wait
+                    v.postInvalidate();
+                    what = send(kept, n);                       // NEW: "heard: ..." or "could not reach"
+                } catch (Throwable t) {
+                    what = "could not hear";                    // CHANGED: plain words, no exception text on a telly
+                    Log.e("graphene-mic", t.toString());
+                } finally {
+                    if (r != null) r.release();
+                    on = false;
+                    v.postInvalidate();
+                }
+            }
+        }.start();
+    }
+
+    // NEW. Raw little-endian 16-bit samples in, one line of text out. Nothing is stored; text and sound are not logged.
+    private static String send(short[] s, int n) {
+        try {
+            byte[] b = new byte[n * 2];
+            for (int i = 0; i < n; i++) { b[2 * i] = (byte) s[i]; b[2 * i + 1] = (byte) (s[i] >> 8); }
+            HttpURLConnection c = (HttpURLConnection) new URL(HEAR_URL).openConnection();
+            c.setConnectTimeout(3000); c.setReadTimeout(20000);
+            c.setDoOutput(true); c.setFixedLengthStreamingMode(b.length);
+            c.setRequestProperty("X-Key", HEAR_KEY);
+            OutputStream o = c.getOutputStream(); o.write(b); o.close();
+            if (c.getResponseCode() != 200) return "could not reach";
+            java.io.BufferedReader in = new java.io.BufferedReader(new java.io.InputStreamReader(c.getInputStream(), "UTF-8"));
+            String line = in.readLine(); in.close();
+            return line == null || line.trim().length() == 0 ? "heard nothing" : "heard: “" + line.trim() + "”";
+        } catch (Throwable t) {
+            return "could not reach";
+        }
+    }
+
+    // CHANGED: the line and the bar stay up after listening ends so the words can be read; clear it on the next key (GridView's job, later).
+    static void draw(Canvas g, int ink) {
+        if (!on && what.length() == 0) return;
+        P.setColor(ink);
+        P.setTextSize(34f);
+        g.drawText(what, 96f, 984f, P);
+        if (on) g.drawRect(96f, 1000f, 96f + 1728f * level / 32768f, 1016f, P);   // CHANGED: bar only while listening
+    }
+}
