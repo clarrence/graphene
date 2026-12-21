@@ -2920,7 +2920,8 @@ final class GridView extends View {
     // The studio's answers of 21 Dec 2026 (design/from-design-chat/2026-12-21-stargazing-and-small-text.md): a flat comet whose tail
     // length is its speed, no words in the strip, and a sign at the screen's edge for the Earth when it is out of view.
     // false brings back the rainbow comet and the worded strip.
-    private static final boolean STUDIO_COMET = true;
+    private static final boolean STUDIO_COMET = true;      // the wordless strip and the Earth's sign (Laurie: "Keep it wordless")
+    private static final boolean STUDIO_COMET_BODY = false;      // the studio's flat comet in the sky; false is the wispy rainbow one
     private static final int COMET_HEAD = 0xFFFFF7E0, COMET_GLOW = 0xFFFFEDB8, COMET_TAIL = 0xFF5BEA4B, SIGN_INK = 0xFFEEF1F6;
     private static final float[] TAIL_ALPHA = {0.75f, 0.50f, 0.32f, 0.18f};
     private static final float[] GLOW_R = {48f, 32f, 20f}, GLOW_A = {0.06f, 0.043f, 0.089f};      // stacked discs: 6 %, 10 %, 18 % where they overlap
@@ -2956,7 +2957,21 @@ final class GridView extends View {
         float a = in * show;
         // the Earth's sign slides along the edge; when it is at the bottom middle the strip sits above it
         float y = signX == signX && signY > 900f && Math.abs(signX - 960f) < 330f ? 880f : 1000f;
-        cometGlyph(g, 1030f, y, 1f, 0f, comet.speed(), 0.75f, a);
+        if (STUDIO_COMET_BODY) cometGlyph(g, 1030f, y, 1f, 0f, comet.speed(), 0.75f, a);
+        else {
+            float pace = Math.max(0f, Math.min(1f, comet.speed() / Comet.MAX_SPEED)), length = 36f + 150f * pace;
+            int phase = (int) (((n - gzAt) / 110L) % FLIGHT_RAINBOW.length);
+            stroke.setStrokeCap(Paint.Cap.ROUND);
+            for (int k = 0; k < 12; k++) {
+                float x0 = 1040f - length * k / 12f, x1 = 1040f - length * (k + 1) / 12f;
+                stroke.setColor(FLIGHT_RAINBOW[(k / 3 + phase) % FLIGHT_RAINBOW.length]);
+                stroke.setStrokeWidth(Math.max(0.9f, 5.5f - k * 0.38f));
+                stroke.setAlpha(Math.round(205f * a * (1f - k / 13f)));
+                g.drawLine(x0, y, x1, y, stroke);
+            }
+            fill.setColor(FLIGHT_RAINBOW[phase]); fill.setAlpha(Math.round(38f * a)); g.drawCircle(1040f, y, 18f, fill);
+            fill.setColor(0xFFFFF5D9); fill.setAlpha(Math.round(235f * a)); g.drawCircle(1040f, y, 4.5f, fill); fill.setAlpha(255);
+        }
         stroke.setColor(SIGN_INK); stroke.setStrokeWidth(5f); stroke.setStrokeCap(Paint.Cap.ROUND);
         stroke.setAlpha(Math.round(255f * 0.7f * a));
         for (int i = 0; i < 2; i++) {
@@ -3105,7 +3120,7 @@ final class GridView extends View {
         int colourPhase = (int) (((n - gzAt) / 110L) % FLIGHT_RAINBOW.length);
         travelerAt(n); camPt(hx, hy, zz);
         float headX = cpx, headY = cpy, depth = 1f + (u < 1f ? 0.9f * (float) Math.sin(Math.PI * u) : 0f);
-        if (STUDIO_COMET) {
+        if (STUDIO_COMET_BODY) {      // off: Laurie, 21 Dec 2026, of the studio's flat green comet: "destroyed the look and feel"
             float v = (float) Math.hypot(comet.vx, comet.vy);
             cometGlyph(g, headX, headY, v > 1f ? comet.vx / v : aimX, v > 1f ? comet.vy / v : aimY, comet.speed(), 1f, fin);
             if (releaseAt >= 0L) {      // let go: one soft ring, 24 to 96 px across in 600 ms, once
