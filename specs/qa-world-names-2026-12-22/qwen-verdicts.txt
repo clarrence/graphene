@@ -1,0 +1,133 @@
+0 | N | OK  
+1 | N | OK  
+2 | N | OK  
+3 | N | OK  
+4 | N | OK  
+5 | N | OK  
+6 | N | OK  
+7 | N | OK
+8. N | OK  
+9. N | OK  
+10. N | DOUBT | The source does not explicitly link "Zhinǚ" to Vega, only mentions it as a common name for an unspecified star.  
+11. N | OK  
+12. N | OK  
+13. N | OK  
+14. N | OK  
+15. N | OK
+16. N | OK  
+17. N | DOUBT | The LINE mentions "Puana-kau" as the Hawaiian name for Rigel, but the SOURCE refers to "Puana-kau" as the name for the star Beta Orionis (Rigel), not as the name for Rigel itself.  
+18. N | DOUBT | The LINE mentions "Colowgulloric Warepil" as the Boorong name for Rigel, but the SOURCE is incomplete and does not clearly confirm this name or its meaning for Rigel.  
+19. N | OK  
+20. N | OK  
+21. N | OK  
+22. N | DOUBT | The LINE states "Kauluakoko: brilliant red star" as the Hawaiian name for Betelgeuse, but the SOURCE refers to "Kauluakoko" as the name for a red star in the lower-left corner of Ka Hei-hei o na Keiki, which is Betelgeuse, but the LINE is not explicitly tied to Betelgeuse in the excerpt.  
+23. N | OK
+24. N | OK  
+25. N | DOUBT | The source does not explicitly link "Totyarguil" to Altair, only lists them together without clarification.  
+26. N | OK  
+27. N | DOUBT | The source does not explicitly link "Śravaṇa" to Altair, only lists it as "The Ear" without clarification.  
+28. N | OK  
+29. N | OK  
+30. N | OK  
+31. N | DOUBT | The source does not explicitly link "Rohiṇī" to Aldebaran, only lists it as "The spirited one" without clarification.
+32. N | OK  
+33. N | DOUBT | The source does not explicitly link "Chitrā" to Spica.  
+34. N | OK  
+35. N | OK  
+36. N | DOUBT | The source does not explicitly link "Jyeṣṭhā" to Antares.  
+37. N | OK  
+38. N | OK  
+39. N | OK
+40. N | OK  
+41. N | OK  
+42. N | OK  
+43. N | OK  
+44. N | OK  
+45. N | OK  
+46. N | OK  
+47. N | DOUBT | the source does not mention Deneb or its association with Tiānjīn (the Celestial Ford)
+48. N | DOUBT | The source mentions "Maghā: the bountiful one" but does not associate it with Regulus.  
+49. N | OK | The source explicitly links "Hiku-kahi: seven-one" to Dubhe.  
+50. N | DOUBT | The source mentions "The Celestial Pivot" but does not associate it with Dubhe.  
+51. N | OK | The source explicitly links "al-sadr: the breast" to Schedar.  
+52. N | OK | The source explicitly links "Běiluò Shīmén: north gate of the military camp" to Fomalhaut.  
+53. N | OK | The source explicitly links "al-naṭh: the butting, with the horns" to Elnath.  
+54. N | OK | The source explicitly links "al-nizam: the string of pearls" to Alnilam.  
+55. N | OK | The source explicitly links "mintaqat al-jauza': the belt of al-jauza'" to Mintaka.
+56. N | OK  
+57. N | OK  
+58. N | OK  
+59. N | OK  
+60. N | OK  
+61. N | OK  
+62. N | OK  
+63. N | OK
+64. N | DOUBT | The LINE mentions "the Celestial Balance" for Megrez, but the SOURCE links "The Celestial Balance" to HIP 59774, not Megrez (HIP 58001).
+
+65. N | OK | The LINE states that Mirfak is "in Arabic, mirfaq al-thurayya: the elbow of the Pleiades," and the SOURCE confirms this meaning and origin.
+
+66. N | OK | The LINE states that Alhena is "in Arabic, al-bana: possibly the mark on a camel's neck," and the SOURCE confirms this meaning and origin.
+
+67. N | OK | The LINE states that Hamal is "in Arabic, al-hamal: the lamb," and the SOURCE confirms this meaning and origin.
+
+68. N | OK | The LINE states that Almach is "in Arabic, ʿanaq al-ard: the caracal," and the SOURCE confirms this meaning and origin.
+
+69. N | OK | The LINE states that Algol is "in Arabic, ras al-ghul: the demon's head," and the SOURCE confirms this meaning and origin.
+
+70. N | OK | The LINE states that Denebola is "in Arabic, dhanab al-asad: the lion's tail," and the SOURCE confirms this meaning and origin.
+
+71. N | OK | The LINE states that Denebola is "in India, Uttara phālgunī: the latter red one," and the SOURCE confirms this meaning and origin.
+72. N | OK  
+73. N | OK  
+74. N | DOUBT | The source mentions "Breast" in Arabic but does not explicitly link it to the star "Sadr."  
+75. N | DOUBT | The source states that Arabic sources do not mention "anf" for ε Peg, casting doubt on the origin.  
+76. N | DOUBT | The source indicates that "al-saq" was wrongly transferred to β Peg, casting doubt on the accuracy of the name.  
+77. N | OK  
+78. N | OK  
+79. N | OK
+80. N | OK  
+81. N | DOUBT | The source does not mention the Blackfoot name for Alphecca or its meaning.  
+82. N | OK  
+83. N | OK  
+84. N | OK  
+85. N | OK  
+86. N | OK  
+87. N | OK
+88. N | OK  
+89. N | OK  
+90. N | OK  
+91. N | OK  
+92. N | OK  
+93. N | OK  
+94. N | OK  
+95. N | OK
+96. N | OK  
+97. N | DOUBT | The source mentions "Toloa" as "Wild Duck" but does not explicitly link it to the belt of Orion.  
+98. N | OK  
+99. N | OK  
+100. N | OK  
+101. N | OK  
+102. N | OK  
+103. N | DOUBT | The source mentions "A’ Chathair – the seat" but does not explicitly link it to Cassiopeia.
+104. N | DOUBT | The source mentions "Pituaq: the lamp stand" but does not explicitly tie it to Cassiopeia.
+
+105. N | DOUBT | The source mentions "Na Mahoe: the twins" but does not explicitly tie it to the constellation "the Twins."
+
+106. N | OK | The source mentions "Lua tangata: two men" and ties it to the constellation "Two Men," which corresponds to "the Twins."
+
+107. N | OK | The source explicitly mentions "Ashes-Chief and Stuck-Behind, twins" in relation to the constellation "the Twins."
+
+108. N | OK | The source explicitly mentions "the female elands" in relation to the stars Castor and Pollux, which are "the Twins."
+
+109. N | OK | The source explicitly mentions "Punarvasu: the restorers of goods" in relation to the constellation "the Twins."
+
+110. N | OK | The source explicitly mentions "Mityan: the quoll" in relation to the Moon.
+
+111. N | OK | The source explicitly mentions "Chargee Gnowee: elder sister of the sun" in relation to Venus.
+112. N | OK  
+113. N | OK  
+114. N | OK  
+115. N | OK  
+116. N | OK  
+117. N | OK  
+118. N | OK

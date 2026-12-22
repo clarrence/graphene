@@ -1,0 +1,44 @@
+{
+ "valid": true,
+ "name": "05-shelf-sam",
+ "port": 5600,
+ "shots": [
+  {
+   "shot": "01-shelf.png",
+   "focus": "tv.graphene/tv.graphene.MainActivity"
+  },
+  {
+   "shot": "02-right1.png",
+   "focus": "tv.graphene/tv.graphene.MainActivity"
+  },
+  {
+   "shot": "03-right2.png",
+   "focus": "tv.graphene/tv.graphene.MainActivity"
+  },
+  {
+   "shot": "04-right3.png",
+   "focus": "tv.graphene/tv.graphene.MainActivity"
+  },
+  {
+   "shot": "05-right4.png",
+   "focus": "tv.graphene/tv.graphene.MainActivity"
+  },
+  {
+   "shot": "06-down.png",
+   "focus": "tv.graphene/tv.graphene.MainActivity"
+  },
+  {
+   "shot": "07-back-home.png",
+   "focus": "tv.graphene/tv.graphene.MainActivity"
+  }
+ ],
+ "frames": {
+  "Total frames rendered": "395",
+  "50th percentile": "150ms",
+  "90th percentile": "250ms",
+  "99th percentile": "650ms"
+ },
+ "draws_in_last_10s": 90,
+ "crashes": 0,
+ "crash_head": []
+}

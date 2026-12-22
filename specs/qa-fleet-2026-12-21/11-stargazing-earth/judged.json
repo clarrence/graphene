@@ -1,0 +1,75 @@
+{
+ "valid": true,
+ "name": "11-stargazing-earth",
+ "port": 5604,
+ "shots": [
+  {
+   "shot": "01-earth.png",
+   "focus": "tv.graphene/tv.graphene.MainActivity"
+  },
+  {
+   "shot": "02-earth-later.png",
+   "focus": "tv.graphene/tv.graphene.MainActivity"
+  },
+  {
+   "shot": "03-stars-again.png",
+   "focus": "tv.graphene/tv.graphene.MainActivity"
+  },
+  {
+   "shot": "04-after-back.png",
+   "focus": "tv.graphene/tv.graphene.MainActivity"
+  }
+ ],
+ "frames": {
+  "Total frames rendered": "585",
+  "50th percentile": "150ms",
+  "90th percentile": "300ms",
+  "99th percentile": "450ms"
+ },
+ "draws_in_last_10s": 113,
+ "crashes": 0,
+ "crash_head": [],
+ "verdicts": [
+  {
+   "sees": "A globe view of Earth with 'Bristol' and '6\u00b0, some cloud' text on the screen",
+   "text_on_text": false,
+   "cut_off": false,
+   "blank": false,
+   "system_dialog": false,
+   "odd": "",
+   "shot": "01-earth.png",
+   "focus": "tv.graphene/tv.graphene.MainActivity"
+  },
+  {
+   "sees": "A globe view of Earth with text showing 'Bristol' and '6\u00b0, some cloud' on the screen",
+   "text_on_text": false,
+   "cut_off": false,
+   "blank": false,
+   "system_dialog": false,
+   "odd": "",
+   "shot": "02-earth-later.png",
+   "focus": "tv.graphene/tv.graphene.MainActivity"
+  },
+  {
+   "sees": "The screen displays a star map with labeled celestial objects including 'the Plough', 'Mars', 'Jupiter', 'the Moon', 'Pole Star', 'Cassiopeia', 'Saturn', and others.",
+   "text_on_text": false,
+   "cut_off": false,
+   "blank": false,
+   "system_dialog": false,
+   "odd": "",
+   "shot": "03-stars-again.png",
+   "focus": "tv.graphene/tv.graphene.MainActivity"
+  },
+  {
+   "sees": "A starry sky display showing celestial objects like Mars, Pole Star, and the sun at midsummer, with time markers (9am, 12pm, 3pm, 6pm, 9pm) and labels for 'Today' and 'Tomorrow'",
+   "text_on_text": false,
+   "cut_off": true,
+   "blank": false,
+   "system_dialog": false,
+   "odd": "time marker '3p' cut off instead of '3pm'",
+   "shot": "04-after-back.png",
+   "focus": "tv.graphene/tv.graphene.MainActivity"
+  }
+ ],
+ "summary": "The user navigated from an Earth globe view to a star map showing various celestial objects. A cut-off text label was observed where \"3pm\" appeared truncated as \"3p\". No system dialogs or blank screens occurred, so the run remains valid despite this minor display issue."
+}

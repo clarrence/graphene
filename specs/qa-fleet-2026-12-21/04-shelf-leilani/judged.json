@@ -1,0 +1,117 @@
+{
+ "valid": true,
+ "name": "04-shelf-leilani",
+ "port": 5606,
+ "shots": [
+  {
+   "shot": "01-shelf.png",
+   "focus": "tv.graphene/tv.graphene.MainActivity"
+  },
+  {
+   "shot": "02-right1.png",
+   "focus": "tv.graphene/tv.graphene.MainActivity"
+  },
+  {
+   "shot": "03-right2.png",
+   "focus": "tv.graphene/tv.graphene.MainActivity"
+  },
+  {
+   "shot": "04-right3.png",
+   "focus": "tv.graphene/tv.graphene.MainActivity"
+  },
+  {
+   "shot": "05-right4.png",
+   "focus": "tv.graphene/tv.graphene.MainActivity"
+  },
+  {
+   "shot": "06-down.png",
+   "focus": "tv.graphene/tv.graphene.MainActivity"
+  },
+  {
+   "shot": "07-back-home.png",
+   "focus": "tv.graphene/tv.graphene.MainActivity"
+  }
+ ],
+ "frames": {
+  "Total frames rendered": "572",
+  "50th percentile": "101ms",
+  "90th percentile": "200ms",
+  "99th percentile": "550ms"
+ },
+ "draws_in_last_10s": 187,
+ "crashes": 0,
+ "crash_head": [],
+ "verdicts": [
+  {
+   "sees": "A dark screen with a large orange circle, time '23:00' top left, '8am' and '4pm' labels, and stars.",
+   "text_on_text": false,
+   "cut_off": false,
+   "blank": false,
+   "system_dialog": false,
+   "odd": "",
+   "shot": "01-shelf.png",
+   "focus": "tv.graphene/tv.graphene.MainActivity"
+  },
+  {
+   "sees": "A dark screen with a large orange circle having two small black dots, time '23:00' top left, and labels '8am' and '4pm' on a horizontal line with stars.",
+   "text_on_text": false,
+   "cut_off": false,
+   "blank": false,
+   "system_dialog": false,
+   "odd": "",
+   "shot": "02-right1.png",
+   "focus": "tv.graphene/tv.graphene.MainActivity"
+  },
+  {
+   "sees": "A dark screen with a large orange circle, time markers (23:00, 8am, 4pm), stars, and the text 'On-telly voice helper unavailable' at the bottom.",
+   "text_on_text": false,
+   "cut_off": false,
+   "blank": false,
+   "system_dialog": false,
+   "odd": "",
+   "shot": "03-right2.png",
+   "focus": "tv.graphene/tv.graphene.MainActivity"
+  },
+  {
+   "sees": "A dark screen with a large orange circle in the center, stars, a time display showing '23:00' top left, and labels '8am' and '4pm' on a horizontal line.",
+   "text_on_text": false,
+   "cut_off": false,
+   "blank": false,
+   "system_dialog": false,
+   "odd": "",
+   "shot": "04-right3.png",
+   "focus": "tv.graphene/tv.graphene.MainActivity"
+  },
+  {
+   "sees": "A dark screen with a large orange circle in the center, stars, a time display showing '23:00' top left, and labels '8am' and '4pm' on a horizontal line",
+   "text_on_text": false,
+   "cut_off": false,
+   "blank": false,
+   "system_dialog": false,
+   "odd": "orange circle has two small dark spots",
+   "shot": "05-right4.png",
+   "focus": "tv.graphene/tv.graphene.MainActivity"
+  },
+  {
+   "sees": "A dark screen with a large orange circle in the center, two small black dots on it, stars, '23:00' top left, and labels '8am' and '4pm' on a horizontal line",
+   "text_on_text": false,
+   "cut_off": false,
+   "blank": false,
+   "system_dialog": false,
+   "odd": "",
+   "shot": "06-down.png",
+   "focus": "tv.graphene/tv.graphene.MainActivity"
+  },
+  {
+   "sees": "A dark screen with a large orange circle, time '23:00' top left, labels '8am' and '4pm' across the top, and stars.",
+   "text_on_text": false,
+   "cut_off": false,
+   "blank": false,
+   "system_dialog": false,
+   "odd": "",
+   "shot": "07-back-home.png",
+   "focus": "tv.graphene/tv.graphene.MainActivity"
+  }
+ ],
+ "summary": "The tester interacted with the TV launcher \"gra-phene,\" cycling through various views of a dark screen featuring an orange circle, stars, and time labels. The session recorded 572 total frames with frame times ranging from 101ms to 550ms at the 99th percentile. No real faults were noticed as the run was marked valid and no system dialogs or blank screens appeared."
+}

@@ -1,0 +1,9 @@
+2026-12-21 20:42:00.563 scrcpy[91770:1851470] No video mirroring, SDK mouse disabled
+/opt/homebrew/Cellar/scrcpy/5.0.1/share/scrcpy/scrcpy-server: 1 file pushed, 0 skipped. 1011.5 MB/s (733930 bytes in 0.001s)
+[server] INFO: Device: [Amazon] Amazon AFTKM (Android 11)
+scrcpy 5.0.1 <https://github.com/Genymobile/scrcpy>
+INFO: ADB device found:
+INFO:     --> (tcpip)  192.168.0.182:5555              device  AFTKM
+INFO: Recording started to mp4 file: stargazing.mp4
+INFO: Time limit reached
+INFO: Recording complete to mp4 file: stargazing.mp4

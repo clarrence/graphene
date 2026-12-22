@@ -1,0 +1,418 @@
+/* couch-liber8 — generated from tokens.json */
+:root, [data-theme="day"] {
+  --field: #e6edf3; /* The ground under everything in all five themes. Day is light and never pure white; Night is dark and never pure black. HOME is one surface that swaps Day for Night at local sunset. Text on it: ink, ink-muted, ink-stale. */
+  --tile: #f8fafc; /* Resting tile surface. DAY: near-white card. NIGHT: dark raised card. GAME MODE: GROWN-UPS: the light sticker base under the iridescent gradient (so the pixel icons’ black outline reads). KIDS and GAME MODE: KIDS: butter. Text on a tile is always tile-ink, never ink. */
+  --tile-focus: #ffffff; /* Tile surface while focused (lighter step of tile). Text on it: tile-ink. */
+  --tile-ink: #0f1722; /* Text on tile and tile-focus. Contrast on tile: Day 17.2 · Night 15.8 · Kids 12.3 · Game Mode: Kids 15.8 · Game Mode: Grown-ups 14.4. Floor 7:1 by choice (10-foot viewing). */
+  --ink: #0f1722; /* Primary text on field. Contrast on field: Day 15.2 · Night 17.2 · Kids 13.5 · Game Mode: Kids 15.5 · Game Mode: Grown-ups 16.7. Not for text on tiles (use tile-ink). */
+  --ink-muted: #44536a; /* Secondary text on field (captions, hints). Contrast on field: Day 6.6 · Night 9.7 · Kids 9.9 · Game Mode: Kids 10.2 · Game Mode: Grown-ups 9.5. */
+  --ink-stale: #566375; /* Data older than 30 minutes, always printed with its age in words (“42 min old”), so grey is never the only signal. Contrast on field: Day 5.2 · Night 6.6 · Kids 7.3 · Game Mode: Kids 7.5 · Game Mode: Grown-ups 7.4. */
+  --line: #6b7a90; /* Control borders, dividers, empty-state outlines. Marks that carry meaning must hold 3:1; on field: Day 3.7 · Night 3.6 · Kids 4.5 · Game Mode: Kids 5.0 · Game Mode: Grown-ups 5.1. */
+  --focus: #1e1e4e; /* The focus ring, solid, drawn OUTSIDE a gap of field colour (see focus-ring), so it only ever sits on field. Contrast on field: Day 13.2 · Night 13.5 · Kids 15.4 · Game Mode: Kids 16.4 · Game Mode: Grown-ups 14.7. By Day the ring is the cast’s eye navy; Kids and Game Mode: Kids are white and thicker (8+8). */
+  --caught: #0b6bcb; /* Particle: a call your DNS block caught. Dissolves with a tone. Blue, never green, so it is safe beside orange. Also paired with a shape and a label. On field: Day 4.5 · Night 10.2 · Kids 10.4 · Game Mode: Kids 11.0 · Game Mode: Grown-ups 9.8. */
+  --passed: #8a6200; /* Particle: a call that went out to the internet. Sand. On field: Day 4.6 · Night 11.3 · Kids 10.8 · Game Mode: Kids 11.4 · Game Mode: Grown-ups 10.8. */
+  --unknown: #6b4fc4; /* Particle: a call not classified yet. Lilac. On field: Day 5.0 · Night 10.6 · Kids 10.2 · Game Mode: Kids 10.9 · Game Mode: Grown-ups 10.1. */
+  --ok: #0b5fb5; /* Status text/icon, with the word “ok”. Blue by design. On field: Day 5.4 · Night 10.2 · Kids 10.4 · Game Mode: Kids 11.0 · Game Mode: Grown-ups 9.8. */
+  --warn: #7a5c00; /* Status text/icon, with the word “check”. On field: Day 5.3 · Night 15.0 · Kids 11.8 · Game Mode: Kids 12.6 · Game Mode: Grown-ups 14.3. */
+  --fail: #c2185b; /* Status text/icon for failures, always with words. Rose-red: far from the blue ok, and 52 dE from the cast’s orange circle (vermillion was 19, too close). On field: Day 5.0 · Night 6.6 · Kids 5.7 · Game Mode: Kids 6.7 · Game Mode: Grown-ups 6.3. */
+  --orb-idle: #2f62d6; /* Voice orb, idle. 3:1+ on field: Day 4.6 · Night 9.4 · Kids 7.4 · Game Mode: Kids 7.9 · Game Mode: Grown-ups 9.0. */
+  --orb-listen: #9a6f00; /* Voice orb, listening. On field: Day 3.8 · Night 15.9 · Kids 12.6 · Game Mode: Kids 13.4 · Game Mode: Grown-ups 15.1. */
+  --orb-think: #7a55d6; /* Voice orb, thinking. On field: Day 4.3 · Night 10.6 · Kids 8.4 · Game Mode: Kids 8.9 · Game Mode: Grown-ups 10.1. */
+  --orb-speak: #0b78d0; /* Voice orb, speaking. On field: Day 3.9 · Night 10.2 · Kids 8.1 · Game Mode: Kids 8.6 · Game Mode: Grown-ups 9.8. */
+  --orb-fail: #c2185b; /* Voice orb, failed. Shown with a caption in words. On field: Day 5.0 · Night 6.6 · Kids 5.7 · Game Mode: Kids 6.7 · Game Mode: Grown-ups 6.3. */
+  --orb-off: #6b7a90; /* Voice orb, offline: a hollow dashed ring, no fill, no animation. On field: Day 3.7 · Night 5.7 · Kids 4.5 · Game Mode: Kids 5.0 · Game Mode: Grown-ups 5.1. */
+  --iri-mint: #2fcfae; /* Iridescent stop 1 of 4. At rest only on game-mode stickers; elsewhere only while something moves (shimmer, caught-call dust, rain wipe). Day values are a step deeper so the sweep shows on a light field. */
+  --iri-violet: #8a6cff; /* Iridescent stop 2 of 4. Same rule: game-mode stickers at rest, otherwise motion only. */
+  --iri-pink: #ff6fb0; /* Iridescent stop 3 of 4. Same rule: game-mode stickers at rest, otherwise motion only. */
+  --iri-butter: #f0b400; /* Iridescent stop 4 of 4; also the Game Mode: Grown-ups focus ring. Same rule: game-mode stickers at rest, otherwise motion only. */
+  --kid-coral: #f4a6a0; /* KIDS tile fill (tile B). tile-ink on it: 9.0:1. */
+  --kid-sky: #9ad1d4; /* KIDS tile fill (tile C). tile-ink on it: 10.4:1. */
+  --cast-circle: #e6580f; /* The circle. Leads the cast: the voice orb, the front door, the cover. Body fill only; never a status colour and never text. Deepened by Day to hold 3:1 on the light field; the bright original everywhere else, Night included. On field: Day 3.1 · Night 6.7 · Kids 5.3 · Game Mode: Kids 5.7 · Game Mode: Grown-ups 6.4. Eyes on it: Day 4.3 · Night 5.4 · Kids 5.4 · Game Mode: Kids 5.4 · Game Mode: Grown-ups 5.4. */
+  --cast-square: #559711; /* The square. Steady one: Apps, settings, the PC-streaming shelf. Body fill only; never a status colour and never text. Deepened by Day to hold 3:1 on the light field; the bright original everywhere else, Night included. On field: Day 3.1 · Night 13.9 · Kids 11.0 · Game Mode: Kids 11.7 · Game Mode: Grown-ups 13.2. Eyes on it: Day 4.3 · Night 11.1 · Kids 11.1 · Game Mode: Kids 11.1 · Game Mode: Grown-ups 11.1. */
+  --cast-tri: #a88300; /* The triangle. Quick one: the game modes, anything fast. Body fill only; never a status colour and never text. Deepened by Day to hold 3:1 on the light field; the bright original everywhere else, Night included. On field: Day 3.0 · Night 12.4 · Kids 9.9 · Game Mode: Kids 10.5 · Game Mode: Grown-ups 11.9. Eyes on it: Day 4.4 · Night 9.9 · Kids 9.9 · Game Mode: Kids 9.9 · Game Mode: Grown-ups 9.9. */
+  --cast-leaf: #3d81ff; /* The quarter-circle (leaf). Careful one: Network, the Night Post, the post sorters in KIDS. Body fill only; never a status colour and never text. Deepened by Day to hold 3:1 on the light field; the bright original everywhere else, Night included. On field: Day 3.1 · Night 6.7 · Kids 5.3 · Game Mode: Kids 5.7 · Game Mode: Grown-ups 6.4. Eyes on it: Day 4.3 · Night 5.4 · Kids 5.4 · Game Mode: Kids 5.4 · Game Mode: Grown-ups 5.4. */
+  --cast-eye: #1e1e4e; /* The two pill eyes on every creature, always on a body, never on field. Navy in every theme, Night included (light eyes at Night were tried on 2 Dec and withdrawn). Eyes carry state: open, looking, closed (asleep), crossed (failed). */
+  --cast-ghost: #d5dfe8; /* The unfilled outline shapes drifting behind the cast. Decorative only, so its low contrast is on purpose. Never behind text. */
+  --cast-ground: #c3d0dc; /* The soft ellipse under a creature. Shrinks to 79% as it rises and spreads to 155% as it lands (measured from your Parents masthead). */
+  --focus-ring: 0 0 0 6px #e6edf3, 0 0 0 12px #1e1e4e; /* Focus ring: a gap of field colour, then a solid ring. In the app this is one ring sprite that slides between tiles, not a shadow. 6px+6px at 1080p (8+8 on KIDS and Game Mode: Kids). By Day the ring is the eye navy. */
+  --bloom: 0 0 0 0 #00000000; /* Game modes only: focus bloom. In the app a pre-baked 384px radial sprite fades 0 to 0.6, no blur shader (unmeasured GPU). A touch larger on Game Mode: Kids. */
+}
+[data-theme="home"] {
+  --field: #0a0d12;
+  --tile: #121722;
+  --tile-focus: #1c2433;
+  --tile-ink: #eef1f6;
+  --ink: #eef1f6;
+  --ink-muted: #aeb8c9;
+  --ink-stale: #8c97ab;
+  --line: #5d6b85;
+  --focus: #ffd166;
+  --caught: #62c6ff;
+  --passed: #e8c15f;
+  --unknown: #c9b6f2;
+  --ok: #62c6ff;
+  --warn: #f2e55c;
+  --fail: #ff5c8a;
+  --orb-idle: #8fb4ff;
+  --orb-listen: #f6e7c1;
+  --orb-think: #c9b6f2;
+  --orb-speak: #62c6ff;
+  --orb-fail: #ff5c8a;
+  --orb-off: #7f8ba0;
+  --iri-mint: #8df5dc;
+  --iri-violet: #b79cff;
+  --iri-pink: #ff9fcb;
+  --iri-butter: #ffe38f;
+  --kid-coral: #f4a6a0;
+  --kid-sky: #9ad1d4;
+  --cast-circle: #f27332;
+  --cast-square: #a8ed62;
+  --cast-tri: #ffc700;
+  --cast-leaf: #5d96ff;
+  --cast-eye: #1e1e4e;
+  --cast-ghost: #1a2130;
+  --cast-ground: #05070a;
+  --focus-ring: 0 0 0 6px #0a0d12, 0 0 0 12px #ffd166;
+  --bloom: 0 0 0 0 #00000000;
+}
+[data-theme="kids"] {
+  --field: #1e2530;
+  --tile: #f4d58d;
+  --tile-focus: #fbe6b0;
+  --tile-ink: #20180f;
+  --ink: #f6efe4;
+  --ink-muted: #c9d0da;
+  --ink-stale: #aab3c0;
+  --line: #7f8ba0;
+  --focus: #ffffff;
+  --caught: #9fdcff;
+  --passed: #f2d58a;
+  --unknown: #d9ccf5;
+  --ok: #9fdcff;
+  --warn: #f2e55c;
+  --fail: #ff6b9a;
+  --orb-idle: #8fb4ff;
+  --orb-listen: #f6e7c1;
+  --orb-think: #c9b6f2;
+  --orb-speak: #62c6ff;
+  --orb-fail: #ff6b9a;
+  --orb-off: #7f8ba0;
+  --iri-mint: #8df5dc;
+  --iri-violet: #b79cff;
+  --iri-pink: #ff9fcb;
+  --iri-butter: #ffe38f;
+  --kid-coral: #f4a6a0;
+  --kid-sky: #9ad1d4;
+  --cast-circle: #f27332;
+  --cast-square: #a8ed62;
+  --cast-tri: #ffc700;
+  --cast-leaf: #5d96ff;
+  --cast-eye: #1e1e4e;
+  --cast-ghost: #2b3442;
+  --cast-ground: #141a22;
+  --focus-ring: 0 0 0 8px #1e2530, 0 0 0 16px #ffffff;
+  --bloom: 0 0 0 0 #00000000;
+}
+[data-theme="arcade"] {
+  --field: #1d1552;
+  --tile: #fff3c4;
+  --tile-focus: #ffffff;
+  --tile-ink: #1a1040;
+  --ink: #fdf7ff;
+  --ink-muted: #cfc6f5;
+  --ink-stale: #b3a9e0;
+  --line: #8f84d6;
+  --focus: #ffffff;
+  --caught: #9fdcff;
+  --passed: #f2d58a;
+  --unknown: #d9ccf5;
+  --ok: #9fdcff;
+  --warn: #f2e55c;
+  --fail: #ff7aa5;
+  --orb-idle: #8fb4ff;
+  --orb-listen: #f6e7c1;
+  --orb-think: #c9b6f2;
+  --orb-speak: #62c6ff;
+  --orb-fail: #ff7aa5;
+  --orb-off: #8f84d6;
+  --iri-mint: #8df5dc;
+  --iri-violet: #b79cff;
+  --iri-pink: #ff9fcb;
+  --iri-butter: #ffe38f;
+  --kid-coral: #f4a6a0;
+  --kid-sky: #9ad1d4;
+  --cast-circle: #f27332;
+  --cast-square: #a8ed62;
+  --cast-tri: #ffc700;
+  --cast-leaf: #5d96ff;
+  --cast-eye: #1e1e4e;
+  --cast-ghost: #2a2070;
+  --cast-ground: #120c3a;
+  --focus-ring: 0 0 0 8px #1d1552, 0 0 0 16px #ffffff;
+  --bloom: 0 0 56px 12px #ffe38f99;
+}
+[data-theme="retro"] {
+  --field: #15111f;
+  --tile: #e9e4f7;
+  --tile-focus: #fff6d6;
+  --tile-ink: #1a1429;
+  --ink: #f5f1ff;
+  --ink-muted: #bdb4da;
+  --ink-stale: #a79ec6;
+  --line: #8a80b3;
+  --focus: #ffe38f;
+  --caught: #62c6ff;
+  --passed: #e8c15f;
+  --unknown: #c9b6f2;
+  --ok: #62c6ff;
+  --warn: #f2e55c;
+  --fail: #ff5c8a;
+  --orb-idle: #8fb4ff;
+  --orb-listen: #f6e7c1;
+  --orb-think: #c9b6f2;
+  --orb-speak: #62c6ff;
+  --orb-fail: #ff5c8a;
+  --orb-off: #8a80b3;
+  --iri-mint: #8df5dc;
+  --iri-violet: #b79cff;
+  --iri-pink: #ff9fcb;
+  --iri-butter: #ffe38f;
+  --kid-coral: #f4a6a0;
+  --kid-sky: #9ad1d4;
+  --cast-circle: #f27332;
+  --cast-square: #a8ed62;
+  --cast-tri: #ffc700;
+  --cast-leaf: #5d96ff;
+  --cast-eye: #1e1e4e;
+  --cast-ghost: #251e36;
+  --cast-ground: #0c0914;
+  --focus-ring: 0 0 0 6px #15111f, 0 0 0 12px #ffe38f;
+  --bloom: 0 0 48px 8px #ffe38f99;
+}
+:root {
+  --space-1: 4px; /* Hairline gaps, icon-to-label nudge. */
+  --space-2: 8px; /* Tight stacks inside a tile. */
+  --space-3: 16px; /* Tile inner padding on HOME. */
+  --space-4: 24px; /* Gap between kids targets inside a row. */
+  --space-5: 32px; /* Gap between HOME and game-shelf tiles; shelf side padding. */
+  --space-6: 48px; /* Block gap; header to grid. */
+  --space-7: 64px; /* Gap between KIDS targets and between Game Mode: Kids cartridges. */
+  --space-8: 96px; /* Section gap. */
+  --safe-x: 96px; /* Left/right overscan margin at 1080p (5% of 1920). Nothing that matters sits outside it. */
+  --safe-y: 54px; /* Top/bottom overscan margin at 1080p (5% of 1080). */
+  --tile-w: 320px; /* HOME tile width (1080p). 5 across with space-5 = 1728px = exactly the safe width. */
+  --tile-h: 180px; /* HOME tile height. 16:9, also the Fire TV banner size. */
+  --shelf-tile: 256px; /* Game Mode: Grown-ups tile (square). Holds a 32px icon at 6x = 192px with 32px sticker margin. */
+  --kid-tile: 400px; /* KIDS target and Game Mode: Kids cartridge (square). Three across with space-7. A cartridge holds a 32px icon at 8x = 256px. */
+  --icon-px: 32px; /* Native size of the retro icon pack. Only ever drawn at whole multiples: 4x=128, 6x=192 (grown-ups shelf), 8x=256 (kids cartridges). */
+  --radius-sm: 8px; /* Chips, age stamps. */
+  --radius-md: 16px; /* HOME tiles, buttons. */
+  --radius-lg: 24px; /* Voice overlay panel, Game Mode: Grown-ups sticker tiles. */
+  --radius-kid: 40px; /* KIDS targets and Game Mode: Kids cartridges. Big and soft. */
+  --radius-pill: 999px; /* Hint pills (“OK to open”). */
+  --dur-press: 90ms; /* Select press feedback. */
+  --dur-bloom-out: 120ms; /* Bloom and ring fade out. */
+  --dur-focus-move: 140ms; /* Ring slides to the NEXT tile, and the floor for any ring move. Longer jumps grow with the square root of distance, up to dur-beat. A held D-pad keeps the ring’s speed; it never restarts from rest. */
+  --dur-bloom-in: 200ms; /* Tile scales to 1.08 and bloom fades in. */
+  --dur-ambient-rest: 180ms; /* How long focus must rest on a tile before the land starts to move for it (AppAmbient). A held D-pad never strobes the background. */
+  --dur-overlay-out: 160ms; /* Voice overlay closes. */
+  --dur-overlay-in: 220ms; /* Voice overlay opens. */
+  --dur-screen: 280ms; /* Surface to surface (HOME to Game Mode), and Day to Night. Cross-fade plus 24px slide. */
+  --dur-kid: 600ms; /* Every KIDS transition. Calm and slow; no bounce. */
+  --dur-orb-speak-beat: 420ms; /* Orb speaking: one pulse every 420ms (2.4 Hz), fixed, not synced to audio. */
+  --dur-shimmer: 500ms; /* Iridescent edge sweep when focus arrives. Once per move, never loops. */
+  --dur-dissolve: 900ms; /* A caught particle dissolving into dust. */
+  --dur-rain-wipe: 1400ms; /* The one-time digital-rain reveal. */
+  --dur-orb-think-turn: 1400ms; /* Orb thinking: one orbit of the satellites. */
+  --dur-orb-breath: 3200ms; /* Orb idle breath, full in-out cycle. */
+  --dur-drift: 28000ms; /* A particle crossing the whole width at its median speed. */
+  --dur-beat: 417ms; /* The cast’s base unit: 10 frames at 24fps, the most common authored segment in your Lotties. Pop, hop rise, bob, press release. */
+  --dur-snap: 250ms; /* The cast’s short unit: 6 frames at 24fps. Pop overshoot, hop fall. */
+  --dur-wiggle: 2400ms; /* One idle wiggle swing (your files range 1.4 to 5.6 s). Stops under calm. */
+  --dur-twinkle: 2400ms; /* One star twinkle: two alpha frames, each star offset. Night only, at most 40 stars, off under calm. */
+  --ease-settle: cubic-bezier(0.2, 0.8, 0.2, 1); /* Default: things arriving. Fast start, soft landing. */
+  --ease-exit: cubic-bezier(0.4, 0, 1, 1); /* Things leaving. Quick, no lingering. */
+  --ease-standard: cubic-bezier(0.3, 0, 0.2, 1); /* Things moving between two resting places. */
+  --ease-linear: linear; /* Drift and rain only: constant speed reads as passing time. */
+  --ease-snap: cubic-bezier(0.7, 0, 0.3, 1); /* The cast’s signature: your most-used authored curve (bob, nod, hop landings). Slow out, fast through, slow in. Also every sideways move with no gravity in it: the focus ring and the land’s shapes. */
+  --ease-pop: cubic-bezier(0.75, 0, 0.25, 1); /* Pop and press release, from your Square_Slot and grey-shape pops. Sharper than ease-snap. */
+  --ease-easy: cubic-bezier(0.17, 0, 0.83, 1); /* After Effects easy ease, the curve on most of your scale keys. Use for settles inside a gesture. */
+  --shimmer: 0.85; /* Peak opacity of the iridescent edge sweep. Edge only, never behind text. */
+  --particle: 0.9; /* Particle base opacity; keeps the field quiet behind tiles. */
+  --field-dim: 0.55; /* Field dimmed under the voice overlay. */
+  --ghost: 0.4; /* Empty shelf icons (“no games”). Label stays at full ink for contrast. */
+  --font-ui: "Atkinson Hyperlegible Next", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "Atkinson Hyperlegible Mono", ui-monospace, monospace;
+  --font-retro: "Pixelify Sans", monospace;
+  --font-tag: "Micro 5", "Pixelify Sans", monospace;
+  --text-display: 700 96px/104px var(--font-ui); /* Surface names on KIDS and the cover. 1080p px. Atkinson Bold stands in for Transport until its file is dropped in. */
+  --text-headline: 700 64px/76px var(--font-ui); /* Surface headers (Network, Settings). */
+  --text-title: 700 44px/56px var(--font-ui); /* Tile titles on HOME and shelf headers. */
+  --text-body-lg: 400 40px/54px var(--font-ui); /* Overlay captions, empty-state sentences. 20sp. */
+  --text-body: 400 36px/50px var(--font-ui); /* Default text and the floor for any sentence: 36px = 18sp at 1080p. Raised from 32 on 2 Dec. */
+  --text-label: 700 28px/36px var(--font-ui); /* Tile labels, button text, hint pills. Labels, not sentences. */
+  --text-caption: 400 28px/36px var(--font-ui); /* ABSOLUTE FLOOR for anything a person must read at 3 m: 28px = 14sp. Raised from 26 on 2 Dec. My working number, not a standard. */
+  --text-data-name: 400 28px/36px var(--font-mono); /* Hostnames on particles. Ambient: fades in near the centre band only. Raised from 26 to the 28px floor. */
+  --text-data-age: 400 28px/36px var(--font-mono); /* The printed age of data (“12 s ago”). Always with its unit in words. Weight 400: the mono ships one weight. */
+  --text-arcade-display: 700 110px/121px var(--font-retro); /* GAME MODE: KIDS wordmark only. Pixel type lives in the two game modes and nowhere else. Pixelify Sans Bold, 10px pixels (size/11). Look at every pixel title in a render before it ships. */
+  --text-retro-display: 700 88px/99px var(--font-retro); /* GAME MODE: GROWN-UPS wordmark only. Pixel type: game modes only, whole-pixel sizes (multiples of 11), never under 66px. 8px pixels. */
+  --text-retro-tag: 400 66px/66px var(--font-tag); /* Big numerals only in the game modes (12, 20): digits, never letters. Micro 5, 6px pixels. It failed the letter check at this size (N reads as Π, C as a bracket, 0 = O), so system tags are Atkinson, in retro-label. */
+  --text-retro-title: 700 56px/68px var(--font-ui); /* The focused system or game title in the game modes. Atkinson, NOT pixel: titles are read, so they are never pixel type. */
+  --text-retro-label: 700 40px/48px var(--font-ui); /* System tags, counts and labels under game-mode tiles. Atkinson, not pixel. */
+  --text-kid-title: 700 72px/88px var(--font-ui); /* KIDS screen title. */
+  --text-kid-label: 700 48px/60px var(--font-ui); /* KIDS target label and Game Mode: Kids cartridge label. */
+}
+.display {
+  font-family: var(--font-ui);
+  font-size: 96px;
+  line-height: 104px;
+  font-weight: 700;
+  letter-spacing: 0;
+}
+.headline {
+  font-family: var(--font-ui);
+  font-size: 64px;
+  line-height: 76px;
+  font-weight: 700;
+  letter-spacing: 0;
+}
+.title {
+  font-family: var(--font-ui);
+  font-size: 44px;
+  line-height: 56px;
+  font-weight: 700;
+  letter-spacing: 0;
+}
+.body-lg {
+  font-family: var(--font-ui);
+  font-size: 40px;
+  line-height: 54px;
+  font-weight: 400;
+  letter-spacing: 0;
+}
+.body {
+  font-family: var(--font-ui);
+  font-size: 36px;
+  line-height: 50px;
+  font-weight: 400;
+  letter-spacing: 0;
+}
+.label {
+  font-family: var(--font-ui);
+  font-size: 28px;
+  line-height: 36px;
+  font-weight: 700;
+  letter-spacing: 0;
+}
+.caption {
+  font-family: var(--font-ui);
+  font-size: 28px;
+  line-height: 36px;
+  font-weight: 400;
+  letter-spacing: 0;
+}
+.data-name {
+  font-family: var(--font-mono);
+  font-size: 28px;
+  line-height: 36px;
+  font-weight: 400;
+  letter-spacing: 0;
+}
+.data-age {
+  font-family: var(--font-mono);
+  font-size: 28px;
+  line-height: 36px;
+  font-weight: 400;
+  letter-spacing: 0;
+}
+.arcade-display {
+  font-family: var(--font-retro);
+  font-size: 110px;
+  line-height: 121px;
+  font-weight: 700;
+  letter-spacing: 0;
+}
+.retro-display {
+  font-family: var(--font-retro);
+  font-size: 88px;
+  line-height: 99px;
+  font-weight: 700;
+  letter-spacing: 0;
+}
+.retro-tag {
+  font-family: var(--font-tag);
+  font-size: 66px;
+  line-height: 66px;
+  font-weight: 400;
+  letter-spacing: 0;
+}
+.retro-title {
+  font-family: var(--font-ui);
+  font-size: 56px;
+  line-height: 68px;
+  font-weight: 700;
+  letter-spacing: 0;
+}
+.retro-label {
+  font-family: var(--font-ui);
+  font-size: 40px;
+  line-height: 48px;
+  font-weight: 700;
+  letter-spacing: 0;
+}
+.kid-title {
+  font-family: var(--font-ui);
+  font-size: 72px;
+  line-height: 88px;
+  font-weight: 700;
+  letter-spacing: 0;
+}
+.kid-label {
+  font-family: var(--font-ui);
+  font-size: 48px;
+  line-height: 60px;
+  font-weight: 700;
+  letter-spacing: 0;
+}
+@font-face {
+  font-family: "Atkinson Hyperlegible Next";
+  src: url("fonts/AtkinsonHyperlegibleNext-Regular.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Atkinson Hyperlegible Next";
+  src: url("fonts/AtkinsonHyperlegibleNext-Bold.woff2") format("woff2");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Atkinson Hyperlegible Mono";
+  src: url("fonts/AtkinsonHyperlegibleMono-Regular.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Pixelify Sans";
+  src: url("fonts/PixelifySans-Regular.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Pixelify Sans";
+  src: url("fonts/PixelifySans-Bold.woff2") format("woff2");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Micro 5";
+  src: url("fonts/Micro5-Regular.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}

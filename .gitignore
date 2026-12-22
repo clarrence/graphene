@@ -13,3 +13,11 @@ shard/romserver/login.txt
 
 # uncompressed research stills (6 MB each)
 *.ppm
+/design/ttgi-private/
+specs/qa-fleet-2026-12-21/*/*.png
+
+# Copilot briefing references game data
+shard/romserver/COPILOT_BRIEFING.md
+
+# TTGI film (private stick only, amendment 45)
+app/res/raw/steps.bin

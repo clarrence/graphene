@@ -19,6 +19,11 @@ final class Weather {
     private static final long RETRY_MS = 5 * 60 * 1000L;
     private static final String URL_TEXT = "https://api.open-meteo.com/v1/forecast?latitude=51.5&longitude=-2.6"   // Sky.LAT and LON to one decimal: about 10 km
             + "&current=temperature_2m,cloud_cover,cloud_cover_low,cloud_cover_high,precipitation,snowfall,wind_speed_10m,wind_direction_10m,wind_gusts_10m,weather_code,visibility"
+            // Still the same one question (Laurie's yes, 22 Dec 2026; specs/057-cloud-and-rain.md): the middle layer of cloud, the wind where
+            // the clouds are (850 hPa is about 1.5 km up, 300 hPa about 9 km), and the rain for each quarter hour of the next two.
+            // The ground wind is the wrong wind for cloud: measured that night, 10 km/h from the WSW below, 52 km/h from the NNW at 1.5 km.
+            + ",cloud_cover_mid,wind_speed_850hPa,wind_direction_850hPa,wind_speed_300hPa,wind_direction_300hPa"
+            + "&minutely_15=precipitation&forecast_minutely_15=8&past_minutely_15=0"
             // The same one question, with more in the answer (Laurie, 14 Dec 2026: "build better weather awareness"):
             // gusts, fog, the kind of weather, and cloud and rain for each hour of today, so the day line's hours can show theirs.
             + "&hourly=soil_temperature_6cm,cloud_cover,precipitation,weather_code&past_days=14&forecast_days=8&timeformat=unixtime"
@@ -61,6 +66,39 @@ final class Weather {
     volatile float tempC;         // °C at 2 m; NaN until known
     volatile float cloud;         // 0 clear, 1 overcast
     volatile float low = 0.5f, high;   // how much of the sky is low (puffy) and high (thin) cloud, 0 to 1
+    volatile float mid;                // and the layer between, 0 to 1
+    // The wind where the clouds are: km/h and the degrees it blows FROM. NaN until known; then use wind and windDir instead.
+    volatile float windLow = Float.NaN, windLowDir = Float.NaN, windHigh = Float.NaN, windHighDir = Float.NaN;
+    // Rain to come: mm in each quarter hour, the first starting at soonAt (seconds). null until known. A forecast, never "now".
+    volatile float[] rainSoon;
+    volatile long soonAt;
+
+    /**
+     * Off until Laurie has seen it (22 Dec 2026, specs/057-cloud-and-rain.md). true: the sky's cloud slides by the wind where the clouds
+     * are, at the speed real cloud 1.5 km up crosses this screen. false: the old slide by the ground wind.
+     */
+    static final boolean CLOUD_WIND = false;
+    /** Pixels a second for each km/h of wind straight across the view: cloud 1.5 km up, seen 20 degrees above the horizon, 11 px a degree. */
+    static final float PX_PER_KMH = 0.04f;
+    /**
+     * How fast the low cloud slides, in screen pixels a second. Plus is toward the east (leftward on a screen that faces south), the way
+     * a west wind blows it. Only the part of the wind blowing ACROSS the view slides cloud; wind straight at the sofa or away barely does.
+     */
+    static float drift(float kmh, float fromDeg) { return -PX_PER_KMH * kmh * (float) Math.sin(Math.toRadians(fromDeg)); }
+    /** The same for now: the wind at cloud height if the service gave it, else the ground wind. */
+    float drift() { return windLow == windLow && windLowDir == windLowDir ? drift(windLow, windLowDir) : drift(wind, windDir); }
+    /**
+     * How far the cloud has slid, in pixels, added up step by step: each step is the time since the last one at the speed of that moment.
+     * So when the wind changes at a refresh, the cloud carries on from where it is, a little faster or slower, and never jumps.
+     * (Time gone by times the speed NOW, the old way, moved every cloud at once whenever the speed changed.) Called while drawing.
+     */
+    float slide(long nowMs) {
+        if (slidAt != 0) slid += drift() * (nowMs - slidAt) / 1000.0;
+        slidAt = nowMs;
+        return (float) slid;
+    }
+    private double slid;
+    private long slidAt;
     volatile float rainMm;        // mm/h right now
     volatile float snow;          // cm in the last hour
     volatile float wind;          // km/h
@@ -127,6 +165,19 @@ final class Weather {
                     cloud = (float) cur.getDouble("cloud_cover") / 100f;
                     low = (float) cur.optDouble("cloud_cover_low", 50) / 100f;
                     high = (float) cur.optDouble("cloud_cover_high", 0) / 100f;
+                    mid = (float) cur.optDouble("cloud_cover_mid", 0) / 100f;
+                    windLow = (float) cur.optDouble("wind_speed_850hPa");       // a missing value is NaN, not a failed fetch
+                    windLowDir = (float) cur.optDouble("wind_direction_850hPa");
+                    windHigh = (float) cur.optDouble("wind_speed_300hPa");
+                    windHighDir = (float) cur.optDouble("wind_direction_300hPa");
+                    JSONObject q = all.optJSONObject("minutely_15");
+                    JSONArray qt = q == null ? null : q.optJSONArray("time");
+                    if (qt != null && qt.length() > 0) {
+                        JSONArray qm = q.optJSONArray("precipitation_ukmo_seamless"), qb = q.optJSONArray("precipitation_best_match");
+                        float[] r = new float[qt.length()];
+                        for (int i = 0; i < r.length; i++) r[i] = (float) of(qm, qb, i, 0);
+                        soonAt = qt.getLong(0); rainSoon = r;
+                    } else rainSoon = null;
                     rainMm = (float) cur.getDouble("precipitation");
                     snow = (float) cur.getDouble("snowfall");
                     wind = (float) cur.getDouble("wind_speed_10m");
@@ -165,6 +216,7 @@ final class Weather {
                         dayCloud = c; dayRain = p; dayCode = w; metTo = far;
                     }
                     /*FAKE*/
+                    if (CloudLayer.ON) CloudLayer.bake(low, mid, high);      // the cloud layers, made once here and only slid after (off)
                     offline = false;
                     known = true;
                 } catch (Exception e) {

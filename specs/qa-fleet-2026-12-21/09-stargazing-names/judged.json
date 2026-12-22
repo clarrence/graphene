@@ -1,0 +1,131 @@
+{
+ "valid": true,
+ "name": "09-stargazing-names",
+ "port": 5600,
+ "shots": [
+  {
+   "shot": "01-pollux-flying.png",
+   "focus": "tv.graphene/tv.graphene.MainActivity"
+  },
+  {
+   "shot": "02-pollux-arrived.png",
+   "focus": "tv.graphene/tv.graphene.MainActivity"
+  },
+  {
+   "shot": "03-betelgeuse-flying.png",
+   "focus": "tv.graphene/tv.graphene.MainActivity"
+  },
+  {
+   "shot": "04-betelgeuse-arrived.png",
+   "focus": "tv.graphene/tv.graphene.MainActivity"
+  },
+  {
+   "shot": "05-sirius-flying.png",
+   "focus": "tv.graphene/tv.graphene.MainActivity"
+  },
+  {
+   "shot": "06-sirius-arrived.png",
+   "focus": "tv.graphene/tv.graphene.MainActivity"
+  },
+  {
+   "shot": "07-capella-flying.png",
+   "focus": "tv.graphene/tv.graphene.MainActivity"
+  },
+  {
+   "shot": "08-capella-arrived.png",
+   "focus": "tv.graphene/tv.graphene.MainActivity"
+  }
+ ],
+ "frames": {
+  "Total frames rendered": "1931",
+  "50th percentile": "200ms",
+  "90th percentile": "300ms",
+  "99th percentile": "400ms"
+ },
+ "draws_in_last_10s": 197,
+ "crashes": 0,
+ "crash_head": [],
+ "verdicts": [
+  {
+   "sees": "A star map showing celestial objects like Pollux, the Twins, Cassiopeia, and labels such as 'Mars', 'Jupiter', 'Regulus', 'Dubhe', 'Pole Star', 'Cassiopeia', 'Schedar', 'Procyon', 'Aldebaran', 'Betelgeuse' with descriptions like 'in the Twins', 'an orange giant', 'about 34 light years away'",
+   "text_on_text": false,
+   "cut_off": false,
+   "blank": false,
+   "system_dialog": false,
+   "odd": "",
+   "shot": "01-pollux-flying.png",
+   "focus": "tv.graphene/tv.graphene.MainActivity"
+  },
+  {
+   "sees": "A star map showing labels like Pollux, the Twins, Mars, Jupiter, Regulus, Procyon, Betelgeuse, Aldebaran, Cassiopeia, Schedar, Pole Star, and the Plough with descriptions such as 'Pollux in the Twins an orange giant about 34 light years away'",
+   "text_on_text": false,
+   "cut_off": false,
+   "blank": false,
+   "system_dialog": false,
+   "odd": "",
+   "shot": "02-pollux-arrived.png",
+   "focus": "tv.graphene/tv.graphene.MainActivity"
+  },
+  {
+   "sees": "A star map showing labels for Betelgeuse (Orion's shoulder, a red supergiant, hundreds of light years away), Pollux, Castor (the Twins), Capella, Aldebaran, Sirius, Rigel, and Orion, the hunter, with connecting lines on a dark background.",
+   "text_on_text": false,
+   "cut_off": false,
+   "blank": false,
+   "system_dialog": false,
+   "odd": "",
+   "shot": "03-betelgeuse-flying.png",
+   "focus": "tv.graphene/tv.graphene.MainActivity"
+  },
+  {
+   "sees": "A star map showing labels for Betelgeuse (Orion's shoulder, a red supergiant, hundreds of light years away), Orion, the hunter, Pollux, Castor (the Twins), Capella, Aldebaran, Sirius, and Rigel against a dark background with stars.",
+   "text_on_text": false,
+   "cut_off": false,
+   "blank": false,
+   "system_dialog": false,
+   "odd": "",
+   "shot": "04-betelgeuse-arrived.png",
+   "focus": "tv.graphene/tv.graphene.MainActivity"
+  },
+  {
+   "sees": "A star map showing stars like Castor, the Twins, Procyon, Betelgeuse, Capella, Aldebaran, and Sirius with text describing Sirius as 'in the Great Dog the brightest star in the night about 9 light years away' and a curved line across the screen",
+   "text_on_text": false,
+   "cut_off": false,
+   "blank": false,
+   "system_dialog": false,
+   "odd": "",
+   "shot": "05-sirius-flying.png",
+   "focus": "tv.graphene/tv.graphene.MainActivity"
+  },
+  {
+   "sees": "A star map showing stars like Castor, the Twins, Procyon, Betelgeuse, Capella, Aldebaran, and Sirius with text describing Sirius as 'in the Great Dog the brightest star in the night about 9 light years away'",
+   "text_on_text": false,
+   "cut_off": false,
+   "blank": false,
+   "system_dialog": false,
+   "odd": "",
+   "shot": "06-sirius-arrived.png",
+   "focus": "tv.graphene/tv.graphene.MainActivity"
+  },
+  {
+   "sees": "A star map showing constellations like the Plough, the Lion, the Twins, Orion, the hunter, and Cassiopeia, with labeled stars such as Capella, Betelgeuse, Pollux, Castor, Procyon, Regulus, and planets including Mars, Jupiter, and Saturn, along with text like 'in the Charioteer about 43 light years away'.",
+   "text_on_text": false,
+   "cut_off": false,
+   "blank": false,
+   "system_dialog": false,
+   "odd": "",
+   "shot": "07-capella-flying.png",
+   "focus": "tv.graphene/tv.graphene.MainActivity"
+  },
+  {
+   "sees": "A star map showing celestial objects like Capella, the Plough, Pole Star, Cassiopeia, Orion, the Twins, Betelgeuse, and planets such as Mars, Jupiter, Saturn with labels including 'in the Charioteer about 43 light years away'",
+   "text_on_text": false,
+   "cut_off": false,
+   "blank": false,
+   "system_dialog": false,
+   "odd": "",
+   "shot": "08-capella-arrived.png",
+   "focus": "tv.graphene/tv.graphene.MainActivity"
+  }
+ ],
+ "summary": "The application successfully rendered 1931 frames while displaying an interactive star map with various celestial objects and descriptions. The user navigated through multiple shots focusing on different stars like Pollux, Betelgeuse, and Sirius without any crashes or system dialogs appearing. No real faults were noticed in this run."
+}

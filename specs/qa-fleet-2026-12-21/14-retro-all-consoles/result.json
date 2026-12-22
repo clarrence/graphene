@@ -1,0 +1,56 @@
+{
+ "valid": true,
+ "name": "14-retro-all-consoles",
+ "port": 5602,
+ "shots": [
+  {
+   "shot": "01-card1.png",
+   "focus": "tv.graphene/tv.graphene.MainActivity"
+  },
+  {
+   "shot": "02-card1-open.png",
+   "focus": "tv.graphene/tv.graphene.MainActivity"
+  },
+  {
+   "shot": "03-card2.png",
+   "focus": "tv.graphene/tv.graphene.MainActivity"
+  },
+  {
+   "shot": "04-card2-open.png",
+   "focus": "tv.graphene/tv.graphene.MainActivity"
+  },
+  {
+   "shot": "05-card3.png",
+   "focus": "tv.graphene/tv.graphene.MainActivity"
+  },
+  {
+   "shot": "06-card3-open.png",
+   "focus": "tv.graphene/tv.graphene.MainActivity"
+  },
+  {
+   "shot": "07-card4.png",
+   "focus": "tv.graphene/tv.graphene.MainActivity"
+  },
+  {
+   "shot": "08-card4-open.png",
+   "focus": "tv.graphene/tv.graphene.MainActivity"
+  },
+  {
+   "shot": "09-card5.png",
+   "focus": "tv.graphene/tv.graphene.MainActivity"
+  },
+  {
+   "shot": "10-card5-open.png",
+   "focus": "tv.graphene/tv.graphene.MainActivity"
+  }
+ ],
+ "frames": {
+  "Total frames rendered": "996",
+  "50th percentile": "113ms",
+  "90th percentile": "150ms",
+  "99th percentile": "300ms"
+ },
+ "draws_in_last_10s": 140,
+ "crashes": 0,
+ "crash_head": []
+}

@@ -1,0 +1,117 @@
+{
+ "valid": true,
+ "name": "05-shelf-sam",
+ "port": 5600,
+ "shots": [
+  {
+   "shot": "01-shelf.png",
+   "focus": "tv.graphene/tv.graphene.MainActivity"
+  },
+  {
+   "shot": "02-right1.png",
+   "focus": "tv.graphene/tv.graphene.MainActivity"
+  },
+  {
+   "shot": "03-right2.png",
+   "focus": "tv.graphene/tv.graphene.MainActivity"
+  },
+  {
+   "shot": "04-right3.png",
+   "focus": "tv.graphene/tv.graphene.MainActivity"
+  },
+  {
+   "shot": "05-right4.png",
+   "focus": "tv.graphene/tv.graphene.MainActivity"
+  },
+  {
+   "shot": "06-down.png",
+   "focus": "tv.graphene/tv.graphene.MainActivity"
+  },
+  {
+   "shot": "07-back-home.png",
+   "focus": "tv.graphene/tv.graphene.MainActivity"
+  }
+ ],
+ "frames": {
+  "Total frames rendered": "395",
+  "50th percentile": "150ms",
+  "90th percentile": "250ms",
+  "99th percentile": "650ms"
+ },
+ "draws_in_last_10s": 90,
+ "crashes": 0,
+ "crash_head": [],
+ "verdicts": [
+  {
+   "sees": "A TV launcher screen showing sections WATCH (with 'Films & TV not installed'), PLAY (with YouTube, 'PC games not installed', soccer goal, and pinball icons), MORE (with slider controls), time 23:01, and weather info at the bottom",
+   "text_on_text": false,
+   "cut_off": false,
+   "blank": false,
+   "system_dialog": false,
+   "odd": "",
+   "shot": "01-shelf.png",
+   "focus": "tv.graphene/tv.graphene.MainActivity"
+  },
+  {
+   "sees": "A TV launcher screen showing sections WATCH (Films & TV not installed, YouTube), PLAY (PC games not installed, soccer goal icon, pinball icon), MORE (slider controls), time 23:01, and weather info 6\u00b0 some cloud 9 km/h",
+   "text_on_text": false,
+   "cut_off": false,
+   "blank": false,
+   "system_dialog": false,
+   "odd": "",
+   "shot": "02-right1.png",
+   "focus": "tv.graphene/tv.graphene.MainActivity"
+  },
+  {
+   "sees": "A TV launcher screen showing sections WATCH (Films & TV not installed, YouTube icon), PLAY (PC games not installed, soccer goal icon, pin icon), MORE (sliders), time 23:01, weather info (6\u00b0 some cloud 9 km/h), and 'On-telly voice helper unavailable'.",
+   "text_on_text": false,
+   "cut_off": false,
+   "blank": false,
+   "system_dialog": false,
+   "odd": "",
+   "shot": "03-right2.png",
+   "focus": "tv.graphene/tv.graphene.MainActivity"
+  },
+  {
+   "sees": "A TV launcher screen showing sections WATCH (Films & TV not installed, YouTube icon), PLAY (PC games not installed, Football games highlighted), MORE (sliders), time 23:01, weather info (6\u00b0 some cloud 9 km/h), and 'On-telly voice helper unavailable'",
+   "text_on_text": false,
+   "cut_off": false,
+   "blank": false,
+   "system_dialog": false,
+   "odd": "",
+   "shot": "04-right3.png",
+   "focus": "tv.graphene/tv.graphene.MainActivity"
+  },
+  {
+   "sees": "A TV launcher screen showing sections WATCH (Films & TV not installed, YouTube icon), PLAY (PC games not installed, soccer goal icon, Retro games), MORE (sliders), time 23:01, weather info (6\u00b0 some cloud 9 km/h), and 'On-telly voice helper unavailable' at bottom left",
+   "text_on_text": false,
+   "cut_off": false,
+   "blank": false,
+   "system_dialog": false,
+   "odd": "",
+   "shot": "05-right4.png",
+   "focus": "tv.graphene/tv.graphene.MainActivity"
+  },
+  {
+   "sees": "A TV launcher screen showing sections WATCH (Films & TV not installed, YouTube icon), PLAY (PC games not installed, soccer goal icon, pin icon), MORE (Settings with sliders), time 23:01, weather info (6\u00b0 some cloud 9 km/h), and a note 'On-telly voice helper unavailable'",
+   "text_on_text": false,
+   "cut_off": false,
+   "blank": false,
+   "system_dialog": false,
+   "odd": "",
+   "shot": "06-down.png",
+   "focus": "tv.graphene/tv.graphene.MainActivity"
+  },
+  {
+   "sees": "The screen shows a TV launcher with time 23:01, date Monday 21 December, four user icons (Dillian, Leilani, Sam, Uncle Lol), and bottom text including 'On-telly voice helper unavailable', 'Sun up in 9 hours', 'Moon growing, full on Christmas Eve', 'The shortest day', and weather info '6\u00b0 some cloud 9 km/h'",
+   "text_on_text": false,
+   "cut_off": false,
+   "blank": false,
+   "system_dialog": false,
+   "odd": "",
+   "shot": "07-back-home.png",
+   "focus": "tv.graphene/tv.graphene.MainActivity"
+  }
+ ],
+ "summary": "The tester navigated through the TV launcher's WATCH, PLAY, and MORE sections, observing various icons and status messages like \"Films & TV not installed\" and \"On-telly voice helper unavailable.\" The system displayed weather information, time, and user profiles without any crashes or blank screens. No real faults were noticed during this valid run."
+}

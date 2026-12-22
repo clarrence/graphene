@@ -1,0 +1,117 @@
+{
+ "valid": true,
+ "name": "12-friend-world",
+ "port": 5606,
+ "shots": [
+  {
+   "shot": "01-door.png",
+   "focus": "tv.graphene/tv.graphene.MainActivity"
+  },
+  {
+   "shot": "02-clue.png",
+   "focus": "tv.graphene/tv.graphene.MainActivity"
+  },
+  {
+   "shot": "03-arriving.png",
+   "focus": "tv.graphene/tv.graphene.MainActivity"
+  },
+  {
+   "shot": "04-world.png",
+   "focus": "tv.graphene/tv.graphene.MainActivity"
+  },
+  {
+   "shot": "05-next-city.png",
+   "focus": "tv.graphene/tv.graphene.MainActivity"
+  },
+  {
+   "shot": "06-plus-hour.png",
+   "focus": "tv.graphene/tv.graphene.MainActivity"
+  },
+  {
+   "shot": "07-after-back.png",
+   "focus": "tv.graphene/tv.graphene.MainActivity"
+  }
+ ],
+ "frames": {
+  "Total frames rendered": "641",
+  "50th percentile": "150ms",
+  "90th percentile": "250ms",
+  "99th percentile": "350ms"
+ },
+ "draws_in_last_10s": 112,
+ "crashes": 0,
+ "crash_head": [],
+ "verdicts": [
+  {
+   "sees": "The screen displays a star chart with labels such as 'the sun at midsummer', 'Mars', 'Pole Star', time markers (9am, 12pm, 3pm, 6pm), and 'Today' and 'Tomorrow' with dots, along with a fire icon at the bottom.",
+   "text_on_text": false,
+   "cut_off": false,
+   "blank": false,
+   "system_dialog": false,
+   "odd": "",
+   "shot": "01-door.png",
+   "focus": "tv.graphene/tv.graphene.MainActivity"
+  },
+  {
+   "sees": "The screen displays a star map with labeled constellations and planets including 'the Plough', 'Dubhe', 'Pole Star', 'Cassiopeia', 'the Lion', 'Mars', 'Regulus', 'Jupiter', 'Castor', 'Pollux', 'the Twins', 'Procyon', 'Betelgeuse', 'Aldebaran', 'Capella', 'Schedar', 'The Moon', and 'Saturn'",
+   "text_on_text": false,
+   "cut_off": false,
+   "blank": false,
+   "system_dialog": false,
+   "odd": "",
+   "shot": "02-clue.png",
+   "focus": "tv.graphene/tv.graphene.MainActivity"
+  },
+  {
+   "sees": "A circular graphic with a rainbow gradient on the right half, a dark left half, stars, constellations, and a moon in a dark space background.",
+   "text_on_text": false,
+   "cut_off": false,
+   "blank": false,
+   "system_dialog": false,
+   "odd": "",
+   "shot": "03-arriving.png",
+   "focus": "tv.graphene/tv.graphene.MainActivity"
+  },
+  {
+   "sees": "A globe view with 'Bristol' and weather text showing '6\u00b0, some cloud'",
+   "text_on_text": false,
+   "cut_off": false,
+   "blank": false,
+   "system_dialog": false,
+   "odd": "",
+   "shot": "04-world.png",
+   "focus": "tv.graphene/tv.graphene.MainActivity"
+  },
+  {
+   "sees": "The screen displays a globe with 'Lagos' labeled, showing '28\u00b0, some cloud' and stars in the background.",
+   "text_on_text": false,
+   "cut_off": false,
+   "blank": false,
+   "system_dialog": false,
+   "odd": "",
+   "shot": "05-next-city.png",
+   "focus": "tv.graphene/tv.graphene.MainActivity"
+  },
+  {
+   "sees": "The screen displays a globe with Lagos labeled, showing weather information: 28\u00b0, some cloud, in 1 hour, along with stars and the moon in the background",
+   "text_on_text": false,
+   "cut_off": false,
+   "blank": false,
+   "system_dialog": false,
+   "odd": "",
+   "shot": "06-plus-hour.png",
+   "focus": "tv.graphene/tv.graphene.MainActivity"
+  },
+  {
+   "sees": "A starry sky display showing celestial objects like Mars, Pole Star, and the sun at midsummer with time markers from 9am to 3pm and labels for Today and Tomorrow.",
+   "text_on_text": false,
+   "cut_off": true,
+   "blank": false,
+   "system_dialog": false,
+   "odd": "time markers on right show '3p' instead of '3pm'",
+   "shot": "07-after-back.png",
+   "focus": "tv.graphene/tv.graphene.MainActivity"
+  }
+ ],
+ "summary": "The tester navigated through a star chart and globe views showing weather data for different cities and times. A minor fault was noticed in the seventh screenshot where the time marker displayed \"3p\" instead of the expected \"3pm\". Since no system dialogs or blank screens appeared, the run remains valid despite this single labeling error."
+}

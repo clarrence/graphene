@@ -17,11 +17,11 @@ final class Celestial {
         "Fomalhaut", "Bellatrix", "Elnath", "Alnilam", "Alnitak", "Mintaka", "Saiph", "Alioth",
         "Alkaid", "Mizar", "Merak", "Phecda", "Megrez", "Mirfak", "Alhena", "Hamal", "Alpheratz",
         "Mirach", "Almach", "Algol", "Denebola", "Algieba", "Rasalhague", "Kochab", "Caph",
-        "Ruchbah", "Segin", "Alphard", "Menkalinan", "Sadr", "Albireo", "Gienah", "Fawaris",
+        "Ruchbah", "Segin", "Alphard", "Menkalinan", "Sadr", "Albireo", "Aljanah", "Fawaris",
         "Enif", "Scheat", "Markab", "Algenib", "Alphecca", "Izar", "Eltanin", "Rastaban",
-        "Vindemiatrix", "Zubenelgenubi", "Tarazed", "Kaus Australis", "Menkar", "Diphda", "Mirzam",
+        "Vindemiatrix", "Zubeneschamali", "Tarazed", "Nunki", "Menkar", "Diphda", "Mirzam",
         "Wezen", "Adhara", "Alcyone", "Sulafat", "Kornephoros", "Zeta Herculis", "Unukalhai", "Sabik",
-        "Alderamin", "Edasich", "Cor Caroli", "Zosma", "Mebsuta", "Dschubba", "Acrab"
+        "Alderamin", "Pherkad", "Cor Caroli", "Zosma", "Mebsuta", "Dschubba", "Acrab"
     };
     static final int COUNT = 24 + ADDED_STARS.length, SUN = COUNT, EARTH = COUNT + 1;
     private static final String[] EXTRA_LORE = {
@@ -80,8 +80,15 @@ final class Celestial {
         if (s.equals("moon")) return 23;
         if (s.equals("polaris")) return 11;
         for (int i = 0; i < COUNT; i++) if (s.equals(name(i).toLowerCase(Locale.ROOT))) return i;
+        // The shapes people know, by their chief star (the ear's own test, 21 Dec 2026: "Orion" and "the Plough" were never understood).
+        for (int i = 0; i < FIGURE.length; i += 2) if (s.equals(FIGURE[i])) return index(FIGURE[i + 1]);
+        // One short stray word after a name ("pollux a", "saturn me": heard from test voices) is the ear's, not the person's.
+        int cut = s.lastIndexOf(' ');
+        if (cut > 0 && s.length() - cut <= 4) return index(s.substring(0, cut));
         return -1;
     }
+    private static final String[] FIGURE = {"orion", "betelgeuse", "hunter", "betelgeuse", "plough", "dubhe", "big dipper", "dubhe", "cassiopeia", "schedar",
+        "twins", "pollux", "gemini", "pollux", "lion", "regulus", "leo", "regulus", "swan", "deneb", "cygnus", "deneb"};
 
     static String grammarWords() {
         StringBuilder words = new StringBuilder();
@@ -90,6 +97,7 @@ final class Celestial {
             if (name.equals("the moon")) words.append(", \"the moon\"");
             else words.append(", \"").append(name).append('"');
         }
+        for (int i = 0; i < FIGURE.length; i += 2) words.append(", \"").append(FIGURE[i]).append('"');
         return words.append(", \"polaris\", \"the sun\", \"earth\", \"world\", \"globe\"").toString();
     }
 }

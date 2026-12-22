@@ -855,6 +855,9 @@ final class GridView extends View {
         String pkg = backToPkg[i], name = backToName[i];
         int who = backToWho[i];
         Intent in = gameAgain(name, pkg);
+        if (in == null && name != null) for (String[][] sh : Apps.shelf) for (String[] a : sh) if (a[0].equals(name) && Fetch.isShard(a[1])) {
+            backToGone[i] = true; line = name + " went back to the Shard: fetch it from Retro games"; sound(Sound.WRONG); return;      // its file left this telly; opening bare RetroArch would not be "back to" it
+        }
         if (in == null) in = pm.getLeanbackLaunchIntentForPackage(pkg);
         if (in == null) in = pm.getLaunchIntentForPackage(pkg);
         try {
@@ -1053,11 +1056,12 @@ final class GridView extends View {
     /** "back to Crash" means Crash, not RetroArch's menu (16 Dec 2026). Null if it is no game, or its file has gone. */
     private static Intent shelfGame(int m, String file) {
         if (m == 4) return game("pcsx_rearmed", file, "psx");
+        if (file.endsWith(".swf")) return new Intent().setClassName(Apps.FLASH, Apps.FLASH + ".Play").putExtra("swf", file);      // a Flash game: our own player, not RetroArch (specs/051-flash-games.md)
         String core = Apps.coreFor(file);      // each card's folders have their own core (18 Dec 2026)
         return new Intent().setClassName("com.retroarch.ra32", Apps.RA_ACTIVITY).putExtra("LIBRETRO", Apps.CORES_DIR + (core != null ? core + "_libretro_android.so" : Apps.MACHINES[m][3])).putExtra("ROM", file);      // with RetroArch's own settings
     }
     private Intent gameAgain(String name, String pkg) {
-        if (name == null || !"com.retroarch.ra32".equals(pkg)) return null;
+        if (name == null || !"com.retroarch.ra32".equals(pkg) && !Apps.FLASH.equals(pkg)) return null;
         Apps.scan(getContext());
         for (int m = 0; m < Apps.shelf.length; m++) for (String[] a : Apps.shelf[m]) if (a[0].equals(name)) return Fetch.isShard(a[1]) ? null : shelfGame(m, a[1]);
         for (String[] a : Apps.JAGUAR) if (a[0].equals(name)) return game("virtualjaguar", Apps.ROMS_DIR + "jaguar/" + a[1], "jag");
@@ -2551,6 +2555,7 @@ final class GridView extends View {
         friend.prepare(getContext()); friend.startGaze(n); idleWho = -1; gzSel = Celestial.SUN; lastAimBody = Celestial.SUN; activeTarget = namedTarget = -1;
         comet.launchSunOrbit(220f); flyOn = true; gzRang = true; pendingBody = -1; aimReturnAt = n;
         thrustAt = -1L; flightOriginX = gzOX; flightOriginY = gzOY; gazeMessage = "";
+        java.util.Arrays.fill(cardBody, -1);
         cometAt = captureAt = gzAt = n; automaticFlight = false;
         aimX = 0f; aimY = -1f; aimKeys = aimTurn = aimTurnKey = 0; aimAt = n; padAim = false; padThrust = 0f;
         if (sound != null) sound.prime(getContext(), "friend_world");
@@ -2695,6 +2700,7 @@ final class GridView extends View {
             lastAimBody = target;
             captureAt = n;
             gzRang = false;
+            pushCard(target, n);
             return;
         }
         advanceFlight(n);
@@ -2744,6 +2750,7 @@ final class GridView extends View {
         int selected = comet.bound == Comet.SUN ? Celestial.SUN : comet.bound;
         if (gzSel != selected) {
             gzSel = selected; captureAt = n; gzRang = false;
+            if (gzSel >= 0 && (gzSel != Celestial.SUN || gzSel == namedTarget)) pushCard(gzSel, n);
             if (gzSel >= 0) {
                 lastAimBody = gzSel;
                 activeTarget = gzSel;
@@ -2795,6 +2802,8 @@ final class GridView extends View {
     private static final String[] FIG_NAME = {"Orion, the hunter", "the Plough", "Cassiopeia", "the Swan", "the Twins", "the Lion"};
     private final int[] figD = new int[Stars.N]; private int figFor = -2, figG = -1, figMax; private float figX, figY, figLow;
     private static final float FIG_SEG = 340f;
+    /** Which joined shape a body's star belongs to, or -1. */
+    private int figOf(int body) { int st = body >= 0 ? starOf(body) : -1; if (st >= 0) for (int k = 0; k < Stars.LINE.length; k++) if (Stars.LINE[k] == st) for (int f = 0; f < 6; f++) if (k >= FIG_AT[f] && k < FIG_AT[f + 1]) return f; return -1; }
     private void figureFind() {
         figFor = gzSel; figG = -1; figMax = 0; java.util.Arrays.fill(figD, -1);
         int st = gzSel >= 0 ? starOf(gzSel) : -1; if (st < 0) return;
@@ -2951,7 +2960,7 @@ final class GridView extends View {
      *  changes or the comet is let go, then gone. The Earth's edge sign takes the place of "Menu · Earth". */
     private void studioStrip(Canvas g, long n, float zz, float in) {
         signX = Float.NaN;
-        if (friend.gazing() && flyOn) earthSign(g, zz, in);
+        if (EARTH_MARKER && friend.gazing() && flyOn) earthSign(g, zz, in);
         float show = 1f - soft((n - paceAt - 4000f) / 600f);
         if (show <= 0f) return;
         float a = in * show;
@@ -2985,6 +2994,9 @@ final class GridView extends View {
     /** The Earth when it is out of view: a small copy 40 px in from the edge on the true line from the screen's centre, a chevron
      *  pointing out, three dots filled by how far (under one screen, one to three, further) and the word for it. Nothing is guessed:
      *  the line and the distance are the comet's real ones. */
+    // Laurie, 22 Dec 2026, wants "the weird blue and green circle in the middle ... gone". false: neither the disc nor its edge
+    // sign is drawn; Menu and the word "earth" still fly home. Left true until he has seen specs/qa-earth-marker/.
+    static final boolean EARTH_MARKER = false;
     private void earthSign(Canvas g, float zz, float alpha) {
         camPt(gzOX, gzOY, zz);
         float ex = cpx, ey = cpy;
@@ -3068,7 +3080,7 @@ final class GridView extends View {
             }
             candidate.altitude = sun ? 90f : !up && friend.gazing() && on ? 1f : gzAlt[body];
             candidate.visible = (on || destination) && (body < 24 || sun && destination)
-                    && !(body == gzSel && gzSel == namedTarget && !flying(n) && n - captureAt < 10400L);
+                    && !carded(body) && !underCard(candidate.x, candidate.y);
             candidate.pinned = destination;
             candidate.famous = body < 24;
             int star = starOf(body);
@@ -3092,7 +3104,8 @@ final class GridView extends View {
             if (count > 0) camPt(sx / count, sy / count, zz);
             candidate.x = count > 0 ? cpx : 0f;
             candidate.y = count > 0 ? cpy : 0f;
-            candidate.altitude = 1f; candidate.visible = count >= 2;
+            candidate.altitude = 1f; candidate.visible = count >= 2 && !underCard(candidate.x, candidate.y) && !(CardPlace.AVOID && nearCard(candidate.x, candidate.y, 280f, 60f))
+                    && !(CardPlace.AVOID && fig == figG && figFor == gzSel && gzSel >= 0);      // its name is already under it in big letters; the small one sat under the card's words once the card moved off the shape
             candidate.famous = true; candidate.priority = 0.5f; candidate.pinned = false;
         }
         float pad = markerRadius + 10f;
@@ -3150,6 +3163,7 @@ final class GridView extends View {
             previousX = x0; previousY = y0;
         }
         stroke.setStrokeCap(Paint.Cap.BUTT); stroke.setAlpha(255);
+        if (FAMILY_BEADS) drawBeads(g, n, zz, fin);      // over the wisp, behind the head
         fill.setColor(FLIGHT_RAINBOW[colourPhase]);
         fill.setAlpha(Math.round(38f * fin)); g.drawCircle(headX, headY, 20f * depth, fill);
         fill.setColor(0xFFFFF5D9); fill.setAlpha(Math.round(235f * fin)); g.drawCircle(headX, headY, 3.8f * depth, fill); fill.setAlpha(255);
@@ -3161,6 +3175,7 @@ final class GridView extends View {
         if (friend.gazing() && !starry()) { friend.leave(n); invalidate(); }      // never stargazing by day (the glitch Laurie found, 19 Dec 2026)
         if (!friend.gazing()) return;
         float in = soft((n - friend.at - 2100f) / 700f);
+        if (FAMILY_LEAP) drawLeap(g, n, friend.zoom(n));
         if (in <= 0f) { invalidate(); return; }
         float zz = friend.zoom(n);
         pendingFlight(n);
@@ -3182,53 +3197,220 @@ final class GridView extends View {
         g.drawOval(-1100f, -310f, 1900f, 310f, spaceSunRays);
         g.restore();
         if (flying(n) || orbiting(n)) drawFlight(g, n, zz);
-        if (flying(n) || gzSel < 0 || gzSel != namedTarget) {
-            flightControls(g, n, zz, in);
-            return;
+        drawCards(g, n, zz, in);
+        flightControls(g, n, zz, in);
+    }
+
+    // Laurie, 21 Dec 2026: "When we orbit something, we're not holding the text on for long enough. I want the text about an
+    // orbiting thing to stay on until we've orbited 3 more things, and then they start to disappear." A body's big name used
+    // to go after 10 s. Now the last bodies orbited keep theirs; the fourth-newest fades over 1.2 s when a new one arrives.
+    private final int[] cardBody = {-1, -1, -1, -1};
+    private final long[] cardAt = new long[4], cardGo = new long[4];
+    private final int[] cardSide = new int[4], cardUp = new int[4];      // where each sits about its body; 0 = not chosen yet
+    private final float[][] cardBox = new float[4][4];                    // left, top, right, bottom as last drawn
+    /** A small name whose place is under a big name waits out of sight: one name per patch of sky, never two on top of each other. */
+    private boolean underCard(float x, float y) {
+        if (CardPlace.AVOID && figNameHalf > 0f && SystemClock.uptimeMillis() - figNameAt < 500L      // the shape's big name, where it was last drawn (it may have stepped clear of a card onto a small label: seen over "Sirius")
+                && x > figNameX - figNameHalf - 190f && x < figNameX + figNameHalf + 110f && y > figNameY - 44f - 30f && y < figNameY + 14f + 30f) return true;
+        for (int i = 0; i < 4; i++) if (cardBody[i] >= 0 && cardBox[i][2] > cardBox[i][0]
+                && x > cardBox[i][0] - 190f && x < cardBox[i][2] + (CardPlace.AVOID ? 190f : 110f) && y > cardBox[i][1] - (CardPlace.AVOID ? 60f : 30f) && y < cardBox[i][3] + (CardPlace.AVOID ? 60f : 30f)) return true;      // AVOID: a small label may be set to the left of its star, so the right side needs the same reach (seen 22 Dec 2026: "Aldebaran" on Alcyone's words)
+        return false;
+    }
+    /** A shape's small name is as wide as a card and may be set either side of its point, so it keeps this far from every big name. */
+    private boolean nearCard(float x, float y, float reach, float rise) {
+        for (int i = 0; i < 4; i++) if (cardBody[i] >= 0 && cardBox[i][2] > cardBox[i][0]
+                && x > cardBox[i][0] - reach && x < cardBox[i][2] + reach && y > cardBox[i][1] - rise && y < cardBox[i][3] + rise) return true;
+        return false;
+    }
+    private void pushCard(int body, long n) {
+        if (body < 0 || cardBody[0] == body) return;
+        int from = 3;
+        for (int i = 1; i < 4; i++) if (cardBody[i] == body) from = i;      // orbited again: it comes back to the front
+        float[] spare = cardBox[from];
+        for (int i = from; i > 0; i--) { cardBody[i] = cardBody[i - 1]; cardAt[i] = cardAt[i - 1]; cardGo[i] = cardGo[i - 1];
+            cardSide[i] = cardSide[i - 1]; cardUp[i] = cardUp[i - 1]; cardBox[i] = cardBox[i - 1]; }
+        cardBody[0] = body; cardAt[0] = n; cardGo[0] = 0L; cardSide[0] = cardUp[0] = 0; cardBox[0] = spare; spare[0] = spare[2] = 0f;
+        if (SkyNames.WORLD_NAMES) { int f = figOf(body); SkyNames.next(gzName(body), f >= 0 ? FIG_NAME[f] : null); }      // its next line from the world's names: only here, as the card arrives
+        if (cardBody[3] >= 0 && cardGo[3] == 0L) cardGo[3] = n;
+    }
+    private final float[][] placeBox = new float[4][4]; private final boolean[] placeFits = new boolean[4];
+    private final float[] placeSeg = new float[Stars.LINE.length * 4 + 96];      // the shapes' lines, then up to eight more: the shape's big name, other named bodies
+    /** For the beads chat: the letters of each big name as last drawn (left, top, right, bottom; left == right when the name is not showing).
+     *  The name alone, not its rule or the lines under it; cardBox is the whole card. Same slots as cardBody. */
+    final float[][] cardTitle = new float[4][4];
+    private float figNameX, figNameY, figNameHalf; private long figNameAt; private final float[] besideAt = new float[2];      // where the chosen shape's big name was last drawn (it may step clear of a card)
+    private final float[][] obst = new float[4][4]; private final boolean[] obstOn = new boolean[4];
+    /** The other big names a card must keep off, into obst. how 0: none. 1: where they are drawn now. 2: where they will be once
+     *  the view has slid by (sx, sy), each shrunk to its name alone, as an older card is. A card whose star is off the screen
+     *  during the slide has no box yet, so only this sees it coming (seen 22 Dec 2026: Pollux's card landed on Betelgeuse's). */
+    private void cardObstacles(int slot, int how, float zz, float sx, float sy) {
+        for (int j = 0; j < 4; j++) {
+            obstOn[j] = false;
+            if (how == 0 || j == slot || cardBody[j] < 0) continue;
+            if (how == 1) { if (cardBox[j][2] > cardBox[j][0]) { System.arraycopy(cardBox[j], 0, obst[j], 0, 4); obstOn[j] = true; } continue; }
+            int bj = cardBody[j]; camPt(gzBodyX(bj), gzBodyY(bj), zz); float x = cpx + sx, y = cpy + sy;
+            if (x < 120f || x > 1800f || y < 120f || y > 960f) continue;
+            float rr = bj == Celestial.SUN ? 36f : bj == 23 ? 46f : bj >= 12 && bj < 17 ? 30f : 24f;
+            note.setTextSize(40f); float w = note.measureText(gzName(bj));
+            int side = cardSide[j] != 0 ? cardSide[j] : 1, upDir = cardUp[j] != 0 ? cardUp[j] : -1;
+            float ex = x + side * ((rr + 6f) * 0.82f + 59f), ey = y + upDir * ((rr + 6f) * 0.57f + 41f);
+            obst[j][0] = side > 0 ? ex : ex - w - 16f; obst[j][2] = side > 0 ? ex + w + 16f : ex; obst[j][1] = ey - 60f; obst[j][3] = ey + 10f; obstOn[j] = true;
         }
-        float t = n - captureAt;
-        if (t < 0f) { invalidate(); return; }
-        float busy = 1400f + figMax * FIG_SEG + 800f;      // the ring, leader, words and the figure drawing in; then still until the words go at 10 s
-        if (t < busy || t >= 10000f && t < 10450f) invalidate(); else if (t < 10000f) want((long) (10000f - t));
-        if (!gzRang) { gzRang = true; if (sound != null) { int st = starOf(gzSel); float mg = gzSel == 23 ? -3f : st >= 0 ? Stars.MAG[st] : -0.5f; sound.note(Sound.MOVE, PENTA[Math.max(0, Math.min(6, (int) ((2.6f - mg) / 0.6f)))], sky.sunHeight < 0); } }
-        camPt(gzBodyX(gzSel), gzBodyY(gzSel), zz); float x = cpx, y = cpy;
+    }
+    /** A big name's box on one side of its body, written into box; true when it is on the screen and on none of the obstacles. */
+    private boolean cardFits(float x, float y, float rr, float w, float above, float below, int side, int upDir, float[] box) {
+        float ex = x + side * ((rr + 6f) * 0.82f + 59f), ey = y + upDir * ((rr + 6f) * 0.57f + 41f);
+        float l = side > 0 ? ex : ex - w - 16f, r = side > 0 ? ex + w + 16f : ex, tp = ey - above, bt = ey + below;
+        box[0] = l; box[1] = tp; box[2] = r; box[3] = bt;
+        if (!(l > 70f && r < 1850f && tp > 60f && bt < 1000f)) return false;
+        for (int j = 0; j < 4; j++) if (obstOn[j] && l < obst[j][2] + 24f && r > obst[j][0] - 24f && tp < obst[j][3] + 16f && bt > obst[j][1] - 16f) return false;
+        return true;
+    }
+    private boolean carded(int body) { for (int i = 0; i < 4; i++) if (cardBody[i] == body) return true; return false; }
+    private void drawCards(Canvas g, long n, float zz, float in) {
+        for (int i = 3; i >= 0; i--) {
+            if (cardBody[i] < 0) continue;
+            float t = n - cardAt[i], out = cardGo[i] > 0L ? 1f - soft((n - cardGo[i]) / 1200f) : 1f;
+            if (out <= 0f) { cardBody[i] = -1; continue; }
+            float busy = 1400f + figMax * FIG_SEG + 800f;      // the ring, leader, words and the figure drawing in; then still
+            if (t < busy || out < 1f) invalidate();
+            if (i == 0 && !gzRang && cardBody[0] == gzSel) { gzRang = true; if (sound != null) { int st = starOf(gzSel); float mg = gzSel == 23 ? -3f : st >= 0 ? Stars.MAG[st] : -0.5f; sound.note(Sound.MOVE, PENTA[Math.max(0, Math.min(6, (int) ((2.6f - mg) / 0.6f)))], sky.sunHeight < 0); } }
+            float old = i == 0 ? 0f : soft((n - cardAt[i - 1]) / 600f);      // an older one shrinks to its name alone as the new one arrives
+            if (old > 0f && old < 1f) invalidate();
+            drawCard(g, zz, in, i, t, out, old);
+        }
+        note.setAlpha(255); note.setTextAlign(Paint.Align.LEFT); stroke.setAlpha(255);
+    }
+    private void drawCard(Canvas g, float zz, float in, int slot, float t, float out, float old) {
+        int body = cardBody[slot]; boolean newest = slot == 0; float big = 60f - 20f * old;
+        camPt(gzBodyX(body), gzBodyY(body), zz); float x = cpx, y = cpy; final float rawX = x, rawY = y; cardTitle[slot][0] = cardTitle[slot][2] = 0f;
         boolean offscreen = x < 120f || x > 1800f || y < 120f || y > 960f;
         String direction = "";
+        if (offscreen && !newest) { cardBox[slot][0] = cardBox[slot][2] = 0f; return; }
         if (offscreen) {
             float dx = x - 960f, dy = y - 540f;
             direction = Math.abs(dx) / 960f > Math.abs(dy) / 540f ? (dx < 0f ? "← " : "→ ") : (dy < 0f ? "↑ " : "↓ ");
             x = Math.max(160f, Math.min(1760f, x));
             y = Math.max(160f, Math.min(850f, y));
         }
-        boolean planet = gzSel >= 12 && gzSel < 17;
-        float rr = gzSel == Celestial.SUN ? 36f : gzSel == 23 ? 46f : planet ? 30f : 24f;
-        float lead = soft((t - 350f) / 400f), name = soft((t - 750f) / 400f), lore = soft((t - 950f) / 400f), out = 1f - soft((t - 10000f) / 400f);
+        boolean planet = body >= 12 && body < 17;
+        float rr = body == Celestial.SUN ? 36f : body == 23 ? 46f : planet ? 30f : 24f;
+        float lead = soft((t - 350f) / 400f), name = soft((t - 750f) / 400f), lore = soft((t - 950f) / 400f);
         stroke.setColor(0xFFEEF1F6); stroke.setStrokeWidth(3f); stroke.setAlpha(Math.round(230f * in));
-        String loreText = gzLore(gzSel);
+        String loreText = gzLore(body);
         if (loreText == null) loreText = "";
-        String nm = direction + gzName(gzSel); String[] lines = loreText.isEmpty() ? new String[0] : loreText.split("  ·  ");
-        note.setTextSize(60f); float w = note.measureText(nm); note.setTextSize(32f); for (String l : lines) w = Math.max(w, note.measureText(l));
-        int side = x + rr + 70f + w > 1830f ? -1 : 1; float up = y - 72f * 0.57f - 60f - 40f < 80f ? 1f : -1f;      // flips to stay inside the safe area
+        String nm = direction + gzName(body); String[] lines = loreText.isEmpty() ? new String[0] : loreText.split("  ·  ");
+        if (SkyNames.WORLD_NAMES && body != Celestial.SUN) { int f = figOf(body); lines = SkyNames.with(lines, gzName(body), f >= 0 ? FIG_NAME[f] : null); }      // one line from the world's names, after the lore
+        if (old >= 1f) lines = new String[0];
+        final boolean one = CardPlace.ONE_NAME;      // design's one name system (proposal of 22 Dec 2026, off until Laurie has seen it): a rule as long as the name, one world line under it, no facts in the sky
+        if (one && old < 1f) { int f = figOf(body); String b = SkyNames.WORLD_NAMES && body != Celestial.SUN ? SkyNames.brief(gzName(body), f >= 0 ? FIG_NAME[f] : null) : null; lines = b == null ? new String[0] : CardPlace.rows(b); }
+        note.setTextSize(big); float w = note.measureText(nm); final float nameW = w; note.setTextSize(one ? 30f : 32f); if (one) note.setTextSkewX(-0.2f); for (String l : lines) w = Math.max(w, note.measureText(l)); note.setTextSkewX(0f);
+        // Keeps the side it chose; looks again only if it would leave the screen or meet another big name. Then, of the four
+        // sides that are on screen and on no other big name, takes the one whose words hide least of the joined shapes' lines
+        // and of the comet's head (CardPlace; seen on the stick, 22 Dec 2026: Betelgeuse's lore lay across Orion's lines).
+        float below = lines.length == 0 ? 10f : one ? 46f + 36f * (lines.length - 1) : 54f + 42f * (lines.length - 1), above = big + 20f;
+        int side = cardSide[slot], upDir = cardUp[slot];
+        // The view slides the chosen star to the middle of the screen over its first second (measured, 22 Dec 2026: 841 px down
+        // to 540 in about 1 s, zoom steady). Nothing of the card shows for the first 350 ms, so until then it chooses afresh each
+        // frame, and chooses for where everything will be once the slide is over: all of it moved by (sx, sy).
+        // Order of care (the tester's walk, 22 Dec 2026): never on another big name; then off the shapes' lines; then the comet.
+        // The newest card holds its place once shown; an older one that meets it moves to a free corner, or hides until one is free.
+        boolean early = CardPlace.AVOID && newest && t < 350f;
+        boolean slide = early && body == gzSel && !(gazeFramed && friend.on());
+        float sx = slide ? 960f - rawX : 0f, sy = slide ? 540f - rawY : 0f;
+        cardObstacles(slot, CardPlace.AVOID && newest ? 0 : 1, zz, 0f, 0f);
+        if (side == 0 || early || !cardFits(x, y, rr, w, above, below, side, upDir, cardBox[slot])) {
+            float px = slide ? 960f : x, py = slide ? 540f : y;
+            cardObstacles(slot, slide ? 2 : 1, zz, sx, sy);
+            for (int q = 0; q < 4; q++) placeFits[q] = cardFits(px, py, rr, w, above, below, (q & 1) == 0 ? 1 : -1, q < 2 ? -1 : 1, placeBox[q]);
+            int lines2 = 0; final int own = CardPlace.AVOID && body >= 0 ? figOf(body) : -1;
+            for (int k = 0; k + 1 < Stars.LINE.length; k += 2) { int a = Stars.LINE[k], b = Stars.LINE[k + 1];
+                camPt(spx[a], spy[a], zz); placeSeg[4 * lines2] = cpx + sx; placeSeg[4 * lines2 + 1] = cpy + sy;
+                camPt(spx[b], spy[b], zz); placeSeg[4 * lines2 + 2] = cpx + sx; placeSeg[4 * lines2 + 3] = cpy + sy; lines2++;
+                if (CardPlace.AVOID && own >= 0 && k >= FIG_AT[own] && k < FIG_AT[own + 1]) { System.arraycopy(placeSeg, 4 * lines2 - 4, placeSeg, 4 * lines2, 4); lines2++; } }      // the card's own shape counts twice: it would sooner cross a neighbour
+            if (CardPlace.AVOID) {
+                int fig = gzSel >= 0 ? figOf(gzSel) : -1;
+                if (fig >= 0) {      // the chosen shape's big name, where drawCard puts it (under the shape's lowest star): its top and bottom edges count as lines
+                    float mx = 0f, low = -1e9f; int c = 0;
+                    for (int k = FIG_AT[fig]; k < FIG_AT[fig + 1]; k++) { int st = Stars.LINE[k]; mx += spx[st]; c++; low = Math.max(low, spy[st]); }
+                    camPt(mx / c, low, zz); note.setTextSize(44f); float half = note.measureText(FIG_NAME[fig]) / 2f;
+                    float fx = Math.max(260f, Math.min(1660f, cpx + sx)), base = Math.min(1010f, cpy + sy + 100f);
+                    for (int e = 0; e < 2; e++) { placeSeg[4 * lines2] = fx - half; placeSeg[4 * lines2 + 2] = fx + half; placeSeg[4 * lines2 + 1] = placeSeg[4 * lines2 + 3] = e == 0 ? base - 44f : base + 14f; lines2++; }
+                }
+                for (int j = 0; j < 4; j++) if (j != slot && cardBody[j] >= 0) {      // another named body under the words counts as 200 px of line
+                    camPt(gzBodyX(cardBody[j]), gzBodyY(cardBody[j]), zz);
+                    for (int e = 0; e < 2; e++) { placeSeg[4 * lines2] = cpx + sx - 50f; placeSeg[4 * lines2 + 2] = cpx + sx + 50f; placeSeg[4 * lines2 + 1] = placeSeg[4 * lines2 + 3] = cpy + sy; lines2++; }
+                }
+            }
+            camPt(hx, hy, zz); float cx = cpx + sx, cy = cpy + sy;
+            int q = CardPlace.pick(placeBox, placeFits, placeSeg, CardPlace.AVOID ? lines2 : 0, cx, cy, CardPlace.AVOID && newest);
+            if (q >= 0 && CardPlace.AVOID && newest) {      // a free corner that lays the words across a shape (seen 22 Dec 2026: Betelgeuse's words over Orion, walled in by two old names) is worse than moving an old name: old names then count as cost, not as walls, and give way
+                float c0 = CardPlace.cost(placeBox[q], placeSeg, lines2, cx, cy, true);
+                if (c0 > 150f) {
+                    int n2 = lines2;
+                    for (int j = 0; j < 4; j++) if (obstOn[j]) for (int e = 0; e < 3; e++) {      // three lines across each old name: covering it whole costs three times its width
+                        placeSeg[4 * n2] = obst[j][0]; placeSeg[4 * n2 + 2] = obst[j][2]; placeSeg[4 * n2 + 1] = placeSeg[4 * n2 + 3] = obst[j][1] + (obst[j][3] - obst[j][1]) * e / 2f; n2++; }
+                    cardObstacles(slot, 0, zz, 0f, 0f);
+                    for (int k = 0; k < 4; k++) placeFits[k] = cardFits(px, py, rr, w, above, below, (k & 1) == 0 ? 1 : -1, k < 2 ? -1 : 1, placeBox[k]);
+                    int q2 = CardPlace.pick(placeBox, placeFits, placeSeg, n2, cx, cy, true);
+                    if (q2 >= 0 && CardPlace.cost(placeBox[q2], placeSeg, n2, cx, cy, true) < c0 - 100f) q = q2;
+                }
+            }
+            if (q < 0 && CardPlace.AVOID && !newest) { cardBox[slot][0] = cardBox[slot][2] = 0f; return; }      // an older name with no free corner waits out of sight
+            if (q < 0 && CardPlace.AVOID) {      // the newest finds every corner taken: it takes the best on the screen, and the older names give way
+                cardObstacles(slot, 0, zz, 0f, 0f);
+                for (int k = 0; k < 4; k++) placeFits[k] = cardFits(px, py, rr, w, above, below, (k & 1) == 0 ? 1 : -1, k < 2 ? -1 : 1, placeBox[k]);
+                q = CardPlace.pick(placeBox, placeFits, placeSeg, lines2, cx, cy, true);
+            }
+            if (q >= 0) { side = (q & 1) == 0 ? 1 : -1; upDir = q < 2 ? -1 : 1; }
+            else { side = x + rr + 70f + w > 1830f ? -1 : 1; upDir = y - 140f < 80f ? 1 : -1; }      // nowhere is free: the old rule
+            cardObstacles(slot, 0, zz, 0f, 0f);
+            cardFits(x, y, rr, w, above, below, side, upDir, cardBox[slot]);      // its box as it is on the screen now
+        }
+        cardSide[slot] = side; cardUp[slot] = upDir; float up = upDir;
         float lx0 = x + side * (rr + 6f) * 0.82f, ly0 = y + up * (rr + 6f) * 0.57f, lx1 = lx0 + side * 59f * lead, ly1 = ly0 + up * 41f * lead;
         stroke.setStrokeWidth(3f); stroke.setAlpha(Math.round(230f * in * out));
         if (lead > 0f && !offscreen) g.drawLine(lx0, ly0, lx1, ly1, stroke);
-        float shelf = (w + 16f) * soft((t - 600f) / 350f);
+        float shelf = ((one ? nameW - 4f : CardPlace.SHORT_RULE ? nameW : w) + 16f) * soft((t - 600f) / 350f);      // SHORT_RULE: the rule is as long as the name, not the longest line under it
         if (shelf > 0f) g.drawLine(lx1, ly1, lx1 + side * shelf, ly1, stroke);
         float tx = lx1 + side * 8f; note.setTextAlign(side > 0 ? Paint.Align.LEFT : Paint.Align.RIGHT);
         if (name > 0f) {
             note.setShadowLayer(10f, 0f, 1f, Math.round(0xA6 * in * name * out) << 24);
-            note.setColor(0xFFEEF1F6); note.setTextSize(60f); note.setAlpha(Math.round(255f * in * name * out)); g.drawText(nm, tx, ly1 - 16f + 8f * (1f - name), note);
-            note.setColor(theme.inkMuted); note.setTextSize(32f); note.setAlpha(Math.round(235f * in * lore * out));
+            note.setColor(0xFFEEF1F6); note.setTextSize(big); note.setAlpha(Math.round(255f * in * name * out)); g.drawText(nm, tx, ly1 - 16f + 8f * (1f - name), note);
+            cardTitle[slot][0] = side > 0 ? tx : tx - nameW; cardTitle[slot][2] = cardTitle[slot][0] + nameW; cardTitle[slot][1] = ly1 - 16f - big * 0.76f; cardTitle[slot][3] = ly1 - 16f + big * 0.22f;
+            if (one) {      // the world line: 8 px under the rule, cream, slanted, one line (two when it is very long)
+                note.setColor(0xFFF5EFDA); note.setTextSize(30f); note.setTextSkewX(-0.2f); note.setAlpha(Math.round(255f * in * lore * out * (1f - old)));
+                for (int k = 0; k < lines.length; k++) g.drawText(lines[k], tx, ly1 + 36f + 36f * k, note);
+                note.setTextSkewX(0f);
+            } else {
+            note.setColor(theme.inkMuted); note.setTextSize(32f); note.setAlpha(Math.round(235f * in * lore * out * (1f - old)));
             for (int k = 0; k < lines.length; k++) g.drawText(lines[k], tx, ly1 + 44f + 42f * k + 6f * (1f - lore), note);
+            }
             note.clearShadowLayer();
         }
-        if (figFor == gzSel && figG >= 0) {      // the shape's own name, under it, once it has drawn
+        if (figFor == body && figG >= 0) {      // the shape's own name, under it, once it has drawn
             float fa = soft((t - 250f - figMax * FIG_SEG * 0.8f - FIG_SEG) / 450f) * out;
+            if (fa > 0f && one) {      // the shape's name beside its figure, 26 px clear of its lines; if a card is there, the far side; if both are taken it stays, faded
+                float l = 1e9f, tp = 1e9f, r = -1e9f, bt = -1e9f;
+                for (int k = FIG_AT[figG]; k < FIG_AT[figG + 1]; k++) { int st = Stars.LINE[k]; camPt(spx[st], spy[st], zz); l = Math.min(l, cpx); r = Math.max(r, cpx); tp = Math.min(tp, cpy); bt = Math.max(bt, cpy); }
+                note.setTextAlign(Paint.Align.CENTER); note.setTextSize(32f); note.setTextSkewX(-0.2f); float half = note.measureText(FIG_NAME[figG]) / 2f;
+                int n = 0;
+                for (int i = 0; i < 4; i++) if (cardBody[i] >= 0 && cardBox[i][2] > cardBox[i][0]) System.arraycopy(cardBox[i], 0, obst[n++], 0, 4);
+                boolean free = CardPlace.beside(l, tp, r, bt, half, obst, n, besideAt);
+                figNameX = besideAt[0]; figNameY = besideAt[1]; figNameHalf = half; figNameAt = SystemClock.uptimeMillis();
+                note.setColor(0xFFB2BEF4); note.setAlpha(Math.round(235f * fa * in * (free ? 1f : 0.35f)));
+                note.setShadowLayer(10f, 0f, 1f, Math.round(0xA6 * fa * in) << 24); g.drawText(FIG_NAME[figG], besideAt[0], besideAt[1], note); note.clearShadowLayer(); note.setTextSkewX(0f);
+            } else
             if (fa > 0f) { camPt(figX, figLow, zz); note.setTextAlign(Paint.Align.CENTER); note.setTextSize(44f); note.setColor(0xFFCAD8FF); note.setAlpha(Math.round(230f * fa * in));
-                note.setShadowLayer(10f, 0f, 1f, Math.round(0xA6 * fa * in) << 24); g.drawText(FIG_NAME[figG], Math.max(260f, Math.min(1660f, cpx)), Math.min(1010f, cpy + 100f), note); note.clearShadowLayer(); }
+                float fx = Math.max(260f, Math.min(1660f, cpx)), fy = Math.min(1010f, cpy + 100f);
+                if (CardPlace.AVOID) {      // a card's words are a wall for the shape's name (seen 22 Dec 2026: "the Lion" over Regulus's first line; "the Twins" over Pollux's on the stick): the name moves, never the card
+                    int n = 0;
+                    for (int i = 0; i < 4; i++) if (cardBody[i] >= 0 && cardBox[i][2] > cardBox[i][0]) System.arraycopy(cardBox[i], 0, obst[n++], 0, 4);
+                    fy = CardPlace.clearY(fx, fy, note.measureText(FIG_NAME[figG]) / 2f, obst, n);
+                    figNameX = fx; figNameY = fy; figNameHalf = note.measureText(FIG_NAME[figG]) / 2f; figNameAt = SystemClock.uptimeMillis();
+                }
+                note.setShadowLayer(10f, 0f, 1f, Math.round(0xA6 * fa * in) << 24); g.drawText(FIG_NAME[figG], fx, fy, note); note.clearShadowLayer(); }
         }
-        note.setAlpha(255); note.setTextAlign(Paint.Align.LEFT); stroke.setAlpha(255);
-        flightControls(g, n, zz, in);
     }
     private int upN; private long upLast;
     /** Up at now, in the big sky: the bump, more broken each time; the third time a riser, and the stars. */
@@ -3350,6 +3532,7 @@ final class GridView extends View {
         idleQueued = false;
         if (!skyOpen || person < 0 || friend.on() || !hasWindowFocus()) return;
         idleWho = idleNext; idleNext ^= 1; idleAt = SystemClock.uptimeMillis(); invalidate();
+        land(idleWho, idleAt + 820L); land(idleWho, idleAt + 2880L);      // the two touch-downs of the jump and the jump back
         idleQueued = true; postDelayed(this, 40000L + (long) (Math.random() * 50000L));
     } };
     /** A jump now (from the Mac, for testing: TELL --ei jump 1). */
@@ -3415,9 +3598,9 @@ final class GridView extends View {
                     gazeCamY += (sy - targetY) * 0.12f / cameraGain;
                     // The glide above closes 12 % of the gap each frame, so a fast comet (333 %, full stick) outran it and left the
                     // screen for about 6 s (QA video, 21 Dec 2026). Whatever the glide leaves outside this box the camera takes at once.
-                    if (!captured && p > 0.5f) {
-                        float nx = gzOX + (960f - gzOX) * p + gazeScale * (followX - gzOX - p * (gazeCamX - gzOX));
-                        float ny = gzOY + (540f - gzOY) * p + gazeScale * (followY - gzOY - p * (gazeCamY - gzOY));
+                    if (p > 0.5f) {      // caught or free: the box is about the comet itself, not the star the camera rests on
+                        float nx = gzOX + (960f - gzOX) * p + gazeScale * (comet.x - gzOX - p * (gazeCamX - gzOX));
+                        float ny = gzOY + (540f - gzOY) * p + gazeScale * (comet.y - gzOY - p * (gazeCamY - gzOY));
                         float overX = nx < 240f ? nx - 240f : nx > 1680f ? nx - 1680f : 0f;
                         float overY = ny < 180f ? ny - 180f : ny > 900f ? ny - 900f : 0f;
                         gazeCamX += overX / (gazeScale * p);
@@ -3501,6 +3684,7 @@ final class GridView extends View {
             }
             if (gzk > 0f) figureDraw(g, n, dark);
             if (lc >= 0) g.restoreToCount(lc);
+            if (IceUnlock.ON && friend.gazing() && IceUnlock.show(g, friend.at, n - friend.at, spx, spy, spu, FIG_AT, gzOX, gzOY, egg, gazeScale)) invalidate();      // the way in: the sky cracks like ice along the shapes, inside the circle, gone by 2,600 ms (IceUnlock.java; off)
             fill.setColor(t.ink);
             note.setTextAlign(Paint.Align.LEFT); note.setColor(t.inkMuted);
             for (int i = 0; i < Stars.N; i++) {
@@ -3684,7 +3868,7 @@ final class GridView extends View {
             float wi = friend.worldIn(n);      // the stars turn; the family and their fire do not (Laurie: the fire went round to the corner)
             if (friend.plain) { float u = (zz - 1f) / 0.3f; g.scale(1f + 2.6f * u, 1f + 2.6f * u, WCX, 1180f); g.translate(0f, 640f * u); }      // further: right past them, so they and the fire are gone (Laurie, 19 Dec 2026)      // we go past them: they grow and drop away below as the camera pushes in
             else { g.translate(0f, 70f * fc - 40f * wi); if (wi > 0f) g.scale(1f - 0.2f * wi, 1f - 0.2f * wi, WCX, 1080f); }      // they step back as the world comes: smaller, lower, still watching
-            if (!(friend.plain && zz > 1.299f)) { campfire(g, n, m, true); famBlur(g, t, m, n); campfire(g, n, m, false); }      // switched off once we are through
+            if (!(friend.plain && zz > 1.299f)) { campfire(g, n, m, true); if (FAMILY_LEAP && friend.plain) motes.shade = famShade; else famBlur(g, t, m, n); campfire(g, n, m, false); }      // switched off once we are through
             g.restoreToCount(fam);
         }
         if (Motes.ON && !hid) { motes.thin = true; motes.front(g, airInk, airX, airY, airS); motes.thin = false; }      // no lens light (Laurie, 17 Dec 2026: "just distracting")
@@ -4035,7 +4219,204 @@ final class GridView extends View {
             if (u > 0f && hasWindowFocus()) postDelayed(this, 33); else morph = 1f;
         }
     };
-    private void morph() { morphAt = SystemClock.uptimeMillis(); morph = 0f; removeCallbacks(ease); post(ease); }
+    private void morph() { morphAt = SystemClock.uptimeMillis(); morph = 0f; removeCallbacks(ease); post(ease);
+        if (person < 0 && asking < 0) land(focusCol, morphAt + 260L); }      // the colour arrives on the chosen one: it settles as a landing does
+
+    // The family's one spring, measured from Laurie's own films on 21 Dec 2026 (design/to-design-chat/2026-12-21-elastic-
+    // motion-handover-for-design.md): every landing settles at 2.0 swings a second, dying away at 2.0 a second, first a
+    // little smaller than rest, then over. Only the size differs: 5.5 % for a shape, 1.8 % for the circle. Even in both
+    // directions, so no shape ever squashes. Still again after 2 s.
+    static final boolean FAMILY_SPRING = true;
+    // The family as beads on the comet's tail (spec 048 B6; design's numbers of 22 Dec 2026, section 2). Laurie: "very
+    // small", bunched "like a rainbow bead", colour "coursing through them like an LED strip". OFF until he has seen a
+    // picture (specs/qa-family-beads/). The four shapes at 22 px with no eyes, 26 px apart along the path the comet has
+    // flown: by distance, not time, so a still comet means still beads. Triangle nearest the head, then circle, square,
+    // quarter-circle. The four colours step one place along every 420 ms, blending over 120 ms, only while the comet moves.
+    // A bead that would sit on a name is left out. Costs 4 drawings a frame (and 4 save/restore pairs); nothing is made.
+    static final boolean FAMILY_BEADS = false;
+    // Stage two (22 Dec 2026), both OFF until Laurie has seen specs/qa-family-scouts/:
+    // FAMILY_SCOUTS: one bead at a time leaves the tail for a real star more than 10 degrees up now, waits there 4 to 9 s and
+    // comes back to its place (Scouts.java has the numbers). Its place on the tail stays empty while it is out. No speech yet.
+    // BEAD_PULSE: design's request (reply of 22 Dec): each bead keeps its own colour and the light running down the thread is a
+    // brightening, not a recolour, so you can always tell who is who. false is the first slice's run of the four colours.
+    static final boolean FAMILY_SCOUTS = false, BEAD_PULSE = false;
+    private static final float BEAD = 22f, BEAD_PITCH = 26f, BEAD_LEAD = 40f;      // the first sits 40 px behind the head, clear of its 20 px glow (was 26: the triangle's tip was inside it)
+    private final Beads beads = new Beads();
+    private final Scouts scouts = new Scouts();
+    private final float[] echoPoint = new float[2];
+    private float beadRun, beadStill; private long beadAt;
+    private void drawBeads(Canvas g, long n, float zz, float fin) {
+        float scale = gazeFramed && friend.on() ? gazeScale : zz;
+        if (scale < 0.001f) return;
+        if (n - beadAt > 1500L) {      // a new flight: everyone starts on the tail
+            beads.clear(); scouts.reset((int) n | 1);
+            if (FAMILY_LEAP && n - friend.at < 4000L)      // straight after the leap: a short made-up path hanging below the head, so the four land strung out and never sit under the head
+                for (float d = 360f; d > 0f; d -= 9f) beads.follow(comet.x, comet.y + d / scale, 8f / scale, 2000f / scale);
+        }
+        float moved = beads.follow(comet.x, comet.y, 8f / scale, 200f / scale);
+        long dt = Math.max(0L, Math.min(100L, n - beadAt)); beadAt = n;
+        beadStill = moved * scale > 0.05f ? 0f : beadStill + dt;
+        boolean moving = beadStill < 400f;      // stopped means still for 0.4 s: one frame without a step of the flight is not a stop
+        if (moving) beadRun = (beadRun + dt) % 1680f;      // the colour clock runs only while the comet moves
+        int step = (int) (beadRun / 420f);
+        float mix = Math.min(1f, (beadRun - step * 420f) / 120f), size = BEAD / P_SIZE;
+        float stood = triStand; triStand = 1f;      // the triangle as it stands, whatever the home screen left it doing
+        beadFigHalf = 0f;      // the joined shape's own name under a big name (drawCard draws it): where it is this frame
+        if (figG >= 0 && carded(figFor)) {
+            camPt(figX, figLow, zz);
+            beadFigX = Math.max(260f, Math.min(1660f, cpx)); beadFigY = Math.min(1010f, cpy + 100f);
+            if (CardPlace.AVOID && SystemClock.uptimeMillis() - figNameAt < 500L) { beadFigX = figNameX; beadFigY = figNameY; }      // world-sky-names chat: drawCard may have moved the name clear of a card
+            beadFigHalf = 11f * FIG_NAME[figG].length();      // 44 px letters: about their half width, without measuring
+        }
+        if (FAMILY_SCOUTS && scouts.tick(dt, moving)) {
+            int star = scoutStar(n, scale);
+            if (star < 0 || !beads.at((BEAD_LEAD + BEAD_PITCH * 3f) / scale, flightPoint)) scouts.wait(2000f);      // nowhere to go, or the tail is not out yet
+            else {
+                beads.at((BEAD_LEAD + BEAD_PITCH * scouts.next()) / scale, flightPoint);      // from its own place on the tail
+                scouts.leave(flightPoint[0], flightPoint[1], gzX[star], gzY[star], 1f / scale);
+            }
+        }
+        float leapT = n - friend.at;
+        for (int k = 0; k < 4; k++) {
+            boolean has = beads.at((BEAD_LEAD + BEAD_PITCH * k) / scale, flightPoint);
+            boolean scout = FAMILY_SCOUTS && k == scouts.who();
+            if (FAMILY_LEAP && leapT < Leap.landed(k)) continue;      // still on its way up from the fire
+            if (!has && !scout) break;      // the path is still too short: they string out one by one
+            float beadSize = size, homeX = 0f, homeY = 0f;
+            if (scout) {
+                if (!has) { flightPoint[0] = comet.x; flightPoint[1] = comet.y; }
+                homeX = flightPoint[0]; homeY = flightPoint[1];
+                scouts.place(flightPoint[0], flightPoint[1], 1f / scale, flightPoint);
+                beadSize *= scouts.size();
+            }
+            if (FAMILY_LEAP) beadSize *= Leap.spring(k, leapT);      // the landing settles on the family's one spring
+            float sx = flightPoint[0], sy = flightPoint[1];
+            camPt(sx, sy, zz);
+            float x = cpx, y = cpy;
+            if (beadOnCard(x, y, 10f + BEAD / 2f) || skyLabels.covers(x, y, 6f + BEAD / 2f)) continue;      // a name is never covered; only the bead that would touch the words hides (a 16 px margin hid the whole string at once, 001B c2)
+            int own = P_COLOUR[k];      // a colour stays with its person, whatever the place in the string
+            fill.setColor(Beads.wear(own, k, step, mix, BEAD_PULSE && !(scout && scouts.out(k))));
+            if (scout && scouts.out(k)) {      // away from the string: a thin thread in its colour back to its own place, so it reads as one of the family
+                float hx = x, hy = y;
+                camPt(homeX, homeY, zz);
+                stroke.setColor(own); stroke.setAlpha(Math.round(70f * fin)); stroke.setStrokeWidth(2f);
+                g.drawLine(cpx, cpy, hx, hy, stroke);
+            }
+            if (scout && scouts.rush() > 0f) {      // fast: three fading copies of where it was 40, 80 and 120 ms ago
+                for (int q = 2; q >= 0; q--) {
+                    if (!scouts.echo(40f * (q + 1), homeX, homeY, echoPoint)) continue;
+                    camPt(echoPoint[0], echoPoint[1], zz);
+                    fill.setAlpha(Math.round((q == 0 ? 64f : q == 1 ? 34f : 13f) * fin));
+                    g.save(); g.translate(cpx, cpy); g.scale(beadSize, beadSize); body(g, k, 0f, -P_SIZE / 2f); g.restore();
+                }
+            }
+            fill.setAlpha(Math.round(255f * fin));
+            g.save(); g.translate(x, y); g.scale(beadSize, beadSize);
+            body(g, k, 0f, -P_SIZE / 2f);      // the people's own shapes: flat, never shaded, never squashed
+            g.restore();
+        }
+        triStand = stood; fill.setAlpha(255);
+    }
+    // FAMILY_LEAP (stage two, slice 3; OFF until Laurie has seen specs/qa-family-leap/): on OK into stargazing the four do not
+    // drop away below the camera. They sink 24 px, black and seen from behind, turn to their own colours as they leave the ground
+    // and leap together from where they sit by the fire, each shrinking along its own lane to the comet, where each becomes its bead (Leap.java has the measured numbers). Their
+    // places by the fire are measured from a still. The triangle and quarter-circle leap mirrored, as they sit with their backs to us. 4 drawings a frame for 2 s, once.
+    static final boolean FAMILY_LEAP = false;
+    private static final float[] LEAP_X = {98f, 505f, 1414f, 1808f}, LEAP_Y = {960f, 953f, 958f, 960f};      // their middles by the fire at night, measured from a still of this build (22 Dec 2026)
+    private static final float LEAP_SIZE = 328f;
+    private final float[] leapPoint = new float[4];
+    private void drawLeap(Canvas g, long n, float zz) {
+        float t = n - friend.at;
+        if (t < 0f || t > 4000f) return;
+        boolean tail = n - beadAt < 100L;      // the beads are being drawn now
+        float scale = gazeFramed && friend.on() ? gazeScale : zz;
+        camPt(comet.x, comet.y, zz);
+        float headX = cpx, headY = cpy, stood = triStand; triStand = 1f;
+        float wasOpen = open, wasOpen2 = open2, wasLookX = lookX, wasLookY = lookY;
+        for (int k = 0; k < 4; k++) {
+            if (tail && t >= Leap.landed(k)) continue;      // arrived, and the flight is drawing: this one is a bead on the tail now
+            float back = BEAD_LEAD + BEAD_PITCH * k, toX = headX, toY = headY + back;      // each to its own place on the string, so they arrive already strung out: straight below the head until the comet has a path
+            if (tail && scale > 0.001f && beads.at(back / scale, flightPoint)) { camPt(flightPoint[0], flightPoint[1], zz); toX = cpx; toY = cpy; }
+            boolean away = t >= Leap.launch(k);      // the hard cut: black and seen from behind until it leaves the ground, then its own colour
+            if (away) {      // a thin line in its own colour where it has just been (design's eight poses, 22 Dec 2026)
+                stroke.setColor(P_COLOUR[k]); stroke.setAlpha(90); stroke.setStrokeWidth(2f);
+                Leap.place(k, Math.max(Leap.launch(k), t - 160f), LEAP_X[k], LEAP_Y[k], LEAP_SIZE, toX, toY, BEAD, leapPoint);
+                for (int q = 3; q >= 0; q--) {
+                    float px = leapPoint[0], py = leapPoint[1];
+                    Leap.place(k, Math.max(Leap.launch(k), t - 40f * q), LEAP_X[k], LEAP_Y[k], LEAP_SIZE, toX, toY, BEAD, leapPoint);
+                    g.drawLine(px, py, leapPoint[0], leapPoint[1], stroke);
+                }
+            }
+            Leap.place(k, t, LEAP_X[k], LEAP_Y[k], LEAP_SIZE, toX, toY, BEAD, leapPoint);
+            float size = leapPoint[2] / P_SIZE;
+            fill.setColor(away ? P_COLOUR[k] : BACK_INK); fill.setAlpha(255);
+            g.save(); g.translate(leapPoint[0], leapPoint[1]); g.rotate(leapPoint[3]); g.scale(k == 0 || k == 3 ? -size : size, size);
+            body(g, k, 0f, -P_SIZE / 2f);      // the people's own shapes, flat; the same size both ways, so never squashed
+            if (Leap.eyed(k, t, leapPoint[2])) {      // eyes act: none from behind, shut from the launch while 40 px or more, none below. Beads have none.
+                open = open2 = 0f; lookX = lookY = 0f; eyeLean = k == 0;
+                eyes(g, 0f, -P_SIZE / 2f + P_EYE_Y[k], NAVY);
+            }
+            g.restore();
+        }
+        triStand = stood; open = wasOpen; open2 = wasOpen2; lookX = wasLookX; lookY = wasLookY;
+        invalidate();
+    }
+    /** Whether a bead here would touch a big name's words, or come within `clear` of them. Tighter than underCard, whose wide
+     *  margin is for whole small names: with that, the beads vanished for most of an orbit round a named star (seen 22 Dec 2026). */
+    private float beadFigX, beadFigY, beadFigHalf;
+    private boolean beadOnCard(float x, float y, float clear) {
+        if (beadFigHalf > 0f && Math.abs(x - beadFigX) < beadFigHalf + clear && y > beadFigY - 36f - clear && y < beadFigY + 10f + clear) return true;
+        // A big name's box (cardBox, set by drawCard) is the whole card: 80 px for the name, then its lines. Letters fill only
+        // part of it: the name is as wide as its own word, on the side the card hangs (cardSide); the lines run the full width
+        // from 14 px under the rule. A bead hides only where it would come within `clear` of those letters (001B c3: with the
+        // whole box and a small margin the beads sat against the "J" of Jupiter; with a wide one the whole string vanished).
+        for (int i = 0; i < 4; i++) {
+            if (cardBody[i] < 0 || cardBox[i][2] <= cardBox[i][0]) continue;
+            float l = cardBox[i][0], tp = cardBox[i][1], r = cardBox[i][2], bt = cardBox[i][3];
+            if (y <= tp - clear || y >= bt + clear || x <= l - clear || x >= r + clear) continue;
+            if (beadNameOf[i] != cardBody[i]) {      // the name's width, measured once for each name
+                beadInk.setTypeface(note.getTypeface()); beadInk.setTextSize(60f);
+                beadNameW[i] = beadInk.measureText(gzName(cardBody[i])); beadNameOf[i] = cardBody[i];
+            }
+            float nl = cardSide[i] < 0 ? r - 8f - beadNameW[i] : l + 8f, nr = nl + beadNameW[i], nt = tp + 14f, nb = Math.min(bt, tp + 70f);
+            float[] title = cardTitle[i];      // the letters as drawCard last drew them: an older name is smaller than 60 px (001B c4: Betelgeuse's, measured at full size, hid two beads 60 px from its letters)
+            if (title[2] > title[0]) { nl = title[0]; nt = title[1]; nr = title[2]; nb = title[3]; }
+            if (y > nt - clear && y < nb + clear && x > nl - clear && x < nr + clear) return true;      // the name
+            if (bt - tp > 110f && y > tp + 94f - clear && x > l + 8f - clear && x < r - 8f + clear) return true;      // its lines, if it has any (an older name has none)
+        }
+        return false;
+    }
+    private final Paint beadInk = new Paint();
+    private final float[] beadNameW = new float[4];
+    private final int[] beadNameOf = {-1, -1, -1, -1};
+    /** A real body for a scout to visit: one of the planets, the Moon and the famous stars more than 10 degrees up now, not the one
+     *  the comet is at, and at least 150 px from the comet on screen. -1 if there is none. Which one changes from visit to visit. */
+    private int scoutStar(long n, float scale) {
+        int count = 0, pick = -1;
+        for (int pass = 0; pass < 2; pass++) {
+            int want = pass == 0 ? -1 : (int) ((n / 7L) % Math.max(1, count)), seen = 0;
+            for (int body = 0; body < 24; body++) {
+                if (!gzUp[body] || gzAlt[body] <= 10f || body == comet.bound) continue;
+                if (Math.hypot(gzX[body] - comet.x, gzY[body] - comet.y) * scale < 150.0) continue;
+                if (pass == 0) count++; else if (seen++ == want) pick = body;
+            }
+            if (count == 0) return -1;
+        }
+        return pick;
+    }
+    private final long[] landA = new long[4], landB = new long[4];
+    private void land(int who, long at) { int k = who & 3; landB[k] = landA[k]; landA[k] = at; }
+    private float springOf(int who, long n) {
+        if (!FAMILY_SPRING) return 1f;
+        int k = who & 3; float z = 1f, size = k == 1 ? 0.018f : 0.055f;
+        for (int j = 0; j < 2; j++) {
+            float dt = (n - (j == 0 ? landA[k] : landB[k])) / 1000f;
+            if (dt <= 0f || dt >= 2f) { if (dt <= 0f && dt > -3.5f) invalidate(); continue; }
+            z -= size * (float) (Math.exp(-2.0 * dt) * Math.sin(4.0 * Math.PI * dt));
+            invalidate();
+        }
+        return z;
+    }
 
     // The audio glow: the people's colours and the audio violet in a ring that turns behind the button while music plays.
     private final Paint halo = new Paint(Paint.ANTI_ALIAS_FLAG);
@@ -4583,6 +4964,7 @@ final class GridView extends View {
     }
     /** Laurie's own sky over Top Field, by the weather and the sun (see Skies). Behind the people it is a breath of it, the whole of it once the sky is chosen. */
     private final Skies skies = new Skies(this);
+    private final CloudLayer clouds = new CloudLayer();
     private final Paint pool = new Paint(Paint.DITHER_FLAG);
     { pool.setShader(new android.graphics.LinearGradient(0f, 0f, 0f, HORIZON + 300f, new int[] {0x200B1018, 0x7C0B1018, 0xA40B1018, 0x000B1018}, new float[] {0f, 0.3f, 0.78f, 1f}, android.graphics.Shader.TileMode.CLAMP)); }
     private final Still leaf = new Still(1920, 1080, false), cloudy = new Still(1920, 450, true);
@@ -4604,6 +4986,13 @@ final class GridView extends View {
         float gm = bigM(); skies.big = gm > 0.5f;
         if (person >= 0 && gm <= 0f) { cloudy.drop(); return; }
         float at = lightF(), h = Math.abs(at - sky.dayFraction) > 0.002f ? sky.sunOn(at) : sky.sunHeight;
+        if (CloudLayer.ON && person < 0 && gm <= 0f && weather.known) {
+            // The weather map's cloud (off): by the light of the moment looked at, and thinner where the day line shows an hour with less cloud than now.
+            boolean away = Math.abs(at - sky.dayFraction) > 0.002f;
+            float mUp = sky.moonHeight, mLit = sky.moonLit;
+            if (away) { sky.moonPlace(at); mUp = sky.alt; mLit = sky.litAt(at); }
+            clouds.draw(g, weather, h, mUp, mLit, away ? Math.min(1f, cloudOf(at) / Math.max(0.05f, weather.cloud)) : 1f, SystemClock.uptimeMillis());
+        }
         if (h < -8f) { cloudy.drop(); if (gm <= 0f && sky.sunHeight < -10f) skies.drop(); return; }
         float line = HORIZON + (person < 0 ? 300f : 0f); line += (BY - line) * gm;
         float a = person < 0 ? 0.36f + 0.34f * skyOn() : 0f; a += (0.94f - a) * gm;
@@ -4611,7 +5000,7 @@ final class GridView extends View {
         long n = SystemClock.uptimeMillis();
         float cl = cloudOf(at), mm = rainOf(at), wind = weather.known ? weather.wind : 8f;
         // It moves with the hours as they are walked through, and by itself as slowly as real cloud, the way and as fast as the wind blows.
-        float way = weather.known && Math.sin(Math.toRadians(weather.windDir)) < 0 ? 1f : -1f, shift = at * 1300f + way * (n % 100000000L) / 1000f * (0.6f + 0.12f * wind);
+        float way = weather.known && Math.sin(Math.toRadians(weather.windDir)) < 0 ? 1f : -1f, shift = at * 1300f + (Weather.CLOUD_WIND ? weather.slide(n) : (n % 100000000L) / 1000f * way * (0.6f + 0.12f * wind));
         if (cloudy.ready(g)) {
             // The chip keeps the finished sky and slides and fades it; the layers are mixed afresh at every picture only while the hours are being walked,
             // nine times a second while the big sky is up, and once a second behind the people, where they move a pixel or two in that time.
@@ -4905,7 +5294,8 @@ final class GridView extends View {
         if ((psxOpen || jagOpen) && (key == KeyEvent.KEYCODE_BACK || key == KeyEvent.KEYCODE_ENTER
                 || key >= KeyEvent.KEYCODE_DPAD_UP && key <= KeyEvent.KEYCODE_DPAD_CENTER)) {
             final boolean jag = jagOpen;
-            final String[][] games = jag ? Apps.JAGUAR : Apps.shelf[psxOf];
+            if (!jag && fanOn) return fanKey(key, e);
+            final String[][] games = jag ? Apps.JAGUAR : slots();
             int at = jag ? jagAt : psxAt, was = at, n = games.length;
             if (key == KeyEvent.KEYCODE_BACK) { jagOpen = psxOpen = false; Covers.drop(); invalidate(); return true; }
             if (key == KeyEvent.KEYCODE_DPAD_LEFT) { if (at > 0) at--; }
@@ -4914,7 +5304,8 @@ final class GridView extends View {
             else if (key == KeyEvent.KEYCODE_DPAD_DOWN) { if (at / COV_COLS < (n - 1) / COV_COLS) at = Math.min(n - 1, at + COV_COLS); }
             else if (e.getRepeatCount() > 0) return true;
             else {
-                if (!jag && Fetch.isShard(games[at][1])) fetchOne(games[at][0], games[at][1]);
+                if (!jag && slotGames[at].length > 1) fanOpen(at);
+                else if (!jag && Fetch.isShard(games[at][1])) fetchOne(games[at][0], games[at][1], true);
                 else playShelf(jag, games[at][0], games[at][1]);
                 invalidate(); return true;
             }
@@ -4940,7 +5331,7 @@ final class GridView extends View {
             else if (key == KeyEvent.KEYCODE_BACK) { consOpen = jagOpen = psxOpen = false; invalidate(); return true; }
             else if (consAt <= JAG && consGo[consAt] != null && (consAt == 4 || consAt == JAG || consAt < SHELVES && Apps.shelf[consAt].length > 0)) {
                 if (consAt < SHELVES) { psxOf = consAt; Apps.scan(getContext()); }
-                final String[][] games = consAt == JAG ? Apps.JAGUAR : Apps.shelf[consAt];
+                final String[][] games = consAt == JAG ? Apps.JAGUAR : consAt < SHELVES ? slots() : Apps.shelf[consAt];
                 if (games.length == 0) {
                     consLine = Apps.romsShut ? "I may not look in the games folder yet. The Mac can allow it." : "No games yet. Put .chd files in RetroArch/roms/ps1.";
                     sound(Sound.BUMP); invalidate(); return true;
@@ -4948,7 +5339,8 @@ final class GridView extends View {
                 // The shelf opens on the game last played from it.
                 String lastOne = getContext().getSharedPreferences("shelf", 0).getString(Apps.MACHINES[consAt][4], "");
                 int at = 0; for (int i = 0; i < games.length; i++) if (games[i][0].equals(lastOne)) at = i;
-                if (consAt == JAG) { jagOpen = true; jagAt = at; } else { psxOpen = true; psxAt = at; }
+                if (consAt < SHELVES) at = slotWith(lastOne, at);      // last played from inside a stack: the shelf opens on that stack
+                if (consAt == JAG) { jagOpen = true; jagAt = at; } else { psxOpen = true; psxAt = at; fanOn = false; }
                 covOpen(); covFrom = covTo = Math.max(0, Math.min(at / COV_COLS, (games.length - 1) / COV_COLS - COV_ROWS + 1));
                 sound(Sound.LAND); invalidate(); return true;
             } else if (consGo[consAt] != null) {
@@ -5184,7 +5576,7 @@ final class GridView extends View {
         final long t0 = System.nanoTime();
         if (magicAt > 0 && person >= 0 && rowCount() > 0) magicDraw(g, t);
         else if (consOpen && ballOpen) balls(g);
-        else if (consOpen) { cons(g); if (jagOpen) jag(g); if (psxOpen) psx(g); }
+        else if (consOpen) { if (!(psxOpen && fanHides())) cons(g); if (jagOpen) jag(g); if (psxOpen) psx(g); }      // an open fan's backdrop covers the whole screen: the cards under it are not drawn, and their drifting light books no drawings
         else if (lifeOpen) { g.drawBitmap(soft, 0f, 0f, null); life(g, t); }
         else {
             skyWatch();
@@ -5597,7 +5989,7 @@ final class GridView extends View {
                 if (he < 750) open = open2 = he < 125 ? 1f - he / 125f : he < 625 ? 0f : (he - 625) / 125f;
                 else lookY = LOOK * (he < 1000 ? ease((he - 750) / 250f) : he < 1300 ? 1f : 1f - ease((he - 1300) / 284f));   // down at the ring
             }
-            float z = zoom * (1f + 0.12f * hg);
+            float z = zoom * (1f + 0.12f * hg) * springOf(i, SystemClock.uptimeMillis());
             float cx = px(i) + lean, l = cx - P_SIZE / 2f, top = P_TOP + drop, bottom = top + P_SIZE, ground = P_TOP + P_SIZE;
             if (hg > 0f) {
                 fill.setColor(P_PALE[i & 3]);
@@ -7227,74 +7619,110 @@ final class GridView extends View {
         invalidate(); return true;
     }
     private void psx(Canvas g) {
-        String[][] games = Apps.shelf[psxOf];
+        String[][] games = slots();
         if (psxAt >= games.length) return;
+        if (fanHides()) {      // the fan's backdrop covers the shelf: nothing under it is drawn
+            fan(g);
+            if (Fetch.doing != null) postInvalidateDelayed(66);
+            return;
+        }
         String keep = consLine;
-        if (consLine.length() == 0 && Fetch.isShard(games[psxAt][1])) consLine = shardLine(games[psxAt][1]);
+        int many = slotGames[psxAt].length;
+        if (consLine.length() == 0 && many > 1) consLine = many + " games      OK: open the stack      Back: out";
+        else if (consLine.length() == 0 && Fetch.isShard(games[psxAt][1])) consLine = shardLine(games[psxAt][1]);
+        covStack = slotGames;
         covers(g, games, psxAt, 0xFF7C9BFF);
+        covStack = null;
         consLine = keep;
+        if (fanOn) fan(g);
         if (Fetch.doing != null) postInvalidateDelayed(66);      // the bar fills while a game comes over: about 15 drawings a second, only then
     }
 
     private void playShelf(boolean jag, String name, String file) {
+        if (!jag && file.startsWith("/") && !new java.io.File(file).exists()) {      // deleted while this shelf was open: read the shelf again and say so
+            shardBack.run();
+            consLine = name + " is no longer on this telly."; sound(Sound.WRONG); invalidate(); return;
+        }
         Intent rom = jag ? game("virtualjaguar", Apps.ROMS_DIR + "jaguar/" + file, "jag") : shelfGame(psxOf, file);
         try {
             getContext().startActivity(rom);
             ((android.app.Activity) getContext()).overridePendingTransition(android.R.anim.fade_in, android.R.anim.fade_out);
-            carry(person, name, "com.retroarch.ra32");
-            opened(person, name, "com.retroarch.ra32");
+            String by = rom.getComponent().getPackageName();      // RetroArch, or the Flash player
+            carry(person, name, by);
+            opened(person, name, by);
             getContext().getSharedPreferences("shelf", 0).edit().putString(jag ? "jaguar" : Apps.MACHINES[psxOf][4], name).apply();
             if (!jag) Fetch.used(getContext(), file, false);      // a fetched game just played is the last to be let go
             lock();
-        } catch (RuntimeException refused) { consLine = "It would not open."; }
+        } catch (RuntimeException refused) { consLine = file.endsWith(".swf") ? "The Flash player is not on this telly yet." : "It would not open."; }
     }
 
     // Games from the Shard (spec 059). ---------------------------------------------------------------------------------
     private float barShown;
     /** The Shard answered, or did not: look again, keeping the same game in front. */
     private final Runnable shardBack = new Runnable() { @Override public void run() {
-        String was = psxOpen && psxAt < Apps.shelf[psxOf].length ? Apps.shelf[psxOf][psxAt][0] : null;
+        String was = psxOpen && psxAt < slots().length ? slots()[psxAt][0] : null;
         Apps.scan(getContext());
-        String[][] g = Apps.shelf[psxOf];
+        String[][] g = slots();
         if (was != null) for (int i = 0; i < g.length; i++) if (g[i][0].equals(was)) psxAt = i;
         if (psxAt >= g.length) psxAt = Math.max(0, g.length - 1);
         if (consOpen) invalidate();
     } };
-    /** OK on a game still on the Shard: fetch it, then play it if its card is still in front (they pressed OK to play). */
-    private void fetchOne(final String name, final String mark) {
-        if (Fetch.doing != null) { if (!mark.equals(Fetch.doing)) sound(Sound.BUMP); return; }
+    /**
+     * OK on a game still on the Shard: fetch it, then play it if its card is still in front (they pressed OK to play).
+     * OK on another while one is coming: it waits its turn (OK again takes it out). Games that waited are fetched, never opened:
+     * `play` is true only for the one pressed with nothing coming, and only if nothing else was chosen after it.
+     */
+    private void fetchOne(final String name, final String mark, final boolean play) {
+        if (Fetch.doing != null) { if (!mark.equals(Fetch.doing)) sound(Fetch.queue(mark) ? Sound.LAND : Sound.MOVE); return; }
         barShown = 0f;
         Fetch.go(getContext(), mark, new Runnable() { @Override public void run() {
             shardBack.run();
-            String[][] g = Apps.shelf[psxOf];
-            if (!new java.io.File(Fetch.local(mark)).exists()) { sound(Sound.BUMP); invalidate(); return; }
-            if (psxOpen && hasWindowFocus() && psxAt < g.length && g[psxAt][0].equals(name) && !Fetch.isShard(g[psxAt][1]))
-                playShelf(false, name, g[psxAt][1]);
+            String[] f = front();
+            boolean came = new java.io.File(Fetch.local(mark)).exists();
+            // The Shard asleep, or not knowing us, would fail the rest too: they stay waiting, and OK on any carries the line on.
+            String next = Fetch.state == Fetch.ASLEEP || Fetch.state == Fetch.NO_LOGIN ? null : Fetch.next();
+            if (!came) sound(Sound.BUMP);
+            else if (play && next == null && psxOpen && hasWindowFocus() && f != null && f[0].equals(name) && !Fetch.isShard(f[1]))
+                playShelf(false, name, f[1]);
+            if (next != null) fetchOne(Fetch.plain(next.substring(next.lastIndexOf('/') + 1)), next, false);
             invalidate();
         } });
-        sound(Sound.LAND);
+        if (play) sound(Sound.LAND);
     }
     private String shardLine(String p) {
+        int line = Fetch.waiting.size(), turn = Fetch.waiting.indexOf(p);
         if (p.equals(Fetch.doing))
-            return "Coming from the Shard:  " + (int) (100 * Fetch.got / Fetch.total) + "%      " + Fetch.mb(Fetch.got) + " of " + Fetch.mb(Fetch.total);
+            return "Coming from the Shard:  " + (int) (100 * Fetch.got / Fetch.total) + "%      " + Fetch.mb(Fetch.got) + " of " + Fetch.mb(Fetch.total)
+                    + (line > 0 ? "      " + line + " waiting" : "");
+        if (turn >= 0 && Fetch.doing != null) return "Waiting its turn: " + (turn + 1) + " of " + line + " in the line      OK: take it out";
         if (Fetch.doing != null)
-            return "One at a time: " + Fetch.plain(Fetch.doing.substring(Fetch.doing.lastIndexOf('/') + 1)) + " is coming ("
+            return "On the Shard      OK: fetch it after " + Fetch.plain(Fetch.doing.substring(Fetch.doing.lastIndexOf('/') + 1)) + " ("
                     + (int) (100 * Fetch.got / Fetch.total) + "%)";
         long t = getContext().getSharedPreferences("fetch", 0).getLong("listAt", 0);
         if (Fetch.state == Fetch.ASLEEP) return "The Shard is asleep. Wake it, then OK." + (t > 0 ? "     Its list is from " + age(t) + "." : "");
         if (Fetch.state == Fetch.NO_LOGIN) return "The Shard did not know this stick. The Mac can set it up again.";
-        if (p.equals(Fetch.last) && Fetch.line.length() > 0 && (Fetch.state == Fetch.NO_ROOM || Fetch.state == Fetch.FAILED)) return Fetch.line;
+        String why = Fetch.why.get(p);
+        if (why != null) return why;
+        if (turn >= 0) return "Still waiting: the line stopped.      OK: carry on";
         long s = Fetch.size(getContext(), p);
         return "On the Shard" + (s > 0 ? ", " + Fetch.mb(s) : "") + "      OK: fetch it and play      Back: out";
     }
     /** A game still on the Shard wears a small down arrow; the one coming over fills a bar along its foot, a soft light running along it. */
     private void shardMark(Canvas g, RectF card, String p) {
         float x = card.right - 30f, y = card.top + 30f;
-        fill.setColor(0xE0101828); g.drawCircle(x, y, 20f, fill);
+        boolean waits = Fetch.waiting.contains(p);
+        fill.setColor(Fetch.why.containsKey(p) && !waits && !p.equals(Fetch.doing) ? 0xE07A2020 : 0xE0101828);      // did not come: the arrow's disc goes dull red
+        g.drawCircle(x, y, 20f, fill);
         Paint.Cap cap = stroke.getStrokeCap();
         stroke.setColor(CONS_INK); stroke.setStrokeWidth(4f); stroke.setStrokeCap(Paint.Cap.ROUND);
         g.drawLine(x, y - 10f, x, y + 9f, stroke); g.drawLine(x - 8f, y + 1f, x, y + 9f, stroke); g.drawLine(x + 8f, y + 1f, x, y + 9f, stroke);
         stroke.setStrokeCap(cap);
+        if (waits) {      // waiting its turn: the bar's empty track, nothing in it yet
+            float l = card.left + 12f, r = card.right - 12f, b = card.bottom - 14f;
+            fill.setColor(0xE8080C18); g.drawRoundRect(l - 3f, b - 21f, r + 3f, b + 3f, 12f, 12f, fill);
+            stroke.setColor(0x80FFFFFF); stroke.setStrokeWidth(2f); g.drawRoundRect(l - 3f, b - 21f, r + 3f, b + 3f, 12f, 12f, stroke);
+            stroke.setColor(CONS_INK); fill.setColor(0xFFFFFFFF);
+        }
         if (!p.equals(Fetch.doing)) return;
         float k = Math.min(1f, Fetch.got / (float) Fetch.total);
         barShown = k < barShown ? k : barShown + (k - barShown) * 0.5f;
@@ -7310,6 +7738,259 @@ final class GridView extends View {
         }
         stroke.setColor(CONS_INK);
         fill.setColor(0xFFFFFFFF);
+    }
+
+    // Series stacks and their cases (Laurie, 21 Dec 2026). ----------------------------------------------------------------
+    // "the games that are all of the same series to be grouped as a stack ... when clicked on to open, fan out in front and
+    // move into the foreground. Everything else, including the text layer, moves into the background and blurs."
+    // Series.java says which games are one series. The blur is the screen drawn once, small, when the stack opens, and shown
+    // large: no blur is worked out while anything moves, and nothing is drawn once the fan has landed.
+    private String[][] slotOf, slotList;      // slotOf: the shelf the slots were made from (made again when the shelf is read again)
+    private int[][] slotGames = new int[0][];
+    private int[][] covStack;                 // set while the box shelf draws: how many games stand in each place
+    private int[] slotKind = new int[0];      // each place's genre, as a place in Series.KINDS; the shelf stands genre by genre
+    private static final java.util.regex.Pattern DISC = java.util.regex.Pattern.compile("(?i)(?:disc|disk|cd) ?(\\d)");
+    /** Discs of one game have one name: the fan says which disc, from the file's name. */
+    private static String disc(String[] game) {
+        java.util.regex.Matcher d = DISC.matcher(game[1].substring(game[1].lastIndexOf('/') + 1));
+        return !DISC.matcher(game[0]).find() && d.find() ? "  ·  disc " + d.group(1) : "";
+    }
+    private String[][] slots() {
+        String[][] all = Apps.shelf[psxOf];
+        if (slotOf != all) {
+            java.util.List<String> t = new java.util.ArrayList<>();
+            java.util.List<Integer> kinds = new java.util.ArrayList<>();
+            slotGames = Series.group(all, t, kinds);
+            slotKind = new int[kinds.size()];
+            for (int i = 0; i < slotKind.length; i++) slotKind[i] = kinds.get(i);
+            slotList = new String[slotGames.length][];
+            for (int i = 0; i < slotList.length; i++)
+                slotList[i] = slotGames[i].length == 1 ? all[slotGames[i][0]] : new String[] {t.get(i), all[slotGames[i][0]][1]};
+            slotOf = all;
+        }
+        return slotList;
+    }
+    private String[] member(int slot, int k) { return Apps.shelf[psxOf][slotGames[slot][k]]; }
+    private int slotWith(String name, int or) {
+        slots();
+        for (int i = 0; i < slotGames.length; i++) for (int k = 0; k < slotGames[i].length; k++) if (member(i, k)[0].equals(name)) return i;
+        return or;
+    }
+    /** The game a press of OK would mean now: a game alone, or the one picked from an open fan. A shut stack: none. */
+    private String[] front() {
+        if (psxAt >= slots().length) return null;
+        int n = slotGames[psxAt].length;
+        return n == 1 ? member(psxAt, 0) : fanOn && !fanShut ? member(psxAt, Math.min(fanPick, n - 1)) : null;
+    }
+    /** What a stack's arrow and bar speak for: the game coming, else one waiting, else one that did not come, else any still on the Shard. */
+    private String slotMark(int slot) {
+        String wait = null, bad = null, there = null;
+        for (int k = 0; k < slotGames[slot].length; k++) {
+            String p = member(slot, k)[1];
+            if (!Fetch.isShard(p)) continue;
+            if (p.equals(Fetch.doing)) return p;
+            if (wait == null && Fetch.waiting.contains(p)) wait = p;
+            if (bad == null && Fetch.why.containsKey(p)) bad = p;
+            if (there == null) there = p;
+        }
+        return wait != null ? wait : bad != null ? bad : there;
+    }
+
+    // The case. A cover is a printed sheet behind clear plastic: a soft shadow under it, the hinge down the left with its two
+    // lugs, a light top and left edge, a dark right and foot, and one still band of light across the lid.
+    private final Paint sheenP = new Paint(Paint.ANTI_ALIAS_FLAG);
+    private final android.graphics.Matrix sheenM = new android.graphics.Matrix();
+    private final android.graphics.LinearGradient lidLight = new android.graphics.LinearGradient(0f, 0f, 1f, 0.55f,
+            new int[] {0x00FFFFFF, 0x00FFFFFF, 0x24FFFFFF, 0x0AFFFFFF, 0x1CFFFFFF, 0x00FFFFFF, 0x00FFFFFF},
+            new float[] {0f, 0.30f, 0.40f, 0.46f, 0.52f, 0.62f, 1f}, android.graphics.Shader.TileMode.CLAMP);
+    { sheenP.setShader(lidLight); }
+    private void caseShadow(Canvas g, RectF b) {
+        fill.setColor(0xFF000000);
+        fill.setAlpha(46); g.drawRoundRect(b.left + 2f, b.top + 6f, b.right + 9f, b.bottom + 13f, 8f, 8f, fill);
+        fill.setAlpha(60); g.drawRoundRect(b.left + 1f, b.top + 3f, b.right + 5f, b.bottom + 7f, 6f, 6f, fill);
+        fill.setAlpha(255);
+    }
+    /** The cases behind the front one in a stack: their top and right edges show, up to two of them. */
+    private void caseBacks(Canvas g, RectF b, int many) {
+        for (int k = Math.min(many, 3) - 1; k >= 1; k--) {
+            float d = k * 10f;
+            fill.setColor(0xFF000000); fill.setAlpha(50); g.drawRoundRect(b.left + d + 3f, b.top - d + 5f, b.right + d + 5f, b.bottom - d + 7f, 5f, 5f, fill); fill.setAlpha(255);
+            fill.setColor(k == 1 ? 0xFF2A3348 : 0xFF1E2638); g.drawRoundRect(b.left + d, b.top - d, b.right + d, b.bottom - d, 5f, 5f, fill);
+            stroke.setStrokeWidth(2f);
+            stroke.setColor(0x66FFFFFF); g.drawLine(b.left + d + 4f, b.top - d + 1f, b.right + d - 4f, b.top - d + 1f, stroke);
+            stroke.setColor(0x30FFFFFF); g.drawLine(b.right + d - 1f, b.top - d + 4f, b.right + d - 1f, b.bottom - d - 4f, stroke);
+        }
+        stroke.setColor(CONS_INK);
+    }
+    private void jewel(Canvas g, RectF b) {
+        float w = b.width(), h = b.height(), hw = w * 0.085f, x = b.left + hw;
+        fill.setColor(0xFF05070C); fill.setAlpha(58); g.drawRect(b.left, b.top, x, b.bottom, fill);                  // the hinge: thicker plastic, so darker
+        fill.setColor(0xFFFFFFFF); fill.setAlpha(40);
+        g.drawRoundRect(b.left + 3f, b.top + h * 0.045f, x - 3f, b.top + h * 0.115f, 2f, 2f, fill);                   // its two lugs
+        g.drawRoundRect(b.left + 3f, b.bottom - h * 0.115f, x - 3f, b.bottom - h * 0.045f, 2f, 2f, fill);
+        fill.setAlpha(255);
+        stroke.setStrokeWidth(2f);
+        stroke.setColor(0x38FFFFFF); g.drawLine(b.left + hw * 0.34f, b.top + 2f, b.left + hw * 0.34f, b.bottom - 2f, stroke);
+        stroke.setColor(0x70000000); g.drawLine(x, b.top + 1f, x, b.bottom - 1f, stroke);                             // where the lid meets the hinge
+        stroke.setColor(0x30FFFFFF); g.drawLine(x + 2f, b.top + 1f, x + 2f, b.bottom - 1f, stroke);
+        sheenM.setScale(w, h); sheenM.postTranslate(b.left, b.top); lidLight.setLocalMatrix(sheenM);
+        g.drawRect(b, sheenP);                                                                                        // the lid's still light
+        stroke.setColor(0x8CFFFFFF); g.drawLine(b.left + 1f, b.top + 1f, b.right - 1f, b.top + 1f, stroke);
+        stroke.setColor(0x4CFFFFFF); g.drawLine(b.left + 1f, b.top + 1f, b.left + 1f, b.bottom - 1f, stroke);
+        stroke.setColor(0x80000000); g.drawLine(b.left + 1f, b.bottom - 1f, b.right - 1f, b.bottom - 1f, stroke);
+        stroke.setColor(0x66000000); g.drawLine(b.right - 1f, b.top + 1f, b.right - 1f, b.bottom - 1f, stroke);
+        stroke.setColor(CONS_INK);
+    }
+
+    // The fan. One case leaves the stack after another, 45 ms apart, each taking 420 ms to its place on an arc; the picked
+    // one stands upright and a little forward. Back gathers them again in 240 ms.
+    private boolean fanOn, fanShut;
+    private long fanT, fanPickAt;
+    private int fanPick, fanWas;
+    private float fanX, fanY;
+    private android.graphics.Bitmap fanBlur, fanBack;      // the soft shelf; and, once the fan is open, the soft shelf with its veil as one picture
+    private android.graphics.Bitmap[] fanPic;               // each case drawn once (cover, hinge, light), then only moved
+    private boolean[] fanArt;                               // whether that picture had its cover yet
+    private static final float FAN_PIC = 338f;              // the largest a case is drawn: the picked one
+    private static final long FAN_RING_MS = 6000L;          // how long the picked case's ring keeps running after the last press
+    private final Paint plainP = new Paint();
+    private final RectF picBox = new RectF(0f, 0f, 310f, 310f);
+    private boolean fanHides() { return fanOn && !fanShut && fanBack != null; }
+    private void fanFree() {
+        if (fanBlur != null) { fanBlur.recycle(); fanBlur = null; }
+        if (fanBack != null) { fanBack.recycle(); fanBack = null; }
+        if (fanPic != null) for (android.graphics.Bitmap b : fanPic) if (b != null) b.recycle();
+        fanPic = null; fanArt = null;
+    }
+    /** A case's face: its cover (or its name on a card) under the jewel case, in the box given. */
+    private void caseFace(Canvas g, RectF box, String[] m, android.graphics.Bitmap b) {
+        if (b != null) {
+            int side = Math.min(b.getWidth(), b.getHeight());
+            coverSrc.set((b.getWidth() - side) / 2, (b.getHeight() - side) / 2, (b.getWidth() + side) / 2, (b.getHeight() + side) / 2);
+            g.drawBitmap(b, coverSrc, box, coverP);
+        } else {
+            fill.setColor(blend(CONS_DARK, 0xFF7C9BFF, 0.34f)); g.drawRect(box, fill);
+            note.setTextSize(28f); note.setColor(CONS_INK); note.setTextAlign(Paint.Align.CENTER);
+            String name = m[0]; float ny = box.centerY() - 20f;
+            for (int line = 0, from = 0; line < 4 && from < name.length(); line++) {
+                int c = note.breakText(name, from, name.length(), true, box.width() - 50f, null), to = from + c;
+                if (to < name.length()) { int sp = name.lastIndexOf(' ', to); if (sp > from) to = sp; }
+                g.drawText(name, from, to, box.centerX() + 8f, ny + line * 34f, note);
+                from = to; while (from < name.length() && name.charAt(from) == ' ') from++;
+            }
+            note.setTextAlign(Paint.Align.LEFT);
+        }
+        jewel(g, box);
+    }
+    /** The picture of case i, made the first time it is asked for, and again once its cover has been read. */
+    private android.graphics.Bitmap casePic(int i, int n, String[] m) {
+        if (fanPic == null || fanPic.length != n) {
+            if (fanPic != null) for (android.graphics.Bitmap b : fanPic) if (b != null) b.recycle();
+            fanPic = new android.graphics.Bitmap[n]; fanArt = new boolean[n];
+        }
+        android.graphics.Bitmap art = Covers.get(m[1], this);
+        if (fanPic[i] != null && (fanArt[i] || art == null)) return fanPic[i];
+        try {
+            if (fanPic[i] == null) fanPic[i] = android.graphics.Bitmap.createBitmap((int) FAN_PIC, (int) FAN_PIC, android.graphics.Bitmap.Config.ARGB_8888);
+            Canvas c = new Canvas(fanPic[i]);
+            c.scale(FAN_PIC / 310f, FAN_PIC / 310f);      // drawn as the 310 case it is in the fan, so its lines and letters keep their size there
+            caseFace(c, picBox, m, art);
+            fanArt[i] = art != null;
+        } catch (RuntimeException | OutOfMemoryError none) { fanPic[i] = null; }
+        return fanPic[i];
+    }
+    private final Paint blurP = new Paint(Paint.FILTER_BITMAP_FLAG);
+    private final RectF fanBox = new RectF(), whole = new RectF(0f, 0f, 1920f, 1080f);
+    private void fanOpen(int slot) {
+        long n = SystemClock.uptimeMillis();
+        fanX = COV_LEFT + COV_TILE / 2f + slot % COV_COLS * COV_STEP;
+        fanY = COV_TOP + COV_TILE / 2f + (slot / COV_COLS - covRow(n)) * COV_STEP;
+        fanFree();
+        try {      // the screen as it stands, a quarter size, then halved twice: shown large again it is soft
+            android.graphics.Bitmap a = android.graphics.Bitmap.createBitmap(480, 270, android.graphics.Bitmap.Config.RGB_565);
+            Canvas c = new Canvas(a);
+            c.scale(0.25f, 0.25f);
+            draw(c);
+            android.graphics.Bitmap h = android.graphics.Bitmap.createScaledBitmap(a, 240, 135, true);
+            fanBlur = android.graphics.Bitmap.createScaledBitmap(h, 120, 68, true);
+            a.recycle(); h.recycle();
+        } catch (RuntimeException | OutOfMemoryError none) { fanBlur = null; }      // no picture: the dark veil alone
+        fanOn = true; fanShut = false; fanT = SystemClock.uptimeMillis(); fanPick = fanWas = 0; fanPickAt = 0L;
+        sound(Sound.LAND);
+    }
+    private boolean fanKey(int key, KeyEvent e) {
+        int n = slotGames[psxAt].length;
+        long now = SystemClock.uptimeMillis();
+        if (fanShut) return true;
+        if (key == KeyEvent.KEYCODE_BACK) { fanShut = true; fanT = now; sound(Sound.MOVE); }
+        else if (key == KeyEvent.KEYCODE_DPAD_LEFT || key == KeyEvent.KEYCODE_DPAD_RIGHT) {
+            int to = Math.max(0, Math.min(n - 1, fanPick + (key == KeyEvent.KEYCODE_DPAD_LEFT ? -1 : 1)));
+            if (to != fanPick) { fanWas = fanPick; fanPick = to; fanPickAt = now; consLine = ""; sound(Sound.MOVE); }
+            else if (e.getRepeatCount() == 0) sound(Sound.BUMP);
+        } else if ((key == KeyEvent.KEYCODE_DPAD_CENTER || key == KeyEvent.KEYCODE_ENTER) && e.getRepeatCount() == 0) {
+            String[] m = member(psxAt, Math.min(fanPick, n - 1));
+            if (Fetch.isShard(m[1])) fetchOne(m[0], m[1], true); else playShelf(false, m[0], m[1]);
+        }
+        invalidate(); return true;
+    }
+    private void fan(Canvas g) {
+        int n = psxAt < slotGames.length ? slotGames[psxAt].length : 0;
+        if (n < 2) { fanOn = false; fanFree(); invalidate(); return; }      // the shelf was read again and the stack is no more
+        if (fanPick >= n) fanPick = n - 1;
+        long now = SystemClock.uptimeMillis();
+        float k = fanShut ? 1f - Math.min(1f, (now - fanT) / 240f) : Math.min(1f, (now - fanT) / 300f);
+        if (fanShut && k <= 0f) { fanOn = false; fanFree(); invalidate(); return; }
+        boolean moving = k < 1f, ring = false;
+        if (k >= 1f && fanBack == null && fanBlur != null) try {      // open: the soft shelf and its veil become one half-size picture, made once
+            fanBack = android.graphics.Bitmap.createBitmap(960, 540, android.graphics.Bitmap.Config.ARGB_8888);
+            Canvas c = new Canvas(fanBack);
+            c.scale(0.5f, 0.5f);
+            blurP.setAlpha(255); c.drawBitmap(fanBlur, null, whole, blurP);
+            fill.setColor(0xFF060A16); fill.setAlpha(110); c.drawRect(whole, fill); fill.setAlpha(255);
+        } catch (RuntimeException | OutOfMemoryError none) { fanBack = null; }
+        if (k >= 1f && fanBack != null) g.drawBitmap(fanBack, null, whole, plainP);
+        else {
+            if (fanBlur != null) { blurP.setAlpha(Math.round(255f * k)); g.drawBitmap(fanBlur, null, whole, blurP); }
+            fill.setColor(0xFF060A16); fill.setAlpha(Math.round((fanBlur != null ? 110f : 200f) * k)); g.drawRect(whole, fill); fill.setAlpha(255);
+        }
+        float mid = (n - 1) / 2f, gap = Math.min(360f, 1420f / (n - 1)), lean = Math.min(7f, 42f / n);
+        float pick = ease(Math.min(1f, (now - fanPickAt) / 180f));
+        if (pick < 1f) moving = true;
+        for (int o = 0; o < n; o++) {
+            int i = o == n - 1 ? fanPick : o < fanPick ? o : o + 1;      // the picked one last: it stands in front
+            float e = fanShut ? ease(k) : ease(Math.max(0f, Math.min(1f, (now - fanT - i * 45f) / 420f)));
+            if (e < 1f) moving = true;
+            float q = i == fanPick ? pick : i == fanWas ? 1f - pick : 0f;
+            float tx = 960f + (i - mid) * gap, ty = 470f + (i - mid) * (i - mid) * Math.min(14f, 90f / n);
+            float x = fanX + (tx - fanX) * e, y = fanY + (ty - fanY) * e - 30f * q * e;
+            float half = (COV_TILE + (310f - COV_TILE) * e) * (1f + 0.09f * q * e) / 2f;
+            String[] m = member(psxAt, i);
+            g.save();
+            g.rotate((i - mid) * lean * e * (1f - q), x, y);
+            fanBox.set(x - half, y - half, x + half, y + half);
+            caseShadow(g, fanBox);
+            android.graphics.Bitmap pic = casePic(i, n, m);
+            if (pic != null) g.drawBitmap(pic, null, fanBox, coverP);
+            else caseFace(g, fanBox, m, Covers.get(m[1], this));
+            if (i != fanPick) { fill.setColor(0xFF060A16); fill.setAlpha(Math.round(56f * e)); g.drawRect(fanBox, fill); fill.setAlpha(255); }
+            else if (e >= 1f && !fanShut) { tipX = tipY = 0f; shiny(g, fanBox, 8f, 40f); ring = true; }      // the ring's colours run, as on the shelf's card in hand
+            if (Fetch.isShard(m[1])) shardMark(g, fanBox, m[1]);
+            g.restore();
+        }
+        // The words for the fan, sharp, above the blurred ones.
+        String[] m = member(psxAt, fanPick);
+        int a = Math.round(255f * k);
+        text.setTextAlign(Paint.Align.CENTER); note.setTextAlign(Paint.Align.CENTER);
+        note.setTextSize(28f); note.setColor(CONS_INK); note.setAlpha(a);
+        g.drawText(slotList[psxAt][0] + "      " + (fanPick + 1) + " of " + n, 960f, 170f, note);
+        text.setTextSize(44f); text.setColor(CONS_INK); text.setAlpha(a);
+        g.drawText(m[0] + disc(m), 960f, 800f, text);
+        note.setTextSize(26f);
+        g.drawText(consLine.length() > 0 ? consLine : Fetch.isShard(m[1]) ? shardLine(m[1]).replace("Back: out", "Back: the shelf") : "OK: play     Back: the shelf", 960f, 846f, note);
+        text.setAlpha(255); note.setAlpha(255);
+        text.setTextAlign(Paint.Align.LEFT); note.setTextAlign(Paint.Align.LEFT);
+        if (moving) invalidate();
+        else if (ring && now - Math.max(fanT, fanPickAt) < FAN_RING_MS) soon();      // the ring runs at 24 a second for a while after a press, then stands: at rest, no drawings
     }
 
     /*
@@ -7343,6 +8024,7 @@ final class GridView extends View {
             g.save();
             if (lit) { tipCard(g, cx, cy); g.scale(1.07f, 1.07f, cx, cy); } else tipX = tipY = 0f;
             box.set(cx - w / 2f, cy - h / 2f, cx + w / 2f, cy + h / 2f);
+            if (covStack != null) { if (covStack[i].length > 1) caseBacks(g, box, covStack[i].length); caseShadow(g, box); }
             if (b != null) {
                 int side = Math.min(b.getWidth(), b.getHeight());
                 coverSrc.set((b.getWidth() - side) / 2, (b.getHeight() - side) / 2,
@@ -7362,18 +8044,32 @@ final class GridView extends View {
                 }
                 note.setTextAlign(Paint.Align.LEFT);
             }
+            if (covStack != null) jewel(g, box);
             if (lit) { gloss(g, box, 10f); shiny(g, box, 14f, 40f); }
             else { fill.setColor(0xFF060A16); fill.setAlpha(64); g.drawRoundRect(box, 10f, 10f, fill); fill.setAlpha(255); }      // the others stand back a little
-            if (Fetch.isShard(games[i][1])) shardMark(g, box, games[i][1]);
+            String mk = covStack == null ? games[i][1] : slotMark(i);
+            if (mk != null && Fetch.isShard(mk)) shardMark(g, box, mk);
             g.restore();
         }
         g.restore();
+        if (covStack != null) {      // a genre's name is a tab on the top corner of its first case (22 Dec 2026: in the gutter it read as the case above's)
+            note.setTextSize(26f);
+            for (int i = r0 * COV_COLS; i < last && i < slotKind.length; i++) {
+                if (i > 0 && slotKind[i] == slotKind[i - 1]) continue;
+                float lx = COV_LEFT + i % COV_COLS * COV_STEP, ty = COV_TOP + (i / COV_COLS - row) * COV_STEP;
+                if (ty < 62f || ty > 930f) continue;
+                String kind = Series.KINDS[slotKind[i]];
+                fill.setColor(0xFF060A16); fill.setAlpha(224);
+                g.drawRoundRect(lx - 8f, ty - 16f, lx + note.measureText(kind) + 20f, ty + 24f, 8f, 8f, fill); fill.setAlpha(255);
+                note.setColor(CONS_INK); g.drawText(kind, lx + 6f, ty + 13f, note);
+            }
+        }
         text.setTextSize(40f); text.setColor(CONS_INK);
         g.drawText(games[at][0], 96f, 992f, text);
         note.setTextSize(26f); note.setColor(CONS_INK);
         g.drawText(consLine.length() > 0 ? consLine : "OK: play     Back: out", 96f, 1036f, note);
         note.setTextAlign(Paint.Align.RIGHT);
-        g.drawText(at + 1 + " of " + games.length, 1824f, 1036f, note);
+        g.drawText((covStack != null && at < slotKind.length ? Series.KINDS[slotKind[at]] + "      " : "") + (at + 1) + " of " + games.length, 1824f, 1036f, note);
         note.setTextAlign(Paint.Align.LEFT);
     }
     private final Paint coverP = new Paint(Paint.FILTER_BITMAP_FLAG | Paint.ANTI_ALIAS_FLAG);

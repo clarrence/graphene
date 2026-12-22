@@ -1,0 +1,40 @@
+{
+ "valid": true,
+ "name": "10-stargazing-hand-flying",
+ "port": 5602,
+ "shots": [
+  {
+   "shot": "01-orbit.png",
+   "focus": "tv.graphene/tv.graphene.MainActivity"
+  },
+  {
+   "shot": "02-free.png",
+   "focus": "tv.graphene/tv.graphene.MainActivity"
+  },
+  {
+   "shot": "03-fast-strip.png",
+   "focus": "tv.graphene/tv.graphene.MainActivity"
+  },
+  {
+   "shot": "04-strip-gone.png",
+   "focus": "tv.graphene/tv.graphene.MainActivity"
+  },
+  {
+   "shot": "05-caught.png",
+   "focus": "tv.graphene/tv.graphene.MainActivity"
+  },
+  {
+   "shot": "06-later.png",
+   "focus": "tv.graphene/tv.graphene.MainActivity"
+  }
+ ],
+ "frames": {
+  "Total frames rendered": "768",
+  "50th percentile": "250ms",
+  "90th percentile": "300ms",
+  "99th percentile": "400ms"
+ },
+ "draws_in_last_10s": 92,
+ "crashes": 0,
+ "crash_head": []
+}

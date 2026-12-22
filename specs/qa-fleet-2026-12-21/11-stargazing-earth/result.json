@@ -1,0 +1,32 @@
+{
+ "valid": true,
+ "name": "11-stargazing-earth",
+ "port": 5604,
+ "shots": [
+  {
+   "shot": "01-earth.png",
+   "focus": "tv.graphene/tv.graphene.MainActivity"
+  },
+  {
+   "shot": "02-earth-later.png",
+   "focus": "tv.graphene/tv.graphene.MainActivity"
+  },
+  {
+   "shot": "03-stars-again.png",
+   "focus": "tv.graphene/tv.graphene.MainActivity"
+  },
+  {
+   "shot": "04-after-back.png",
+   "focus": "tv.graphene/tv.graphene.MainActivity"
+  }
+ ],
+ "frames": {
+  "Total frames rendered": "585",
+  "50th percentile": "150ms",
+  "90th percentile": "300ms",
+  "99th percentile": "450ms"
+ },
+ "draws_in_last_10s": 113,
+ "crashes": 0,
+ "crash_head": []
+}

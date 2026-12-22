@@ -1,0 +1,386 @@
+./Adidas
+./Adidas/ADIDAS-022 - Working Products-Led
+./Adidas/ADIDAS-022 - Working Products-Led/AEP
+./Adidas/ADIDAS-022 - Working Products-Led/AI
+./Adidas/ADIDAS-022 - Working Products-Led/FOOTAGE
+./Adidas/ADIDAS-022 - Working Products-Led/MUSIC
+./Adidas/ADIDAS-022 - Working Products-Led/RENDERS
+./Adidas/ADIDAS-022 - Working Products-Led/SFX
+./Adidas/ADIDAS-022 - Working Products-Led/STILLS
+./Adidas/ADIDAS-022 - Working Products-Led/VO
+./Adidas/ADIDAS-023 - Global Sales
+./Adidas/ADIDASAG-010 - Health and Safety
+./Adidas/ADIDASAG-010 - Health and Safety/AEP
+./Adidas/ADIDASAG-010 - Health and Safety/AI
+./Adidas/ADIDASAG-010 - Health and Safety/CC
+./Adidas/ADIDASAG-010 - Health and Safety/FOOTAGE
+./Adidas/ADIDASAG-010 - Health and Safety/MUSIC
+./Adidas/ADIDASAG-010 - Health and Safety/PREMIERE PRO
+./Adidas/ADIDASAG-010 - Health and Safety/RENDERS
+./Adidas/ADIDASAG-010 - Health and Safety/SFX
+./Adidas/ADIDASAG-010 - Health and Safety/STILLS
+./Adidas/ADIDASAG-010 - Health and Safety/VO
+./Adidas/ADIDASAG-010 - Health and Safety/_FONTS
+./Arriva
+./Arriva/ARRIVA-015 - Information Security
+./Arriva/ARRIVA-015 - Information Security/(Footage)
+./Arup
+./Arup/ARUP-001 - Data Protection and Cybersecurity
+./Arup/ARUP-001 - Data Protection and Cybersecurity/AEP
+./Arup/ARUP-001 - Data Protection and Cybersecurity/AI
+./Arup/ARUP-001 - Data Protection and Cybersecurity/CC
+./Arup/ARUP-001 - Data Protection and Cybersecurity/FOOTAGE
+./Arup/ARUP-001 - Data Protection and Cybersecurity/MUSIC
+./Arup/ARUP-001 - Data Protection and Cybersecurity/PREMIERE PRO
+./Arup/ARUP-001 - Data Protection and Cybersecurity/RENDERS
+./Arup/ARUP-001 - Data Protection and Cybersecurity/SFX
+./Arup/ARUP-001 - Data Protection and Cybersecurity/STILLS
+./Arup/ARUP-001 - Data Protection and Cybersecurity/VO
+./AstraZeneca
+./AstraZeneca/ASTRA-039 - Digital Health R&D Supply Chain
+./AstraZeneca/ASTRA-039 - Digital Health R&D Supply Chain/(Footage)
+./AstraZeneca/ASTRA-055 - DI&G
+./AstraZeneca/ASTRA-055 - DI&G/(Footage)
+./AstraZeneca/ASTRA-055 - DI&G/AEP
+./AstraZeneca/ASTRA-055 - DI&G/AI
+./AstraZeneca/ASTRA-055 - DI&G/FOOTAGE
+./AstraZeneca/ASTRA-055 - DI&G/MUSIC
+./AstraZeneca/ASTRA-055 - DI&G/RENDERS
+./AstraZeneca/ASTRA-055 - DI&G/SFX
+./AstraZeneca/ASTRA-055 - DI&G/STILLS
+./AstraZeneca/ASTRA-055 - DI&G/VO
+./AstraZeneca/ASTRA-057 - DI and G Phase 4
+./AstraZeneca/ASTRA-057 - DI and G Phase 4/AEP
+./AstraZeneca/ASTRA-057 - DI and G Phase 4/AI
+./AstraZeneca/ASTRA-057 - DI and G Phase 4/CC
+./AstraZeneca/ASTRA-057 - DI and G Phase 4/FOOTAGE
+./AstraZeneca/ASTRA-057 - DI and G Phase 4/MUSIC
+./AstraZeneca/ASTRA-057 - DI and G Phase 4/PREMIERE PRO
+./AstraZeneca/ASTRA-057 - DI and G Phase 4/RENDERS
+./AstraZeneca/ASTRA-057 - DI and G Phase 4/SFX
+./AstraZeneca/ASTRA-057 - DI and G Phase 4/STILLS
+./AstraZeneca/ASTRA-057 - DI and G Phase 4/VO
+./AstraZeneca/ASTRA-062 - Business-Continuity
+./AstraZeneca/ASTRA-062 - Business-Continuity/AEP
+./AstraZeneca/ASTRA-062 - Business-Continuity/AI
+./AstraZeneca/ASTRA-062 - Business-Continuity/CC
+./AstraZeneca/ASTRA-062 - Business-Continuity/FOOTAGE
+./AstraZeneca/ASTRA-062 - Business-Continuity/LOGO
+./AstraZeneca/ASTRA-062 - Business-Continuity/MUSIC
+./AstraZeneca/ASTRA-062 - Business-Continuity/OUTPUTS
+./AstraZeneca/ASTRA-062 - Business-Continuity/PREMIERE PRO
+./AstraZeneca/ASTRA-062 - Business-Continuity/RENDERS
+./AstraZeneca/ASTRA-062 - Business-Continuity/SFX
+./AstraZeneca/ASTRA-062 - Business-Continuity/STILLS
+./AstraZeneca/ASTRA-062 - Business-Continuity/VO
+./AstraZeneca/ASTRA-062 - Business-Continuity/_FONTS
+./AstraZeneca/AstraZeneca - D&IG Phase 2
+./AstraZeneca/AstraZeneca - D&IG Phase 2/AstraZeneca - D&IG Phase 2 - 2020.10.13_Kris
+./AstraZeneca/PROJ-000111-ASTRA-DI&G-PHASE-5
+./AstraZeneca/PROJ-000111-ASTRA-DI&G-PHASE-5/AEP
+./AstraZeneca/PROJ-000111-ASTRA-DI&G-PHASE-5/AI
+./AstraZeneca/PROJ-000111-ASTRA-DI&G-PHASE-5/CC
+./AstraZeneca/PROJ-000111-ASTRA-DI&G-PHASE-5/FOOTAGE
+./AstraZeneca/PROJ-000111-ASTRA-DI&G-PHASE-5/MUSIC
+./AstraZeneca/PROJ-000111-ASTRA-DI&G-PHASE-5/PREMIERE PRO
+./AstraZeneca/PROJ-000111-ASTRA-DI&G-PHASE-5/RENDERS
+./AstraZeneca/PROJ-000111-ASTRA-DI&G-PHASE-5/SFX
+./AstraZeneca/PROJ-000111-ASTRA-DI&G-PHASE-5/STILLS
+./AstraZeneca/PROJ-000111-ASTRA-DI&G-PHASE-5/Subtitles
+./AstraZeneca/PROJ-000111-ASTRA-DI&G-PHASE-5/VO
+./Brambles
+./Brambles/BRAMBLE-024 - Colt_CMA Screencaptures
+./Brambles/BRAMBLE-024 - Colt_CMA Screencaptures/AEP
+./Brambles/BRAMBLE-024 - Colt_CMA Screencaptures/AI
+./Brambles/BRAMBLE-024 - Colt_CMA Screencaptures/CC
+./Brambles/BRAMBLE-024 - Colt_CMA Screencaptures/FOOTAGE
+./Brambles/BRAMBLE-024 - Colt_CMA Screencaptures/MUSIC
+./Brambles/BRAMBLE-024 - Colt_CMA Screencaptures/PREMIERE PRO
+./Brambles/BRAMBLE-024 - Colt_CMA Screencaptures/RENDERS
+./Brambles/BRAMBLE-024 - Colt_CMA Screencaptures/SFX
+./Brambles/BRAMBLE-024 - Colt_CMA Screencaptures/VO
+./Dyson
+./Dyson/DYSON-044 - Health and Safety
+./Dyson/DYSON-044 - Health and Safety/AEP
+./Dyson/DYSON-044 - Health and Safety/AI
+./Dyson/DYSON-044 - Health and Safety/FOOTAGE
+./Dyson/DYSON-044 - Health and Safety/MUSIC
+./Dyson/DYSON-044 - Health and Safety/PP
+./Dyson/DYSON-044 - Health and Safety/RENDERS
+./Dyson/DYSON-044 - Health and Safety/SFX
+./Dyson/DYSON-044 - Health and Safety/STILLS
+./Dyson/DYSON-044 - Health and Safety/VO
+./EY
+./EY/EYGS-001-EY Virtual Platform
+./EY/EYGS-001-EY Virtual Platform/AEP
+./EY/EYGS-001-EY Virtual Platform/AI
+./EY/EYGS-001-EY Virtual Platform/CC
+./EY/EYGS-001-EY Virtual Platform/FOOTAGE
+./EY/EYGS-001-EY Virtual Platform/MUSIC
+./EY/EYGS-001-EY Virtual Platform/RENDERS
+./EY/EYGS-001-EY Virtual Platform/SFX
+./EY/EYGS-001-EY Virtual Platform/STILLS
+./EY/EYGS-001-EY Virtual Platform/VO
+./EY/EYGS-001-EY Virtual Platform/_FONT & PLUGINS
+./Glencore
+./Glencore/GLENCORE-001 - ABC
+./Glencore/GLENCORE-001 - ABC/AEP
+./Glencore/GLENCORE-001 - ABC/AI
+./Glencore/GLENCORE-001 - ABC/CC
+./Glencore/GLENCORE-001 - ABC/FOOTAGE
+./Glencore/GLENCORE-001 - ABC/MUSIC
+./Glencore/GLENCORE-001 - ABC/RENDERS
+./Glencore/GLENCORE-001 - ABC/SFX
+./Glencore/GLENCORE-001 - ABC/STILLS
+./Glencore/GLENCORE-001 - ABC/VO
+./Google
+./Google/GOOGLE-000163-GUP Onboarding Experience
+./Google/GOOGLE-000163-GUP Onboarding Experience/(Footage)
+./Google/GOOGLE-000163-GUP Onboarding Experience/Adobe After Effects Auto-Save
+./Google/GOOGLE-PROJ-000208 - Allyship Program
+./Google/GOOGLE-PROJ-000208 - Allyship Program/(Footage)
+./Google/GOOGLE-PROJ-000208 - Allyship Program/Extras
+./Google/Google_Mission and Values_2020.11.17_Laurie
+./Google/Google_Mission and Values_2020.11.17_Laurie/(Footage)
+./Google/Google_Noogler Microjoys_2020.11.25_Kris
+./Google/Google_Noogler Microjoys_2020.11.25_Kris/(Footage)
+./Google/Google_Noogler Templates_2020.09.29_Paddy
+./Google/Google_Noogler Templates_2020.09.29_Paddy/(Footage)
+./Google/Google_Noogler Templates_2020.09.29_Paddy/Adobe After Effects Auto-Save
+./Google/Google_Noogler User Trust Microjoys_2020.10.29_Jenny
+./Google/Google_Noogler User Trust Microjoys_2020.10.29_Jenny/(Footage)
+./Google/Google_Noogler User Trust Microjoys_2020.10.29_Jenny/Adobe After Effects Auto-Save
+./Google/Google_Noogler User Trust Microjoys_2020.10.29_Jenny/Google - Noogler User Trust - Microjoys.aep Logs
+./Google/Google_Noogler User Trust Microjoys_2020.10.29_Jenny/renders
+./Google/Google_Noogler User Trust Microjoys_Team Project_2021.03.02_Paddy
+./Google/Google_Noogler User Trust Microjoys_Team Project_2021.03.02_Paddy/(Footage)
+./Google/Google_Our Business_2020.10.29_Laurie
+./Google/Google_Our Business_2020.10.29_Laurie/(Footage)
+./Google/Google_User Trust_2020.11.17_Laurie
+./Google/Google_User Trust_2020.11.17_Laurie/(Footage)
+./HCL
+./HCL/PROJ-000257 - HCL Technologies UK Limited
+./HCL/PROJ-000257 - HCL Technologies UK Limited/AEP
+./HCL/PROJ-000257 - HCL Technologies UK Limited/AI
+./HCL/PROJ-000257 - HCL Technologies UK Limited/CC
+./HCL/PROJ-000257 - HCL Technologies UK Limited/FOOTAGE
+./HCL/PROJ-000257 - HCL Technologies UK Limited/MUSIC
+./HCL/PROJ-000257 - HCL Technologies UK Limited/PREMIERE PRO
+./HCL/PROJ-000257 - HCL Technologies UK Limited/RENDERS
+./HCL/PROJ-000257 - HCL Technologies UK Limited/SFX
+./HCL/PROJ-000257 - HCL Technologies UK Limited/STILLS
+./HCL/PROJ-000257 - HCL Technologies UK Limited/Subtitles
+./HCL/PROJ-000257 - HCL Technologies UK Limited/VO
+./HCL/PROJ-000257 - HCL Technologies UK Limited/_FONTS
+./IKEA
+./IKEA/IKEA-009-50% SU and Planning Supply of IKEA Products
+./IKEA/IKEA-009-50% SU and Planning Supply of IKEA Products/AEP
+./IKEA/IKEA-009-50% SU and Planning Supply of IKEA Products/AI
+./IKEA/IKEA-009-50% SU and Planning Supply of IKEA Products/CC
+./IKEA/IKEA-009-50% SU and Planning Supply of IKEA Products/FOOTAGE
+./IKEA/IKEA-009-50% SU and Planning Supply of IKEA Products/MUSIC
+./IKEA/IKEA-009-50% SU and Planning Supply of IKEA Products/PREMIERE PRO
+./IKEA/IKEA-009-50% SU and Planning Supply of IKEA Products/RENDERS
+./IKEA/IKEA-009-50% SU and Planning Supply of IKEA Products/SFX
+./IKEA/IKEA-009-50% SU and Planning Supply of IKEA Products/STILLS
+./IKEA/IKEA-009-50% SU and Planning Supply of IKEA Products/VO
+./IKEA/Planning
+./IKEA/Planning/VIDEO AND ANIMATION
+./KIA
+./Meta
+./Meta/META - Power Industrial Trucks
+./Meta/META - Power Industrial Trucks/AEP
+./Meta/META - Power Industrial Trucks/AI
+./Meta/META - Power Industrial Trucks/CC
+./Meta/META - Power Industrial Trucks/FOOTAGE
+./Meta/META - Power Industrial Trucks/MUSIC
+./Meta/META - Power Industrial Trucks/PREMIERE PRO
+./Meta/META - Power Industrial Trucks/RENDERS
+./Meta/META - Power Industrial Trucks/SFX
+./Meta/META - Power Industrial Trucks/STILLS
+./Meta/META - Power Industrial Trucks/VO
+./Meta/META - Power Industrial Trucks/_FONTS
+./Meta/PROJ-000185 - Meta - Hacktober - 2022
+./Meta/PROJ-000185 - Meta - Hacktober - 2022/AEP
+./Meta/PROJ-000185 - Meta - Hacktober - 2022/AI
+./Meta/PROJ-000185 - Meta - Hacktober - 2022/CC
+./Meta/PROJ-000185 - Meta - Hacktober - 2022/FOOTAGE
+./Meta/PROJ-000185 - Meta - Hacktober - 2022/MUSIC
+./Meta/PROJ-000185 - Meta - Hacktober - 2022/PREMIERE PRO
+./Meta/PROJ-000185 - Meta - Hacktober - 2022/RENDERS
+./Meta/PROJ-000185 - Meta - Hacktober - 2022/SFX
+./Meta/PROJ-000185 - Meta - Hacktober - 2022/STILLS
+./Meta/PROJ-000185 - Meta - Hacktober - 2022/VO
+./Meta/PROJ-000185 - Meta - Hacktober - 2022/_FONTS
+./NCSC
+./NCSC/NCSC-001-Cyber Sprinter Game
+./NCSC/NCSC-001-Cyber Sprinter Game/(Footage)
+./NCSC/NCSC-001-Cyber Sprinter Game/Adobe After Effects Auto-Save
+./NCSC/NCSC-001-Cyber Sprinter Game/renders
+./Paypal
+./Paypal/PAYPAL-001 - SPX Updates
+./Paypal/PAYPAL-001 - SPX Updates/1. PP
+./Paypal/PAYPAL-001 - SPX Updates/2. AE
+./Paypal/PAYPAL-001 - SPX Updates/3. AI
+./Paypal/PAYPAL-001 - SPX Updates/4. SFX:Music
+./Paypal/PAYPAL-001 - SPX Updates/Renders
+./Paypal/PAYPAL-001 - SPX Updates/Video Files
+./Paypal/PAYPAL-002 - Buy Now Pay Later
+./Paypal/PAYPAL-002 - Buy Now Pay Later/AE
+./Paypal/PAYPAL-002 - Buy Now Pay Later/PAYPAL-002 - Buy Now Pay Later
+./Paypal/PAYPAL-002 - Buy Now Pay Later/PP
+./Paypal/PAYPAL-003 - SPX-Updates
+./Paypal/PAYPAL-003 - SPX-Updates/PAYPAL-003-SPX Updates
+./Paypal/PAYPAL-004 - Sales Enablement
+./Paypal/PAYPAL-004 - Sales Enablement/AEP
+./Paypal/PAYPAL-004 - Sales Enablement/AI
+./Paypal/PAYPAL-004 - Sales Enablement/CC
+./Paypal/PAYPAL-004 - Sales Enablement/FOOTAGE
+./Paypal/PAYPAL-004 - Sales Enablement/MUSIC
+./Paypal/PAYPAL-004 - Sales Enablement/RENDERS
+./Paypal/PAYPAL-004 - Sales Enablement/SFX
+./Paypal/PAYPAL-004 - Sales Enablement/STILLS
+./Paypal/PAYPAL-004 - Sales Enablement/VO
+./Roche
+./Roche/PROJ-000288 - Roche - Launch Video
+./Roche/PROJ-000288 - Roche - Launch Video/AEP
+./Roche/PROJ-000288 - Roche - Launch Video/AI
+./Roche/PROJ-000288 - Roche - Launch Video/CC
+./Roche/PROJ-000288 - Roche - Launch Video/FOOTAGE
+./Roche/PROJ-000288 - Roche - Launch Video/MUSIC
+./Roche/PROJ-000288 - Roche - Launch Video/PREMIERE PRO
+./Roche/PROJ-000288 - Roche - Launch Video/RENDERS
+./Roche/PROJ-000288 - Roche - Launch Video/SFX
+./Roche/PROJ-000288 - Roche - Launch Video/STILLS
+./Roche/PROJ-000288 - Roche - Launch Video/VO
+./Roche/ROCHE-019-Negotiation Center of Excellence 1,2&3
+./Roche/ROCHE-019-Negotiation Center of Excellence 1,2&3/(Footage)
+./Roche/ROCHE-023-How to Procurement
+./Roche/ROCHE-023-How to Procurement/(Footage)
+./Roche/ROCHE-024-Preparing for a virtual interview
+./Roche/ROCHE-024-Preparing for a virtual interview/(Footage)
+./Roche/ROCHE-026 - Risk, Contracts & Compliance
+./Roche/ROCHE-026 - Risk, Contracts & Compliance/AEP
+./Roche/ROCHE-026 - Risk, Contracts & Compliance/AI
+./Roche/ROCHE-026 - Risk, Contracts & Compliance/CC
+./Roche/ROCHE-026 - Risk, Contracts & Compliance/FOOTAGE
+./Roche/ROCHE-026 - Risk, Contracts & Compliance/MUSIC
+./Roche/ROCHE-026 - Risk, Contracts & Compliance/PREMIERE PRO
+./Roche/ROCHE-026 - Risk, Contracts & Compliance/RENDERS
+./Roche/ROCHE-026 - Risk, Contracts & Compliance/SFX
+./Roche/ROCHE-026 - Risk, Contracts & Compliance/STILLS
+./Roche/ROCHE-026 - Risk, Contracts & Compliance/VO
+./Roche/ROCHE-PROJ-000056 - Category Strategies
+./Roche/ROCHE-PROJ-000056 - Category Strategies/AEP
+./Roche/ROCHE-PROJ-000056 - Category Strategies/AI
+./Roche/ROCHE-PROJ-000056 - Category Strategies/CC
+./Roche/ROCHE-PROJ-000056 - Category Strategies/FOOTAGE
+./Roche/ROCHE-PROJ-000056 - Category Strategies/MUSIC
+./Roche/ROCHE-PROJ-000056 - Category Strategies/PREMIERE PRO
+./Roche/ROCHE-PROJ-000056 - Category Strategies/RENDERS
+./Roche/ROCHE-PROJ-000056 - Category Strategies/SFX
+./Roche/ROCHE-PROJ-000056 - Category Strategies/STILLS
+./Roche/ROCHE-PROJ-000056 - Category Strategies/VO
+./Sandj
+./Sandj/SANDJ-001 - QMS
+./Sandj/SANDJ-001 - QMS/AEP
+./Sandj/SANDJ-001 - QMS/AI
+./Sandj/SANDJ-001 - QMS/FOOTAGE
+./Sandj/SANDJ-001 - QMS/MUSIC
+./Sandj/SANDJ-001 - QMS/RENDERS
+./Sandj/SANDJ-001 - QMS/SFX
+./Sandj/SANDJ-001 - QMS/STILLS
+./Sandj/SANDJ-001 - QMS/STORYBOARD
+./Sandj/SANDJ-001 - QMS/VO
+./Sponge
+./Sponge/Sponge - Google Onboarding Showreel
+./Sponge/Sponge - Google Onboarding Showreel/AEP
+./Sponge/Sponge - Google Onboarding Showreel/AI
+./Sponge/Sponge - Google Onboarding Showreel/CC
+./Sponge/Sponge - Google Onboarding Showreel/CC Libraries Downloads
+./Sponge/Sponge - Google Onboarding Showreel/FOOTAGE
+./Sponge/Sponge - Google Onboarding Showreel/MUSIC
+./Sponge/Sponge - Google Onboarding Showreel/Motion Graphics Template Media
+./Sponge/Sponge - Google Onboarding Showreel/PREMIERE PRO
+./Sponge/Sponge - Google Onboarding Showreel/RENDERS
+./Sponge/Sponge - Google Onboarding Showreel/SFX
+./Sponge/Sponge - Google Onboarding Showreel/STILLS
+./Sponge/Sponge - Google Onboarding Showreel/VO
+./Takeda
+./Takeda/TAK-001 - Conflict of Interest
+./Takeda/TAK-001 - Conflict of Interest/AEP
+./Takeda/TAK-001 - Conflict of Interest/AI
+./Takeda/TAK-001 - Conflict of Interest/FOOTAGE
+./Takeda/TAK-001 - Conflict of Interest/MUSIC
+./Takeda/TAK-001 - Conflict of Interest/RENDERS
+./Takeda/TAK-001 - Conflict of Interest/SFX
+./Takeda/TAK-001 - Conflict of Interest/STILLS
+./Takeda/TAK-001 - Conflict of Interest/VO
+./Takeda/TAK-002 - Salesforce E&C
+./Takeda/TAK-002 - Salesforce E&C/AEP
+./Takeda/TAK-002 - Salesforce E&C/AI
+./Takeda/TAK-002 - Salesforce E&C/CC
+./Takeda/TAK-002 - Salesforce E&C/FOOTAGE
+./Takeda/TAK-002 - Salesforce E&C/MUSIC
+./Takeda/TAK-002 - Salesforce E&C/PREMIERE PRO
+./Takeda/TAK-002 - Salesforce E&C/RENDERS
+./Takeda/TAK-002 - Salesforce E&C/SFX
+./Takeda/TAK-002 - Salesforce E&C/STILLS
+./Takeda/TAK-002 - Salesforce E&C/VO
+./Takeda/TAK-004 - TPRM
+./Takeda/TAK-004 - TPRM/AEP
+./Takeda/TAK-004 - TPRM/AI
+./Takeda/TAK-004 - TPRM/FOOTAGE
+./Takeda/TAK-004 - TPRM/MUSIC
+./Takeda/TAK-004 - TPRM/RENDERS
+./Takeda/TAK-004 - TPRM/SFX
+./Takeda/TAK-004 - TPRM/STILLS
+./Takeda/TAK-004 - TPRM/VO
+./Takeda/TAK-005 - Code of Conduct
+./Takeda/TAK-005 - Code of Conduct/AEP
+./Takeda/TAK-005 - Code of Conduct/AI
+./Takeda/TAK-005 - Code of Conduct/FOOTAGE
+./Takeda/TAK-005 - Code of Conduct/MUSIC
+./Takeda/TAK-005 - Code of Conduct/RENDERS
+./Takeda/TAK-005 - Code of Conduct/SFX
+./Takeda/TAK-005 - Code of Conduct/STILLS
+./Takeda/TAK-005 - Code of Conduct/VO
+./Takeda/TAK-008 -Social Media Policy
+./Takeda/TAK-008 -Social Media Policy/AEP
+./Takeda/TAK-008 -Social Media Policy/AI
+./Takeda/TAK-008 -Social Media Policy/CC
+./Takeda/TAK-008 -Social Media Policy/FOOTAGE
+./Takeda/TAK-008 -Social Media Policy/MUSIC
+./Takeda/TAK-008 -Social Media Policy/PREMIERE PRO
+./Takeda/TAK-008 -Social Media Policy/RENDERS
+./Takeda/TAK-008 -Social Media Policy/SFX
+./Takeda/TAK-008 -Social Media Policy/STILLS
+./Takeda/TAK-008 -Social Media Policy/VO
+./Tesco
+./Tesco/PROJ-000060 - Tesco - Little Learning Leaps 2022
+./Tesco/PROJ-000060 - Tesco - Little Learning Leaps 2022/AEP
+./Tesco/PROJ-000060 - Tesco - Little Learning Leaps 2022/AI
+./Tesco/PROJ-000060 - Tesco - Little Learning Leaps 2022/CC
+./Tesco/PROJ-000060 - Tesco - Little Learning Leaps 2022/FOOTAGE
+./Tesco/PROJ-000060 - Tesco - Little Learning Leaps 2022/MUSIC
+./Tesco/PROJ-000060 - Tesco - Little Learning Leaps 2022/PREMIERE PRO
+./Tesco/PROJ-000060 - Tesco - Little Learning Leaps 2022/RENDERS
+./Tesco/PROJ-000060 - Tesco - Little Learning Leaps 2022/SFX
+./Tesco/PROJ-000060 - Tesco - Little Learning Leaps 2022/STILLS
+./Tesco/PROJ-000060 - Tesco - Little Learning Leaps 2022/VO
+./Tetra Pak
+./Tetra Pak/Tetra Pak_Supplier Management_2020.09.04_Laurie
+./Tetra Pak/Tetra Pak_Supplier Management_2020.09.04_Laurie/(Footage)
+./VW
+./VW/PROJ-000269 - Volkswagen - INFOSEC - 22
+./VW/PROJ-000269 - Volkswagen - INFOSEC - 22/AEP
+./VW/PROJ-000269 - Volkswagen - INFOSEC - 22/AI
+./VW/PROJ-000269 - Volkswagen - INFOSEC - 22/CC
+./VW/PROJ-000269 - Volkswagen - INFOSEC - 22/FOOTAGE
+./VW/PROJ-000269 - Volkswagen - INFOSEC - 22/MUSIC
+./VW/PROJ-000269 - Volkswagen - INFOSEC - 22/PREMIERE PRO
+./VW/PROJ-000269 - Volkswagen - INFOSEC - 22/RENDERS
+./VW/PROJ-000269 - Volkswagen - INFOSEC - 22/SFX
+./VW/PROJ-000269 - Volkswagen - INFOSEC - 22/STILLS
+./VW/PROJ-000269 - Volkswagen - INFOSEC - 22/VO
+./VW/PROJ-000269 - Volkswagen - INFOSEC - 22/_FONTS

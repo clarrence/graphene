@@ -1,0 +1,396 @@
+{
+  "manifestVersion": 3,
+  "name": "couch-liber8",
+  "namespace": "CouchLiber8",
+  "files": [
+    "accessibility.md",
+    "assets-to-make.md",
+    "assets/RetroIcons/README.md",
+    "brand.md",
+    "build-flags.md",
+    "components/AppAmbient/README.md",
+    "components/Cast/README.md",
+    "components/FailureStates/README.md",
+    "components/FocusBloom/README.md",
+    "components/GameModeKids/README.md",
+    "components/HomeSurface/README.md",
+    "components/IconSwitcher/README.md",
+    "components/InputDevices/README.md",
+    "components/KidsMode/README.md",
+    "components/LiveStamp/README.md",
+    "components/NightPost/README.md",
+    "components/RetroLauncher/README.md",
+    "components/SkyPath/README.md",
+    "components/SoundPalette/README.md",
+    "components/VoiceOrb/README.md",
+    "components/bundle.js",
+    "fonts/AtkinsonHyperlegibleMono-Regular.woff2",
+    "fonts/AtkinsonHyperlegibleNext-Bold.woff2",
+    "fonts/AtkinsonHyperlegibleNext-Regular.woff2",
+    "fonts/Micro5-Regular.woff2",
+    "fonts/PixelifySans-Bold.woff2",
+    "fonts/PixelifySans-Regular.woff2",
+    "game-modes.md",
+    "input.md",
+    "licences/OFL-AtkinsonHyperlegibleMono.txt",
+    "licences/OFL-AtkinsonHyperlegibleNext.txt",
+    "licences/OFL-Micro5.txt",
+    "licences/OFL-PixelifySans.txt",
+    "long-passages.md",
+    "motion-language.md",
+    "motion.md",
+    "retro-type.md",
+    "rive.md",
+    "shine.md",
+    "sky.md",
+    "sound.md",
+    "states.md",
+    "surfaces.md",
+    "tokens.css"
+  ],
+  "libraries": [],
+  "components": [
+    {
+      "name": "AppAmbient",
+      "group": "The field",
+      "summary": "AppAmbient makes HOME's background answer the focused app: the land, four flat shapes on the horizon, rearranges to that app's recipe and takes its two tones."
+    },
+    {
+      "name": "Cast",
+      "group": "Brand",
+      "summary": "The cast is liber8's identity: circle, square, triangle and leaf, each with two pill eyes on a ground ellipse."
+    },
+    {
+      "name": "FailureStates",
+      "group": "Honesty",
+      "summary": "Failure states say what failed, what still works, and offer one action."
+    },
+    {
+      "name": "FocusBloom",
+      "group": "Motion and sound",
+      "summary": "FocusBloom is the focus behaviour: a ring that slides and a tile that grows."
+    },
+    {
+      "name": "GameModeKids",
+      "group": "The surfaces",
+      "summary": "Game Mode: Kids is the children's game shelf: pick a buddy, three cartridges, and play time that is drawn and said."
+    },
+    {
+      "name": "HomeSurface",
+      "group": "The surfaces",
+      "summary": "HOME is one surface in two themes, Day and Night: the Night Post as wallpaper with five honest tiles and the orb docked top right."
+    },
+    {
+      "name": "IconSwitcher",
+      "group": "The surfaces",
+      "summary": "ICON SWITCHER re-skins liber8's own tiles from icon packs you draw, as a toy rather than a setting."
+    },
+    {
+      "name": "InputDevices",
+      "group": "Input",
+      "summary": "Three controllers, one focus model: everything becomes up, down, left, right, select, back and menu."
+    },
+    {
+      "name": "KidsMode",
+      "group": "The surfaces",
+      "summary": "KIDS is a walled garden of three calm targets for a four-year-old, with the cast as guides."
+    },
+    {
+      "name": "LiveStamp",
+      "group": "Honesty",
+      "summary": "A LiveStamp prints the age of a live value on its face and greys out past 30 minutes."
+    },
+    {
+      "name": "NightPost",
+      "group": "The field",
+      "summary": "The Night Post is the central image: a quiet field where the stick's own network calls drift past as named particles, over stars at Night and a light sky by Da…"
+    },
+    {
+      "name": "RetroLauncher",
+      "group": "The surfaces",
+      "summary": "Game Mode: Grown-ups is the console shelf, grown up: carry on, the host's real state, the pad strip, and one pixel icon per system on an iridescent sticker til…"
+    },
+    {
+      "name": "SkyPath",
+      "group": "The field",
+      "summary": "SkyPath draws HOME's sky: the sun, which is the circle creature, on its real arc with calendar symbols riding it; the moon and stars at night."
+    },
+    {
+      "name": "SoundPalette",
+      "group": "Motion and sound",
+      "summary": "SoundPalette plays the sound palette: D major pentatonic, one note per button."
+    },
+    {
+      "name": "VoiceOrb",
+      "group": "Voice",
+      "summary": "The voice orb has six states, each with its own colour, motion and a caption in words."
+    }
+  ],
+  "assetGroups": [
+    {
+      "name": "RetroIcons",
+      "order": [
+        "DC.png",
+        "GB.png",
+        "GBA.png",
+        "GBC_1.png",
+        "GBC_2.png",
+        "GC.png",
+        "LYNX.png",
+        "MAME.png",
+        "MD_GEN.png",
+        "N64.png",
+        "NDS.png",
+        "NES.png",
+        "NGPC.png",
+        "PCE.png",
+        "PS1.png",
+        "PS2.png",
+        "PSP.png",
+        "SAT_1.png",
+        "SAT_2.png",
+        "SMS.png",
+        "SNES.png",
+        "VITA.png",
+        "WS.png"
+      ],
+      "files": [
+        {
+          "path": "assets/RetroIcons/DC.png",
+          "id": "8bfd712262ca9981aca7bce18e7e9039"
+        },
+        {
+          "path": "assets/RetroIcons/GB.png",
+          "id": "3707299c37acd01d5ff1613576b7d4c2"
+        },
+        {
+          "path": "assets/RetroIcons/GBA.png",
+          "id": "fd2d236e053fe6f2f1a24cb0030a0f76"
+        },
+        {
+          "path": "assets/RetroIcons/GBC_1.png",
+          "id": "95b5d360875ee868295a49edeeeec9db"
+        },
+        {
+          "path": "assets/RetroIcons/GBC_2.png",
+          "id": "3cb795420542a0473af70439b824e2e2"
+        },
+        {
+          "path": "assets/RetroIcons/GC.png",
+          "id": "9b439f5ced4f0649589b6c0b1b2c8c38"
+        },
+        {
+          "path": "assets/RetroIcons/LYNX.png",
+          "id": "0c36860caeb1cac88eb7b819db09ee79"
+        },
+        {
+          "path": "assets/RetroIcons/MAME.png",
+          "id": "6c3d2486c6065fb30f2eee22648d0d3f"
+        },
+        {
+          "path": "assets/RetroIcons/MD_GEN.png",
+          "id": "7cef8b11f1f20e3911a8654156c34a40"
+        },
+        {
+          "path": "assets/RetroIcons/N64.png",
+          "id": "aa2932c7644cdaf6cd2c8f8ef84f1013"
+        },
+        {
+          "path": "assets/RetroIcons/NDS.png",
+          "id": "604f72bc41c98af129743d684d6fe23a"
+        },
+        {
+          "path": "assets/RetroIcons/NES.png",
+          "id": "0855c34db9fd27aca72c5e1b931be3c5"
+        },
+        {
+          "path": "assets/RetroIcons/NGPC.png",
+          "id": "47e926a044fceeff23723b6b54cb6274"
+        },
+        {
+          "path": "assets/RetroIcons/PCE.png",
+          "id": "9fa245d00270da13a2318c3d54489564"
+        },
+        {
+          "path": "assets/RetroIcons/PS1.png",
+          "id": "8190e8089ece0410dd0205bca70a0e63"
+        },
+        {
+          "path": "assets/RetroIcons/PS2.png",
+          "id": "53f2972bef565b4f37e105774261a4cf"
+        },
+        {
+          "path": "assets/RetroIcons/PSP.png",
+          "id": "8365587c5fb465247b540667f6ee45eb"
+        },
+        {
+          "path": "assets/RetroIcons/SAT_1.png",
+          "id": "48ced331538a3a00061c850401f1aa27"
+        },
+        {
+          "path": "assets/RetroIcons/SAT_2.png",
+          "id": "f072f6c3883950c3cb397352ff420a7e"
+        },
+        {
+          "path": "assets/RetroIcons/SMS.png",
+          "id": "044709b2e89d0d3bd1825cf8e6bb2ae7"
+        },
+        {
+          "path": "assets/RetroIcons/SNES.png",
+          "id": "4ebcd0f163aed7af8c9fa1943c10e0cf"
+        },
+        {
+          "path": "assets/RetroIcons/VITA.png",
+          "id": "8256839a07e72a3406b3c8db5d9ea0ec"
+        },
+        {
+          "path": "assets/RetroIcons/WS.png",
+          "id": "72d42a8660facbc6c5a83fa60082d3b3"
+        }
+      ]
+    }
+  ],
+  "storage": {
+    "files": {
+      "assets/RetroIcons/DC.png": {
+        "store": "blob",
+        "id": "8bfd712262ca9981aca7bce18e7e9039",
+        "bytes": 699,
+        "type": "image/png"
+      },
+      "assets/RetroIcons/GB.png": {
+        "store": "blob",
+        "id": "3707299c37acd01d5ff1613576b7d4c2",
+        "bytes": 503,
+        "type": "image/png"
+      },
+      "assets/RetroIcons/GBA.png": {
+        "store": "blob",
+        "id": "fd2d236e053fe6f2f1a24cb0030a0f76",
+        "bytes": 522,
+        "type": "image/png"
+      },
+      "assets/RetroIcons/GBC_1.png": {
+        "store": "blob",
+        "id": "95b5d360875ee868295a49edeeeec9db",
+        "bytes": 485,
+        "type": "image/png"
+      },
+      "assets/RetroIcons/GBC_2.png": {
+        "store": "blob",
+        "id": "3cb795420542a0473af70439b824e2e2",
+        "bytes": 487,
+        "type": "image/png"
+      },
+      "assets/RetroIcons/GC.png": {
+        "store": "blob",
+        "id": "9b439f5ced4f0649589b6c0b1b2c8c38",
+        "bytes": 804,
+        "type": "image/png"
+      },
+      "assets/RetroIcons/LYNX.png": {
+        "store": "blob",
+        "id": "0c36860caeb1cac88eb7b819db09ee79",
+        "bytes": 427,
+        "type": "image/png"
+      },
+      "assets/RetroIcons/MAME.png": {
+        "store": "blob",
+        "id": "6c3d2486c6065fb30f2eee22648d0d3f",
+        "bytes": 633,
+        "type": "image/png"
+      },
+      "assets/RetroIcons/MD_GEN.png": {
+        "store": "blob",
+        "id": "7cef8b11f1f20e3911a8654156c34a40",
+        "bytes": 618,
+        "type": "image/png"
+      },
+      "assets/RetroIcons/N64.png": {
+        "store": "blob",
+        "id": "aa2932c7644cdaf6cd2c8f8ef84f1013",
+        "bytes": 649,
+        "type": "image/png"
+      },
+      "assets/RetroIcons/NDS.png": {
+        "store": "blob",
+        "id": "604f72bc41c98af129743d684d6fe23a",
+        "bytes": 509,
+        "type": "image/png"
+      },
+      "assets/RetroIcons/NES.png": {
+        "store": "blob",
+        "id": "0855c34db9fd27aca72c5e1b931be3c5",
+        "bytes": 395,
+        "type": "image/png"
+      },
+      "assets/RetroIcons/NGPC.png": {
+        "store": "blob",
+        "id": "47e926a044fceeff23723b6b54cb6274",
+        "bytes": 497,
+        "type": "image/png"
+      },
+      "assets/RetroIcons/PCE.png": {
+        "store": "blob",
+        "id": "9fa245d00270da13a2318c3d54489564",
+        "bytes": 577,
+        "type": "image/png"
+      },
+      "assets/RetroIcons/PS1.png": {
+        "store": "blob",
+        "id": "8190e8089ece0410dd0205bca70a0e63",
+        "bytes": 540,
+        "type": "image/png"
+      },
+      "assets/RetroIcons/PS2.png": {
+        "store": "blob",
+        "id": "53f2972bef565b4f37e105774261a4cf",
+        "bytes": 538,
+        "type": "image/png"
+      },
+      "assets/RetroIcons/PSP.png": {
+        "store": "blob",
+        "id": "8365587c5fb465247b540667f6ee45eb",
+        "bytes": 452,
+        "type": "image/png"
+      },
+      "assets/RetroIcons/SAT_1.png": {
+        "store": "blob",
+        "id": "48ced331538a3a00061c850401f1aa27",
+        "bytes": 558,
+        "type": "image/png"
+      },
+      "assets/RetroIcons/SAT_2.png": {
+        "store": "blob",
+        "id": "f072f6c3883950c3cb397352ff420a7e",
+        "bytes": 582,
+        "type": "image/png"
+      },
+      "assets/RetroIcons/SMS.png": {
+        "store": "blob",
+        "id": "044709b2e89d0d3bd1825cf8e6bb2ae7",
+        "bytes": 451,
+        "type": "image/png"
+      },
+      "assets/RetroIcons/SNES.png": {
+        "store": "blob",
+        "id": "4ebcd0f163aed7af8c9fa1943c10e0cf",
+        "bytes": 533,
+        "type": "image/png"
+      },
+      "assets/RetroIcons/VITA.png": {
+        "store": "blob",
+        "id": "8256839a07e72a3406b3c8db5d9ea0ec",
+        "bytes": 486,
+        "type": "image/png"
+      },
+      "assets/RetroIcons/WS.png": {
+        "store": "blob",
+        "id": "72d42a8660facbc6c5a83fa60082d3b3",
+        "bytes": 550,
+        "type": "image/png"
+      }
+    },
+    "blobBytesUsed": 12495
+  }
+}

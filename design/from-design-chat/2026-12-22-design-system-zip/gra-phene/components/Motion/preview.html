@@ -1,0 +1,89 @@
+<!-- @dsCard group="People" height=690 subtitle="Each person's biggest measured jump, replayed at its real timing. Numbers from Laurie's films; no frames or artwork from them." -->
+<!doctype html>
+<html><head><meta charset="utf-8">
+<style>
+  body{margin:0;background:var(--field);color:var(--ink);font-family:var(--font-ui)}
+  .wrap{padding:22px 28px 24px}
+  .lab{font-size:12px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:var(--ink-muted);margin:0 0 8px}
+  canvas{display:block;width:904px;height:480px;border-radius:8px;background:var(--panel)}
+  .rules{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:18px}
+  .rule b{display:block;font-size:15px;color:var(--ink);margin-bottom:3px}
+  .rule span{font-size:13px;line-height:1.4;color:var(--ink-muted)}
+</style></head>
+<body><div class="wrap">
+<div class="lab">Four ways of jumping</div>
+<canvas id="m" width="1808" height="960"></canvas>
+<div class="rules">
+  <div class="rule"><b>Blink: 5 frames</b><span>About 200 ms at 24 fps. Gaps differ by person: the circle every 2 to 5 s, the square every 3 to 7 s.</span></div>
+  <div class="rule"><b>Never squash</b><span>Bodies keep their shape to within 4%, take-off and landing. Weight shows in timing, not stretch.</span></div>
+  <div class="rule"><b>Eyes shut, then dip</b><span>Before a jump: a squint, then a dip, usually 0.1 to 0.25 of a body. The circle sinks 0.83 before its biggest; the square squints for a whole second.</span></div>
+  <div class="rule"><b>Fast up, float, drop</b><span>Most of the height in the first half of the rise. A hang at the top. The fall starts slow and finishes fast.</span></div>
+</div>
+</div>
+<script>
+(function(){
+  var cs=getComputedStyle(document.documentElement);
+  function v(n,d){var x=cs.getPropertyValue(n).trim();return x||d}
+  var C=document.getElementById('m'),c=C.getContext('2d'),S=2; // drawn at 2x
+  var ink=v('--ink','#EEF1F6'),mut=v('--ink-muted','#AEB8C9'),line=v('--line','#5D6B85'),eye=v('--eye','#0F173E');
+  var B=30; // one body, in card px
+  // measured (frames at 24 fps): biggest jump per person
+  var P=[
+    {n:'triangle',col:v('--person-triangle','#FFB900'),words:'light, eager, tries hardest',up:3.01,rise:17,hr:.89,hang:16,fall:13,hf:.10,across:2.13,dip:.18,turn:66,squint:10,pre:[],gap:4.4},
+    {n:'circle',col:v('--person-circle','#EE5A22'),words:'lively, bouncy, rehearses first',up:3.28,rise:14,hr:.84,hang:14,fall:15,hf:.25,across:1.96,dip:.83,turn:10,squint:9,pre:[{up:.83,rise:14,hr:.79,hang:11,fall:14,hf:.20,across:1.39,dip:.23}],gap:2.6},
+    {n:'square',col:v('--person-square','#AAEA49'),words:'heavy, steady, saves effort',up:3.62,rise:15,hr:.71,hang:13,fall:17,hf:.33,across:1.37,dip:.10,turn:-4,squint:23,pre:[],gap:6.4},
+    {n:'quarter-circle',col:v('--person-quarter','#2A85FF'),words:'solid, willing, watchful',up:2.60,rise:14,hr:.83,hang:14,fall:16,hf:.19,across:2.53,dip:.10,turn:6,squint:15,pre:[],gap:5.0}
+  ];
+  // height through one jump, 0..1 of its 'up', from the measured half-way fractions
+  function hop(j,f){
+    var kr=Math.log(1-j.hr)/Math.log(.5),mf=Math.log(j.hf)/Math.log(.5);
+    if(f<j.rise){var t=f/j.rise;return {y:1-Math.pow(1-t,kr),x:.5*t*(j.rise/(j.rise+j.fall))};}
+    f-=j.rise;
+    if(f<j.hang){return {y:1-.04*Math.sin(Math.PI*f/j.hang)*0,x:j.rise/(j.rise+j.fall)*.5+.0};}
+    f-=j.hang;var t2=Math.min(1,f/j.fall);
+    return {y:1-Math.pow(t2,mf),x:.5*(j.rise/(j.rise+j.fall))+(1-.5*(j.rise/(j.rise+j.fall)))*t2};
+  }
+  function body(p,x,y,a,shut){
+    c.save();c.translate(x,y);c.rotate(a*Math.PI/180);c.fillStyle=p.col;var b=B;
+    c.beginPath();
+    if(p.n=='triangle'){c.moveTo(-b*.25,0);c.lineTo(-b*.39,-b);c.lineTo(b*.6,-b*1.13);c.closePath();}
+    else if(p.n=='circle'){c.arc(0,-b/2,b/2,0,7);}
+    else if(p.n=='square'){c.rect(-b/2,-b,b,b);}
+    else {c.moveTo(-b/2,0);c.lineTo(-b/2,-b);c.arc(-b/2,0,b,-Math.PI/2,0);c.closePath();}
+    c.fill();
+    var ex=p.n=='triangle'?b*.04:(p.n=='quarter-circle'?-b*.18:0),ey=p.n=='triangle'?-b*.83:-b*.55,g=b*28/150/2;
+    c.fillStyle=eye;
+    for(var s=-1;s<=1;s+=2){c.beginPath();if(shut){c.ellipse(ex+s*g,ey,b*.057,b*.02,0,0,7);}else{c.ellipse(ex+s*g,ey,b*5.5/150,b*13.5/150,0,0,7);}c.fill();}
+    c.restore();
+  }
+  var LW=452,LH=240;
+  function draw(ms){
+    c.setTransform(S,0,0,S,0,0);c.clearRect(0,0,904,480);
+    P.forEach(function(p,i){
+      var ox=(i%2)*LW,oy=Math.floor(i/2)*LH,base=oy+LH-56,x0=ox+56,scale=(base-oy-14-B)/3.62;
+      c.strokeStyle=line;c.lineWidth=1;c.beginPath();c.moveTo(ox+24,base+.5);c.lineTo(ox+LW-24,base+.5);c.stroke();
+      c.textAlign='left';c.fillStyle=ink;c.font='700 15px '+v('--font-ui','Roboto');c.fillText(p.n,ox+24,base+24);
+      c.fillStyle=mut;c.font='13px '+v('--font-ui','Roboto');c.fillText(p.words,ox+24,base+42);
+      c.textAlign='right';c.fillStyle=ink;c.fillText(p.up.toFixed(2)+' bodies up',ox+LW-24,base+24);
+      c.fillStyle=mut;c.fillText('rise '+Math.round(p.rise*1000/24)+' · hang '+Math.round(p.hang*1000/24)+' · fall '+Math.round(p.fall*1000/24)+' ms',ox+LW-24,base+42);c.textAlign='left';
+      var seq=[],f0=0;function add(k,len,j){seq.push({k:k,s:f0,len:len,j:j});f0+=len;}
+      add('rest',14);
+      p.pre.forEach(function(j){add('dip',4,j);add('jump',j.rise+j.hang+j.fall,j);add('rest',8);});
+      add('squint',p.squint);add('dip',4,p);add('jump',p.rise+p.hang+p.fall,p);add('rest',36);
+      var total=f0,span=2*B*p.across;
+      for(var f=0;f<=p.rise+p.hang+p.fall;f+=2){var h=hop(p,f);c.fillStyle=line;c.beginPath();c.arc(x0+span*h.x,base-h.y*p.up*scale-B/2,1.7,0,7);c.fill();}
+      var fr=(ms/1000*24)%total,st=seq[0];seq.forEach(function(s){if(fr>=s.s&&fr<s.s+s.len)st=s;});
+      var lf=fr-st.s,x=x0,y=base,a=0,shut=false,last=(st===seq[seq.length-1]);
+      if(st.k=='squint')shut=true;
+      if(st.k=='dip'){shut=true;y=base+Math.sin(Math.PI*lf/st.len)*st.j.dip*B;}
+      if(st.k=='jump'){var j=st.j,h2=hop(j,lf);x=(j===p)?x0+span*h2.x:x0;y=base-h2.y*j.up*scale;a=(j===p)?p.turn*Math.min(1,lf/(j.rise+j.hang)):0;}
+      if(last){x=x0+span;a=p.turn;}
+      if(st.k=='rest'){var g=p.gap*24;if(((fr+i*23)%g)<5)shut=true;}
+      c.save();c.beginPath();c.rect(ox,oy,LW,base-oy);c.clip();body(p,x,y,a,shut);c.restore();
+    });
+  }
+  function loop(t){draw(t);requestAnimationFrame(loop);}
+  draw(+(location.hash.slice(1))||2600);requestAnimationFrame(loop);
+})();
+</script>
+</body></html>

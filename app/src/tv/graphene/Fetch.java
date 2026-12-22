@@ -38,6 +38,29 @@ final class Fetch {
     static volatile String line = "";               // what went wrong with `last`, in words
     private static final android.os.Handler MAIN = new android.os.Handler(android.os.Looper.getMainLooper());
     private static volatile boolean asking;
+    // More than one may be chosen (Laurie, 21 Dec 2026): the rest wait their turn here and come one after another.
+    // Kept in memory only: if the launcher is closed, the line is forgotten and the cards go back to "On the Shard".
+    static final List<String> waiting = java.util.Collections.synchronizedList(new ArrayList<String>());
+    static final Map<String, String> why = new java.util.concurrent.ConcurrentHashMap<>();      // a game that did not come, and why, in words
+    private static volatile boolean chained;        // the next go() carries a line on, it does not start one
+    private static volatile long batchAt = Long.MAX_VALUE;      // when this line began: games fetched since are not let go to make room for the rest
+
+    /** OK on a game while another is coming: it joins the line, or leaves it if it was there. True if it now waits. */
+    static boolean queue(String mark) {
+        synchronized (waiting) {
+            if (waiting.remove(mark)) return false;
+            waiting.add(mark);
+            return true;
+        }
+    }
+    /** The next game in the line, taken out of it; null if none. */
+    static String next() {
+        synchronized (waiting) {
+            if (waiting.isEmpty()) return null;
+            chained = true;
+            return waiting.remove(0);
+        }
+    }
     private static long askedAt;
 
     static boolean isShard(String path) { return path != null && path.startsWith(MARK); }
@@ -136,6 +159,10 @@ final class Fetch {
         if (doing != null) return false;
         final long size = size(c, mark);
         doing = last = mark; got = 0; total = Math.max(1, size); state = FETCHING; line = "";
+        waiting.remove(mark);
+        why.remove(mark);
+        if (!chained) batchAt = System.currentTimeMillis();
+        chained = false;
         new Thread("shard-fetch") { @Override public void run() {
             File to = new File(local(mark)), part = new File(to.getPath() + ".part");
             boolean answered = false;      // until the Shard answers, any failure means it is asleep or away
@@ -164,11 +191,12 @@ final class Fetch {
             } catch (IOException e) {
                 if (!answered && !(e.getMessage() != null && e.getMessage().startsWith("The Shard no longer"))) { state = ASLEEP; return; }
                 state = FAILED;
-                line = e instanceof java.net.SocketTimeoutException || e instanceof java.net.SocketException
+                line = e.getClass() != IOException.class      // not one of the plain ones thrown above, with their own words: the system's (a timeout, a dropped line, "unexpected end of stream")
                         ? "The Shard went quiet part-way. OK carries on from " + mb(part.length()) + "." : String.valueOf(e.getMessage());
             } catch (RuntimeException e) {      // never let a fetch take the launcher down with it
                 state = FAILED; line = "Something went wrong fetching it: " + e.getClass().getSimpleName() + ".";
             } finally {
+                if ((state == FAILED || state == NO_ROOM) && line.length() > 0) why.put(mark, line);
                 doing = null;
                 MAIN.post(done);
             }
@@ -193,6 +221,7 @@ final class Fetch {
         });
         // First, would letting every fetched game go be enough? If not, let none go: say so and keep what is here.
         long could = free(dir) - RESERVE;
+        for (java.util.Iterator<Map.Entry<String, ?>> i = old.iterator(); i.hasNext(); ) if ((Long) i.next().getValue() >= batchAt) i.remove();      // came in this line: stays
         for (Map.Entry<String, ?> e : old) if (!e.getKey().equals(to.getPath())) could += new File(e.getKey()).length();
         if (could < need) {
             line = "Not enough room on the stick: it needs " + mb(need) + ", " + mb(Math.max(0, free(dir) - RESERVE)) + " spare.";

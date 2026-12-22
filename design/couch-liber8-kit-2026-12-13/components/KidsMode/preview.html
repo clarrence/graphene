@@ -1,0 +1,83 @@
+<!-- @dsCard group="The surfaces" height=580 subtitle="3 · KIDS: three calm targets and the cast as guides; try the arrow keys" width=960 -->
+<!DOCTYPE html><html><head><meta charset="utf-8"><style>
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--field);color:var(--ink);font-family:var(--font-ui)}
+.f{position:relative;width:960px;height:540px;overflow:hidden}
+.s{position:absolute;left:0;top:0;width:1920px;height:1080px;transform:scale(.5);transform-origin:0 0;background:var(--field);color:var(--ink);font-family:var(--font-ui);overflow:hidden}
+.m{position:relative;width:464px;height:261px;overflow:hidden;border-radius:6px;border:1px solid var(--line)}
+.m .s{transform:scale(.2417)}
+.cap{font:14px/1.45 var(--font-ui);color:var(--ink-muted);margin:6px 0 0}
+.cap b{color:var(--ink)}
+.note{font:13px/1.5 var(--font-ui);color:var(--ink-muted);padding:8px 16px 12px;margin:0}
+.mono{font-family:var(--font-mono)}
+.t-display{font:700 96px/104px var(--font-ui)}.t-headline{font:700 64px/76px var(--font-ui)}.t-title{font:700 44px/56px var(--font-ui)}
+.t-bodylg{font:400 40px/54px var(--font-ui)}.t-body{font:400 36px/50px var(--font-ui)}.t-label{font:700 28px/36px var(--font-ui)}.t-caption{font:400 28px/36px var(--font-ui)}
+.t-dname{font:400 28px/36px var(--font-mono)}.t-dage{font:400 28px/36px var(--font-mono)}
+.t-kidtitle{font:700 72px/88px var(--font-ui)}.t-kidlabel{font:700 48px/60px var(--font-ui)}
+.tile{position:absolute;width:320px;height:180px;border-radius:var(--radius-md);background:var(--tile);color:var(--tile-ink);padding:var(--space-3) 24px;display:flex;flex-direction:column;justify-content:space-between}
+.tile.focus{background:var(--tile-focus);transform:scale(1.08);box-shadow:var(--focus-ring);z-index:2}
+.tl{font:400 28px/36px var(--font-ui)}
+.st{font:400 28px/36px var(--font-mono);color:var(--ink-muted)}
+.st.stale{color:var(--ink-stale)}
+.orb{border-radius:50%;position:relative}
+.sw{display:flex;gap:10px;padding:10px 16px;align-items:center;flex-wrap:wrap}
+.sw button{font:700 14px var(--font-ui);background:transparent;color:var(--ink);border:2px solid var(--line);border-radius:var(--radius-pill);padding:4px 14px;cursor:pointer}
+.sw button[aria-pressed=true]{background:var(--ink);color:var(--field);border-color:var(--ink)}
+.sw button:focus-visible{outline:none;box-shadow:var(--focus-ring)}
+.pill{display:inline-block;border:3px solid var(--line);border-radius:var(--radius-pill);padding:4px 24px;font:700 28px/36px var(--font-ui);color:var(--ink)}
+
+.stars{position:absolute;inset:0;pointer-events:none;display:none}
+[data-theme=home] .stars,[data-theme=home]>.stars{display:block}
+.stars i{position:absolute;display:block;background:var(--ink-muted);animation:twinkle var(--dur-twinkle) steps(2,jump-none) infinite}
+@keyframes twinkle{0%{opacity:.9}100%{opacity:.35}}
+@media (prefers-reduced-motion:reduce){.stars i{animation:none}}
+</style></head><body><div style="background:var(--field);color:var(--ink);min-height:580px"><style>
+.c-circle{fill:var(--cast-circle)}.c-square{fill:var(--cast-square)}.c-tri{fill:var(--cast-tri)}.c-leaf{fill:var(--cast-leaf)}
+.eye{fill:var(--cast-eye);transform-box:fill-box;transform-origin:center;transition:transform 120ms}
+.x{stroke:var(--cast-eye);stroke-width:7;stroke-linecap:round;fill:none}
+.cross{display:none}.cr.crossed .eyes{display:none}.cr.crossed .cross{display:inline}
+.cr.closed .eye{transform:scaleY(.14)}
+.cr.look .eye{transform:translate(9px,-6px)}
+.cr.guide .eye{transform:translate(var(--lx,0px),var(--ly,0px))}
+.cr{overflow:visible}
+.ground{fill:var(--cast-ground);transform-box:fill-box;transform-origin:center}
+.body{transform-box:fill-box;transform-origin:50% 100%}
+.ghost{fill:var(--cast-ghost)}
+/* gestures measured from Laurie's Lotties; curves are the easing tokens written out */
+@keyframes press{0%{transform:scale(1);animation-timing-function:cubic-bezier(0.4,0,1,1)}17.75%{transform:scale(.96);animation-timing-function:cubic-bezier(0.75,0,0.25,1)}100%{transform:scale(1)}}
+@keyframes pop{0%{transform:scale(1);animation-timing-function:cubic-bezier(0.75,0,0.25,1)}38.5%{transform:scale(1.31);animation-timing-function:cubic-bezier(0.75,0,0.25,1)}61.5%{transform:scale(.945);animation-timing-function:cubic-bezier(0.75,0,0.25,1)}100%{transform:scale(1)}}
+@keyframes excite{0%{transform:scale(1);animation-timing-function:cubic-bezier(0.17,0,0.83,1)}12%{transform:scale(1.09)}35%{transform:scale(.97)}60%{transform:scale(1.03)}80%{transform:scale(.995)}100%{transform:scale(1)}}
+@keyframes hop{0%{transform:translateY(0) scale(1);animation-timing-function:cubic-bezier(0.2,0.8,0.2,1)}37.3%{transform:translateY(-8.5%) scale(1);animation-timing-function:cubic-bezier(0.4,0,1,1)}59.7%{transform:translateY(0) scale(1.06,.93);animation-timing-function:cubic-bezier(0.17,0,0.83,1)}100%{transform:translateY(0) scale(1)}}
+@keyframes hopground{0%{transform:scale(1);animation-timing-function:cubic-bezier(0.2,0.8,0.2,1)}37.3%{transform:scale(.79);animation-timing-function:cubic-bezier(0.4,0,1,1)}59.7%{transform:scale(1.55);animation-timing-function:cubic-bezier(0.17,0,0.83,1)}100%{transform:scale(1)}}
+@keyframes bob{0%,50%,100%{transform:translateY(0) rotate(0);animation-timing-function:cubic-bezier(0.7,0,0.3,1)}25%{transform:translateY(-9%) rotate(4deg);animation-timing-function:cubic-bezier(0.7,0,0.3,1)}75%{transform:translateY(-9%) rotate(-6deg);animation-timing-function:cubic-bezier(0.7,0,0.3,1)}}
+@keyframes wiggle{0%{transform:rotate(-3deg)}100%{transform:rotate(3deg)}}
+.g-press .body{animation:press 507ms}
+.g-pop .body{animation:pop 1084ms}
+.g-excite .body{animation:excite 600ms}
+.g-hop .body{animation:hop 1117ms}.g-hop .ground{animation:hopground 1117ms}
+.g-bob .body{animation:bob 1668ms}
+.g-wiggle .body{animation:wiggle 2400ms ease-in-out infinite alternate}
+@media (prefers-reduced-motion: reduce){.cr *,.ghost{animation:none!important}}
+</style><style>
+.kb{width:400px;height:400px;border-radius:var(--radius-kid);color:var(--tile-ink);display:flex;align-items:center;justify-content:center;transition:transform var(--dur-kid) var(--ease-standard),box-shadow var(--dur-kid) var(--ease-standard)}
+.kt.focus .kb{transform:scale(1.05);box-shadow:var(--focus-ring)}
+.lead{position:absolute;top:806px;width:180px;height:180px;transition:left var(--dur-kid) cubic-bezier(0.7,0,0.3,1)}
+.lead .cr,.mate .cr{width:100%;height:100%;display:block}
+.mate{position:absolute;top:900px;width:86px;height:86px}
+.cr.guide .eye{transition:transform var(--dur-press) linear}
+/* KIDS hop: half height (calm), one per move: rise dur-beat ease-out, fall dur-snap ease-in, settle ease-easy */
+@keyframes khop{0%{transform:translateY(0) scale(1);animation-timing-function:cubic-bezier(0.2,0.8,0.2,1)}37.3%{transform:translateY(-4.25%) scale(1);animation-timing-function:cubic-bezier(0.4,0,1,1)}59.7%{transform:translateY(0) scale(1.03,.965);animation-timing-function:cubic-bezier(0.17,0,0.83,1)}100%{transform:translateY(0) scale(1)}}
+@keyframes khopg{0%{transform:scale(1)}37.3%{transform:scale(.9)}59.7%{transform:scale(1.25)}100%{transform:scale(1)}}
+.lead.hop .body{animation:khop 1117ms}.lead.hop .ground{animation:khopg 1117ms}
+@media (prefers-reduced-motion:reduce){.lead{transition:none}.lead.hop .body,.lead.hop .ground{animation:none}}
+</style><div class="f"><div class="s " data-theme="kids"><div class="t-kidtitle" style="position:absolute;left:0;right:0;top:54px;text-align:center">Hello Dill</div><div class="kt focus" data-i="0" style="position:absolute;left:296px;top:176px;width:400px;cursor:pointer"><div class="kb" style="background:var(--tile)"><svg viewBox="0 0 100 100" width="230" height="230" fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"><rect x="10" y="30" width="80" height="40" rx="18"/><path d="M28 42v16M20 50h16"/><circle cx="68" cy="44" r="4"/><circle cx="78" cy="54" r="4"/></svg></div><div class="t-kidlabel" style="text-align:center;margin-top:28px">Games</div></div><div class="kt" data-i="1" style="position:absolute;left:760px;top:176px;width:400px;cursor:pointer"><div class="kb" style="background:var(--kid-coral)"><svg viewBox="0 0 200 200" width="220" height="220" fill="none" stroke="currentColor" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"><path d="M28 140 C 60 30, 90 190, 122 80 S 172 60, 176 130"/><path d="M40 168 L160 168"/></svg></div><div class="t-kidlabel" style="text-align:center;margin-top:28px">Draw</div></div><div class="kt" data-i="2" style="position:absolute;left:1224px;top:176px;width:400px;cursor:pointer"><div class="kb" style="background:var(--kid-sky)"><svg viewBox="0 0 200 200" width="220" height="220" fill="none" stroke="currentColor" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="86" cy="124" rx="52" ry="46"/><circle cx="70" cy="112" r="6" fill="currentColor"/><circle cx="100" cy="112" r="6" fill="currentColor"/><path d="M72 136 Q85 148 100 136"/><rect x="118" y="44" width="58" height="40" rx="4"/><path d="M118 44 L147 68 L176 44"/></svg></div><div class="t-kidlabel" style="text-align:center;margin-top:28px">Post sorters</div></div><div class="lead" id="lead" style="left:406px"><svg class="cr circle guide" viewBox="-150 -270 300 300" overflow="visible" ><ellipse class="ground" cx="0" cy="10" rx="70" ry="10"/><g class="body"><circle class="c-circle" cx="0" cy="-119" r="119"/><g class="eyes"><ellipse class="eye" cx="-34" cy="-150" rx="9.2" ry="23.1"/><ellipse class="eye" cx="14" cy="-146" rx="9.2" ry="23.1"/></g><g class="cross"><path class="x" d="M-46 -162 L-22 -138 M-22 -162 L-46 -138"/><path class="x" d="M2 -158 L26 -134 M26 -158 L2 -134"/></g></g></svg></div><div class="mate" style="left:1616px"><svg class="cr square guide" viewBox="-150 -270 300 300" overflow="visible" ><ellipse class="ground" cx="0" cy="10" rx="70" ry="10"/><g class="body"><rect class="c-square" x="-118" y="-237" width="237" height="237"/><g class="eyes"><ellipse class="eye" cx="-54" cy="-176" rx="9.2" ry="23.1"/><ellipse class="eye" cx="-8" cy="-172" rx="9.2" ry="23.1"/></g><g class="cross"><path class="x" d="M-66 -188 L-42 -164 M-42 -188 L-66 -164"/><path class="x" d="M-20 -184 L4 -160 M4 -184 L-20 -160"/></g></g></svg></div><div class="mate" style="left:1700px"><svg class="cr tri guide" viewBox="-150 -270 300 300" overflow="visible" ><ellipse class="ground" cx="0" cy="10" rx="70" ry="10"/><g class="body"><polygon class="c-tri" points="-97,-196 -72,-2 97,-222"/><g class="eyes"><ellipse class="eye" cx="-58" cy="-172" rx="9.2" ry="23.1"/><ellipse class="eye" cx="-24" cy="-176" rx="9.2" ry="23.1"/></g><g class="cross"><path class="x" d="M-70 -184 L-46 -160 M-46 -184 L-70 -160"/><path class="x" d="M-36 -188 L-12 -164 M-12 -188 L-36 -164"/></g></g></svg></div><div class="mate" style="left:1778px"><svg class="cr leaf guide" viewBox="-150 -270 300 300" overflow="visible" ><ellipse class="ground" cx="0" cy="10" rx="70" ry="10"/><g class="body"><path class="c-leaf" d="M127 0 L127 -254 A254 254 0 0 0 -127 0 Z"/><g class="eyes"><ellipse class="eye" cx="28" cy="-112" rx="9.2" ry="23.1"/><ellipse class="eye" cx="70" cy="-106" rx="9.2" ry="23.1"/></g><g class="cross"><path class="x" d="M16 -124 L40 -100 M40 -124 L16 -100"/><path class="x" d="M58 -118 L82 -94 M82 -118 L58 -94"/></g></g></svg></div></div></div><p class="note">Three 400px targets with 64px gaps. Press ← → or click a target: every creature’s eyes turn to it and the circle hops under it, once per move, at half height because this is KIDS. Every transition is 600ms with no bounce. Games opens Game Mode: Kids. No hint of how to leave is shown: exit is a hidden long-press, never voice, no PIN. Glyphs are placeholders, you draw the real ones.</p><script>
+const KCX=[496,960,1424],ts=[...document.querySelectorAll('.kt')],lead=document.getElementById('lead'),guides=[...document.querySelectorAll('.cr.guide')];let cur=0;
+function look(){const tx=KCX[cur];guides.forEach(g=>{const host=g.parentElement,gx=host.offsetLeft+host.offsetWidth/2,gy=host.offsetTop;
+ const dx=tx-gx,dy=376-gy,d=Math.hypot(dx,dy)||1;const own=(host===lead);
+ g.style.setProperty('--lx',(own?0:Math.round(dx/d*9))+'px');g.style.setProperty('--ly',Math.round(dy/d*9)+'px')})}
+function go(i){if(i===cur)return;cur=i;ts.forEach((t,j)=>t.classList.toggle('focus',j===i));lead.style.left=(KCX[i]-90)+'px';
+ lead.classList.remove('hop');void lead.offsetWidth;lead.classList.add('hop');look()}
+ts.forEach((t,i)=>t.addEventListener('click',()=>go(i)));
+addEventListener('keydown',e=>{if(e.key==='ArrowRight'){go(Math.min(2,cur+1));e.preventDefault()}if(e.key==='ArrowLeft'){go(Math.max(0,cur-1));e.preventDefault()}});
+look();
+</script></div></body></html>

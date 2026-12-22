@@ -1,0 +1,72 @@
+./Bloom
+./Camberwell
+./Chris Wharton
+./Gengahr
+./Gengahr/Carrion
+./Gengahr/Carrion/Finals
+./Gengahr/Carrion/Process
+./Gengahr/Mallory
+./Metallica
+./Paul Draper
+./Sponge's Clients
+./Sponge's Clients/3Squared
+./Sponge's Clients/ARUP
+./Sponge's Clients/AXA
+./Sponge's Clients/Adidas
+./Sponge's Clients/Arriva
+./Sponge's Clients/Astrazeneca
+./Sponge's Clients/Astrazeneca/Molecule
+./Sponge's Clients/Atlassian
+./Sponge's Clients/Autodesk
+./Sponge's Clients/Avast
+./Sponge's Clients/BT
+./Sponge's Clients/Boehringer Ingelheim
+./Sponge's Clients/Brambles
+./Sponge's Clients/Chanel
+./Sponge's Clients/DPD
+./Sponge's Clients/Deloitte
+./Sponge's Clients/Dyson
+./Sponge's Clients/EBRD
+./Sponge's Clients/EYGS
+./Sponge's Clients/Edelman
+./Sponge's Clients/Farfetch
+./Sponge's Clients/GSK
+./Sponge's Clients/Glencore
+./Sponge's Clients/Google
+./Sponge's Clients/HCL - Corey
+./Sponge's Clients/IFRC
+./Sponge's Clients/IKEA
+./Sponge's Clients/Intuit
+./Sponge's Clients/KIA
+./Sponge's Clients/KPMG
+./Sponge's Clients/Kraft Heinz
+./Sponge's Clients/LMG
+./Sponge's Clients/Lego
+./Sponge's Clients/Lloyds
+./Sponge's Clients/Lundbeck
+./Sponge's Clients/M&S
+./Sponge's Clients/MOD - Babcock
+./Sponge's Clients/Meta
+./Sponge's Clients/NCSC
+./Sponge's Clients/Natwest
+./Sponge's Clients/Network Rail
+./Sponge's Clients/New Look
+./Sponge's Clients/Novartis
+./Sponge's Clients/PMI
+./Sponge's Clients/Paypal
+./Sponge's Clients/Pfizer
+./Sponge's Clients/Red Cross
+./Sponge's Clients/Roche
+./Sponge's Clients/Salesforce
+./Sponge's Clients/Samsung
+./Sponge's Clients/Sandjaw
+./Sponge's Clients/Shop Direct
+./Sponge's Clients/Skill Pill
+./Sponge's Clients/Sponge
+./Sponge's Clients/Takeda
+./Sponge's Clients/Tesco
+./Sponge's Clients/Tetra Pak
+./Sponge's Clients/Travelodge
+./Sponge's Clients/Volkswagen
+./Sponge's Clients/Weir
+./Sponge's Clients/Wellcome Trust

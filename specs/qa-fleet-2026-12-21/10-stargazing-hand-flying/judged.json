@@ -1,0 +1,103 @@
+{
+ "valid": true,
+ "name": "10-stargazing-hand-flying",
+ "port": 5602,
+ "shots": [
+  {
+   "shot": "01-orbit.png",
+   "focus": "tv.graphene/tv.graphene.MainActivity"
+  },
+  {
+   "shot": "02-free.png",
+   "focus": "tv.graphene/tv.graphene.MainActivity"
+  },
+  {
+   "shot": "03-fast-strip.png",
+   "focus": "tv.graphene/tv.graphene.MainActivity"
+  },
+  {
+   "shot": "04-strip-gone.png",
+   "focus": "tv.graphene/tv.graphene.MainActivity"
+  },
+  {
+   "shot": "05-caught.png",
+   "focus": "tv.graphene/tv.graphene.MainActivity"
+  },
+  {
+   "shot": "06-later.png",
+   "focus": "tv.graphene/tv.graphene.MainActivity"
+  }
+ ],
+ "frames": {
+  "Total frames rendered": "768",
+  "50th percentile": "250ms",
+  "90th percentile": "300ms",
+  "99th percentile": "400ms"
+ },
+ "draws_in_last_10s": 92,
+ "crashes": 0,
+ "crash_head": [],
+ "verdicts": [
+  {
+   "sees": "The screen displays a star map with labeled celestial objects including 'the Plough', 'Dubhe', 'Pole Star', 'Mars', 'Jupiter', 'Saturn', 'Cassiopeia', 'Capella', 'the Twins', 'Pollux', 'Castor', 'Procyon', 'Betelgeuse', and 'Aldebaran'",
+   "text_on_text": false,
+   "cut_off": false,
+   "blank": false,
+   "system_dialog": false,
+   "odd": "",
+   "shot": "01-orbit.png",
+   "focus": "tv.graphene/tv.graphene.MainActivity"
+  },
+  {
+   "sees": "A star map showing labeled stars including Pollux, Procyon, Capella (with 'the Twins near'), Betelgeuse, Mirzam, and Aldebaran, along with a curved path and navigation arrows at the bottom.",
+   "text_on_text": false,
+   "cut_off": false,
+   "blank": false,
+   "system_dialog": false,
+   "odd": "",
+   "shot": "02-free.png",
+   "focus": "tv.graphene/tv.graphene.MainActivity"
+  },
+  {
+   "sees": "A star map showing labels for Adhara, Procyon, the Twins, near Aldebaran, Betelgeuse, and Mirzam with stars and connecting lines on a dark background",
+   "text_on_text": false,
+   "cut_off": false,
+   "blank": false,
+   "system_dialog": false,
+   "odd": "",
+   "shot": "03-fast-strip.png",
+   "focus": "tv.graphene/tv.graphene.MainActivity"
+  },
+  {
+   "sees": "A star map showing labeled stars including Adhara, Procyon, the Twins, near Aldebaran, Betelgeuse, and Mirzam with a dark background and faint stars",
+   "text_on_text": false,
+   "cut_off": false,
+   "blank": false,
+   "system_dialog": false,
+   "odd": "",
+   "shot": "04-strip-gone.png",
+   "focus": "tv.graphene/tv.graphene.MainActivity"
+  },
+  {
+   "sees": "A night sky scene with labeled stars and constellations including Adhara, the Plough, Cassiopeia, the Moon, Pole Star, Vega, Deneb, and others with text descriptions like 'a star in the night sky' and 'near'",
+   "text_on_text": false,
+   "cut_off": false,
+   "blank": false,
+   "system_dialog": false,
+   "odd": "",
+   "shot": "05-caught.png",
+   "focus": "tv.graphene/tv.graphene.MainActivity"
+  },
+  {
+   "sees": "A star map showing labeled stars including Pollux, Capella (with 'the Twins' below), Procyon, Aldebaran, Betelgeuse, Mirzam, Adhara (with 'a star in the night sky' below), and Saturn, along with a blue dot and a red line.",
+   "text_on_text": false,
+   "cut_off": false,
+   "blank": false,
+   "system_dialog": false,
+   "odd": "",
+   "shot": "06-later.png",
+   "focus": "tv.graphene/tv.graphene.MainActivity"
+  }
+ ],
+ "summary": "The tester successfully navigated a star map application displaying various celestial objects without any crashes or invalid screens like dialogs or blanks. The vision model accurately described the changing views of stars and constellations across all six screenshots. No real faults were noticed in this valid run."
+}

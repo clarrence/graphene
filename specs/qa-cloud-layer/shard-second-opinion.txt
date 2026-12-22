@@ -1,0 +1,61 @@
+Here’s a concise evaluation for each of the six images:
+
+—
+
+**Top Left — “clear day”**  
+*Sky:* Flat horizon, no clouds drawn.  
+*Score:* 10/10  
+*What reads wrong:* Nothing — matches brief perfectly.
+
+—
+
+**Top Right — “broken day: high 30%, mid 20%, low 40%”**  
+*Sky:* Soft, layered cloud bands above horizon; some gaps show sky.  
+*Score:* 9/10  
+*What reads wrong:* None significant — slight unevenness in band thickness but acceptable.
+
+—
+
+**Middle Left — “overcast day: one sheet”**  
+*Sky:* Uniform pale gray layer covering entire upper half, no breaks.  
+*Score:* 8/10  
+*What reads wrong:* Slightly too dark for “pale by day” — could be lighter.
+
+—
+
+**Middle Right — “broken, low sun: high 30%, mid 20%, low 40%”**  
+*Sky:* Warm-toned clouds with gaps; sun glow visible through breaks.  
+*Score:* 7/10  
+*What reads wrong:* Clouds too warm/dark near horizon — should be paler even under low sun. Also, text (“broken, low sun...”) sits on cloud layer? No — actually clear of it. But color temp off.
+
+—
+
+**Bottom Left — “broken night, moon up: high 30%, mid 20%, low 40%”**  
+*Sky:* Dark blue-black sky with faint wispy clouds; moon visible.  
+*Score:* 6/10  
+*What reads wrong:* Clouds too opaque for “barely there by moonlight” — should be more translucent. Also, slight marbling texture? Hard to tell — maybe acceptable.
+
+—
+
+**Bottom Right — “broken night, no moon: no light: nothing drawn”**  
+*Sky:* Pitch black sky with tiny stars; no clouds visible.  
+*Score:* 10/10  
+*What reads wrong:* Nothing — matches brief exactly.
+
+—
+
+**Summary Scores & Top Issues:**
+
+| Image | Score | Top 3 Things Reading Wrong |
+|-------|-------|----------------------------|
+| TL    | 10    | None                       |
+| TR    | 9     | Slight band thickness variation (minor) |
+| ML    | 8     | Too dark for “pale by day” |
+| MR    | 7     | Overly warm/dark clouds; slight texture hint |
+| BL    | 6     | Clouds too solid for moonlit night; possible marbling |
+| BR    | 10    | None                       |
+
+—
+
+**Overall:** Most images meet brief well. Main issues: overcast too dark, broken night clouds too heavy, and middle-right warmth off.
+exit 0

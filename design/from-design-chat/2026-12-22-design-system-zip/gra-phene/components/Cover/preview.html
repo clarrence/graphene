@@ -1,0 +1,44 @@
+<!-- @dsCard height=288 -->
+<!doctype html>
+<html><head><meta charset="utf-8">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500&display=swap" rel="stylesheet">
+<style>
+  html,body{margin:0;background:var(--field)}
+  .cover{position:relative;width:960px;height:288px;overflow:hidden;background:var(--field) url(/_blob/2c0a71365a95a2b7f8d3e773815932dd) center/960px 288px no-repeat}
+  canvas{position:absolute;left:0;top:0}
+  .tag{position:absolute;left:0;right:0;top:104px;text-align:center;font-family:var(--font-ui);font-size:19px;color:var(--ink);text-shadow:0 1px 6px rgba(0,0,0,.55)}
+</style></head>
+<body><div class="cover">
+<!--
+  The cover is the login screen itself, at half size: her midday sky as the build draws it (screenshot, 14 Dec, clock painted out, framed from y 64),
+  the name set where the time sits, in the clock's own glass (four passes, the build's numbers), the mission line where the date sits.
+  Departs from the type's palette-and-pattern cover on purpose: the brand is the real screen.
+-->
+<canvas id="g" width="1920" height="576" style="width:960px;height:288px"></canvas>
+<div class="tag">A family's telly that knows what day it is outside.</div>
+</div>
+<script>
+(function(){
+  var cs=getComputedStyle(document.documentElement);
+  function v(n,d){var x=cs.getPropertyValue(n).trim();return x||d}
+  var stops=[v('--glass-naples','#FBE7B5'),v('--glass-rose','#F2CDBE'),v('--glass-grey-blue','#D3DCE6'),v('--glass-warm-white','#FFF6E3'),v('--glass-ochre','#E9C98F'),v('--glass-naples','#FBE7B5')];
+  function draw(){
+    var c=document.getElementById('g').getContext('2d'),say='gra-phene',x=960,y=170;
+    c.clearRect(0,0,1920,576);
+    c.font='500 160px "Space Grotesk", Roboto, sans-serif';c.textAlign='center';c.textBaseline='alphabetic';
+    // 1. shadow under a breath of white
+    c.save();c.shadowColor='rgba(0,0,0,0.6)';c.shadowBlur=22;c.shadowOffsetY=4;c.fillStyle='rgba(255,255,255,0.19)';c.fillText(say,x,y);c.restore();
+    // 2. the glass: five Turner stops repeating along the build's slant, (660,110) to (1040,260) per repeat, at 80%
+    var dx=380,dy=150,R=4,g=c.createLinearGradient(660-R*dx,46-R*dy,660+(R+1)*dx,46+(R+1)*dy),n=stops.length-1,span=2*R+1;
+    for(var r=0;r<span;r++)for(var i=0;i<=n;i++)g.addColorStop(Math.min(1,(r+i/n)/span),stops[i]);
+    c.save();c.globalAlpha=0.8;c.fillStyle=g;c.fillText(say,x,y);c.restore();
+    // 3. the upper half catches the light
+    c.save();c.beginPath();c.rect(0,0,1920,111);c.clip();c.fillStyle='rgba(255,255,255,0.28)';c.fillText(say,x,y);c.restore();
+    // 4. the rim
+    c.save();c.lineWidth=1.5;c.strokeStyle='rgba(255,255,255,0.7)';c.strokeText(say,x,y);c.restore();
+  }
+  if(document.fonts&&document.fonts.load){document.fonts.load('500 160px "Space Grotesk"').then(draw,draw);}else draw();
+})();
+</script>
+</body></html>

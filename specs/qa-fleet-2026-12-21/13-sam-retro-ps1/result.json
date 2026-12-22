@@ -1,0 +1,44 @@
+{
+ "valid": true,
+ "name": "13-sam-retro-ps1",
+ "port": 5600,
+ "shots": [
+  {
+   "shot": "01-fifth-tile.png",
+   "focus": "tv.graphene/tv.graphene.MainActivity"
+  },
+  {
+   "shot": "02-retro-grid.png",
+   "focus": "tv.graphene/tv.graphene.MainActivity"
+  },
+  {
+   "shot": "03-first-console.png",
+   "focus": "tv.graphene/tv.graphene.MainActivity"
+  },
+  {
+   "shot": "04-right.png",
+   "focus": "tv.graphene/tv.graphene.MainActivity"
+  },
+  {
+   "shot": "05-ok.png",
+   "focus": "tv.graphene/tv.graphene.MainActivity"
+  },
+  {
+   "shot": "06-back1.png",
+   "focus": "tv.graphene/tv.graphene.MainActivity"
+  },
+  {
+   "shot": "07-back2.png",
+   "focus": "tv.graphene/tv.graphene.MainActivity"
+  }
+ ],
+ "frames": {
+  "Total frames rendered": "560",
+  "50th percentile": "133ms",
+  "90th percentile": "200ms",
+  "99th percentile": "350ms"
+ },
+ "draws_in_last_10s": 81,
+ "crashes": 0,
+ "crash_head": []
+}

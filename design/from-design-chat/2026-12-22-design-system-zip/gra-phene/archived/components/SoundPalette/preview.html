@@ -1,0 +1,63 @@
+<!-- @dsCard group="Motion and sound" height=470 subtitle="D major pentatonic: one note per button, a tune from any presses" width=960 -->
+<!DOCTYPE html><html><head><meta charset="utf-8"><style>
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--field);color:var(--ink);font-family:var(--font-ui)}
+.f{position:relative;width:960px;height:540px;overflow:hidden}
+.s{position:absolute;left:0;top:0;width:1920px;height:1080px;transform:scale(.5);transform-origin:0 0;background:var(--field);color:var(--ink);font-family:var(--font-ui);overflow:hidden}
+.m{position:relative;width:464px;height:261px;overflow:hidden;border-radius:6px;border:1px solid var(--line)}
+.m .s{transform:scale(.2417)}
+.cap{font:14px/1.45 var(--font-ui);color:var(--ink-muted);margin:6px 0 0}
+.cap b{color:var(--ink)}
+.note{font:13px/1.5 var(--font-ui);color:var(--ink-muted);padding:8px 16px 12px;margin:0}
+.mono{font-family:var(--font-mono)}
+.t-display{font:700 96px/104px var(--font-ui)}.t-headline{font:700 64px/76px var(--font-ui)}.t-title{font:700 44px/56px var(--font-ui)}
+.t-bodylg{font:400 40px/54px var(--font-ui)}.t-body{font:400 36px/50px var(--font-ui)}.t-label{font:700 28px/36px var(--font-ui)}.t-caption{font:400 28px/36px var(--font-ui)}
+.t-dname{font:400 28px/36px var(--font-mono)}.t-dage{font:400 28px/36px var(--font-mono)}
+.t-kidtitle{font:700 72px/88px var(--font-ui)}.t-kidlabel{font:700 48px/60px var(--font-ui)}
+.tile{position:absolute;width:320px;height:180px;border-radius:var(--radius-md);background:var(--tile);color:var(--tile-ink);padding:var(--space-3) 24px;display:flex;flex-direction:column;justify-content:space-between}
+.tile.focus{background:var(--tile-focus);transform:scale(1.08);box-shadow:var(--focus-ring);z-index:2}
+.tl{font:400 28px/36px var(--font-ui)}
+.st{font:400 28px/36px var(--font-mono);color:var(--ink-muted)}
+.st.stale{color:var(--ink-stale)}
+.orb{border-radius:50%;position:relative}
+.sw{display:flex;gap:10px;padding:10px 16px;align-items:center;flex-wrap:wrap}
+.sw button{font:700 14px var(--font-ui);background:transparent;color:var(--ink);border:2px solid var(--line);border-radius:var(--radius-pill);padding:4px 14px;cursor:pointer}
+.sw button[aria-pressed=true]{background:var(--ink);color:var(--field);border-color:var(--ink)}
+.sw button:focus-visible{outline:none;box-shadow:var(--focus-ring)}
+.pill{display:inline-block;border:3px solid var(--line);border-radius:var(--radius-pill);padding:4px 24px;font:700 28px/36px var(--font-ui);color:var(--ink)}
+
+.stars{position:absolute;inset:0;pointer-events:none;display:none}
+[data-theme=home] .stars,[data-theme=home]>.stars{display:block}
+.stars i{position:absolute;display:block;background:var(--ink-muted);animation:twinkle var(--dur-twinkle) steps(2,jump-none) infinite}
+@keyframes twinkle{0%{opacity:.9}100%{opacity:.35}}
+@media (prefers-reduced-motion:reduce){.stars i{animation:none}}
+</style></head><body><div style="background:var(--field);color:var(--ink);min-height:470px"><style>
+.w{padding:16px}.h{font:700 22px/1.3 var(--font-ui);margin:0 0 4px}.p{font:14px/1.5 var(--font-ui);color:var(--ink-muted);margin:0 0 14px}
+.g{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+button.b{font:inherit;text-align:left;background:var(--tile);color:var(--tile-ink);border:2px solid var(--line);border-radius:var(--radius-md);padding:12px 14px;cursor:pointer}
+button.b:focus-visible{outline:none;box-shadow:var(--focus-ring)}
+button.b b{display:block;font:700 17px/1.3 var(--font-ui)}button.b span{font:13px/1.4 var(--font-mono);color:var(--ink-muted)}
+.row{display:flex;gap:12px;align-items:center;margin-top:16px;flex-wrap:wrap}
+input[type=text]{font:14px var(--font-mono);background:var(--tile);color:var(--tile-ink);border:2px solid var(--line);border-radius:var(--radius-sm);padding:8px 10px;width:300px}
+input[type=text]:focus-visible{outline:none;box-shadow:var(--focus-ring)}
+label{font:14px var(--font-ui);color:var(--ink-muted)}
+#out{font:14px var(--font-mono);color:var(--ink)}
+</style><div class="w"><p class="h">Press a button</p><p class="p">Sine plus a quiet triangle, 5 ms attack, about 180 ms decay. Click once to start the audio. Levels are digital: turn your volume down first.</p><div class="g" id="grid"></div><div class="row"><input type="text" id="host" value="device-metrics-us.amazon.com" aria-label="hostname"><button class="b" id="hear" style="width:auto"><b>Caught call</b><span>hash picks the note</span></button><button class="b" id="flood" style="width:auto"><b>Flood test</b><span>24 calls in 1.7 s</span></button><label><input type="checkbox" id="k"> Kids (−6 dB)</label></div><p id="out" class="p" style="margin-top:12px"></p></div><script>
+let ac;const N={D4:293.66,E4:329.63,Fs4:369.99,A4:440,B4:493.88,D5:587.33,E5:659.25,Fs5:739.99,A5:880,B5:987.77};
+const EV=[['D-pad Left','D4',[[N.D4,0]]],['D-pad Down','E4',[[N.E4,0]]],['D-pad Right','F#4',[[N.Fs4,0]]],['D-pad Up','A4',[[N.A4,0]]],
+['Select','D5 + D4 (-12 dB)',[[N.D5,0],[N.D4,0,.25]]],['Back','E4 then D4',[[N.E4,0],[N.D4,.09]]],['Home','D4 + A4',[[N.D4,0],[N.A4,0]]],['Voice start','D4 then A4',[[N.D4,0],[N.A4,.11]]],
+['Voice end','A4 then D4',[[N.A4,0],[N.D4,.11]]],['Failed','A4 then E4',[[N.A4,0],[N.E4,.12]]]];
+const CAUGHT=[['B4',N.B4],['D5',N.D5],['E5',N.E5],['F#5',N.Fs5],['A5',N.A5],['B5',N.B5]];
+const kids=()=>document.getElementById('k').checked?.5:1;
+function ctxo(){if(!ac)ac=new (window.AudioContext||window.webkitAudioContext)();if(ac.state==='suspended')ac.resume();return ac}
+function tone(f,t0,lvl){const a=ctxo(),o=a.createOscillator(),o2=a.createOscillator(),g=a.createGain(),g2=a.createGain();o.type='sine';o2.type='triangle';o.frequency.value=f;o2.frequency.value=f;g2.gain.value=.25;
+ g.gain.setValueAtTime(0,t0);g.gain.linearRampToValueAtTime(lvl*kids(),t0+.005);g.gain.setTargetAtTime(0,t0+.005,.18);o.connect(g);o2.connect(g2);g2.connect(g);g.connect(a.destination);o.start(t0);o2.start(t0);o.stop(t0+.7);o2.stop(t0+.7)}
+const grid=document.getElementById('grid');
+EV.forEach(e=>{const b=document.createElement('button');b.className='b';b.innerHTML='<b>'+e[0]+'</b><span>'+e[1]+'</span>';b.onclick=()=>{const a=ctxo(),t=a.currentTime+.02;e[2].forEach(n=>tone(n[0],t+(n[1]||0),(n[2]||1)*.251))};grid.appendChild(b)});
+function hash(s){let h=2166136261;for(const c of s){h^=c.charCodeAt(0);h=Math.imul(h,16777619)>>>0}return h}
+function caught(host,t){const n=CAUGHT[hash(host)%6];tone(n[1],t,.126);return n[0]}
+document.getElementById('hear').onclick=()=>{const h=document.getElementById('host').value||'x';const n=caught(h,ctxo().currentTime+.02);document.getElementById('out').textContent=h+'  →  '+n};
+document.getElementById('flood').onclick=()=>{const a=ctxo(),t0=a.currentTime+.05,seen={};let played=0,dropped=0;
+ for(let i=0;i<24;i++){const t=i*.07,slot=Math.ceil(t/.25)*.25,sec=Math.floor(slot);seen[sec]=seen[sec]||{};if(seen[sec][slot]||Object.keys(seen[sec]).length>=3){dropped++;continue}seen[sec][slot]=1;caught('host'+i+'.example.net',t0+slot);played++}
+ document.getElementById('out').textContent='24 calls in 1.7 s → '+played+' tones on the 250 ms grid, '+dropped+' silent (they still dissolve)'};
+</script></div></body></html>

@@ -13,6 +13,7 @@ final class Comet {
     private static final double MAX_TARGET_GRAVITY = 80000000.0, BOOST_ACCELERATION = 24.0;
     private static final double TARGET_SPEED = 180.0, TARGET_SWAY = 46.0;
     private static final double NATURAL_CAPTURE_RADIUS = 190.0, NATURAL_CAPTURE_DELAY = 0.20;
+    private static final double SETTLE_RADIUS = 140.0, SETTLE_RATE = 3.0;
     private static final int HISTORY = 160;
     private final float[] trailX = new float[HISTORY], trailY = new float[HISTORY];
     private int trailHead, trailSize;
@@ -153,6 +154,21 @@ final class Comet {
         }
         ax += boosterX * BOOST_ACCELERATION;
         ay += boosterY * BOOST_ACCELERATION;
+
+        // A comet caught at speed swung out on a long ellipse, hundreds of px from its star and off the screen while the star's
+        // name showed (seen on the stick, 21 Dec 2026). While it is bound to a star and nobody is pushing, the outward part of
+        // its speed is eased beyond SETTLE_RADIUS, so each swing reaches less far. Nothing snaps: inward and sideways speed are
+        // untouched, and a push or a let-go switches this off.
+        if (bound >= 0 && boosterX == 0.0 && boosterY == 0.0) {
+            double rx = x - focusX, ry = y - focusY, r = Math.sqrt(rx * rx + ry * ry);
+            if (r > SETTLE_RADIUS) {
+                double outward = (vx * rx + vy * ry) / r;
+                if (outward > 0.0) {
+                    double k = SETTLE_RATE * Math.min(1.0, (r - SETTLE_RADIUS) / SETTLE_RADIUS);
+                    ax -= k * outward * rx / r; ay -= k * outward * ry / r;
+                }
+            }
+        }
 
         double hx = x - homeX, hy = y - homeY;
         double homeR2 = hx * hx + hy * hy;

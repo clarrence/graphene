@@ -1,0 +1,44 @@
+{
+ "valid": true,
+ "name": "12-friend-world",
+ "port": 5606,
+ "shots": [
+  {
+   "shot": "01-door.png",
+   "focus": "tv.graphene/tv.graphene.MainActivity"
+  },
+  {
+   "shot": "02-clue.png",
+   "focus": "tv.graphene/tv.graphene.MainActivity"
+  },
+  {
+   "shot": "03-arriving.png",
+   "focus": "tv.graphene/tv.graphene.MainActivity"
+  },
+  {
+   "shot": "04-world.png",
+   "focus": "tv.graphene/tv.graphene.MainActivity"
+  },
+  {
+   "shot": "05-next-city.png",
+   "focus": "tv.graphene/tv.graphene.MainActivity"
+  },
+  {
+   "shot": "06-plus-hour.png",
+   "focus": "tv.graphene/tv.graphene.MainActivity"
+  },
+  {
+   "shot": "07-after-back.png",
+   "focus": "tv.graphene/tv.graphene.MainActivity"
+  }
+ ],
+ "frames": {
+  "Total frames rendered": "641",
+  "50th percentile": "150ms",
+  "90th percentile": "250ms",
+  "99th percentile": "350ms"
+ },
+ "draws_in_last_10s": 112,
+ "crashes": 0,
+ "crash_head": []
+}

@@ -1,0 +1,117 @@
+{
+ "valid": true,
+ "name": "08-stargazing-enter",
+ "port": 5606,
+ "shots": [
+  {
+   "shot": "01-after-up.png",
+   "focus": "tv.graphene/tv.graphene.MainActivity"
+  },
+  {
+   "shot": "02-after-up-up.png",
+   "focus": "tv.graphene/tv.graphene.MainActivity"
+  },
+  {
+   "shot": "03-push-1s.png",
+   "focus": "tv.graphene/tv.graphene.MainActivity"
+  },
+  {
+   "shot": "04-push-3s.png",
+   "focus": "tv.graphene/tv.graphene.MainActivity"
+  },
+  {
+   "shot": "05-9s.png",
+   "focus": "tv.graphene/tv.graphene.MainActivity"
+  },
+  {
+   "shot": "06-24s.png",
+   "focus": "tv.graphene/tv.graphene.MainActivity"
+  },
+  {
+   "shot": "07-after-back.png",
+   "focus": "tv.graphene/tv.graphene.MainActivity"
+  }
+ ],
+ "frames": {
+  "Total frames rendered": "615",
+  "50th percentile": "150ms",
+  "90th percentile": "250ms",
+  "99th percentile": "350ms"
+ },
+ "draws_in_last_10s": 144,
+ "crashes": 0,
+ "crash_head": [],
+ "verdicts": [
+  {
+   "sees": "A TV launcher screen showing time 23:01, four names (Dillian, Leilani, Sam, Uncle Lol) with geometric shapes below them, weather info 'Now \u00b7 some cloud', and a bottom bar with 'On-telly voice helper unavailable', 'Sun up in 9 hours', 'Moon growing, full on Christmas Eve', 'The shortest day', '6\u00b0 some cloud 9 km/h', and icons for life, toads, and music.",
+   "text_on_text": false,
+   "cut_off": false,
+   "blank": false,
+   "system_dialog": false,
+   "odd": "",
+   "shot": "01-after-up.png",
+   "focus": "tv.graphene/tv.graphene.MainActivity"
+  },
+  {
+   "sees": "A star map showing Mars, Jupiter, Pole Star, east and west labels, time markers (9am, 12pm, 3pm, 6pm, 9pm, 3am, 6am, 9am, 12pm), and the text 'On-telly voice helper unavailable' at the bottom.",
+   "text_on_text": false,
+   "cut_off": true,
+   "blank": false,
+   "system_dialog": false,
+   "odd": "",
+   "shot": "02-after-up-up.png",
+   "focus": "tv.graphene/tv.graphene.MainActivity"
+  },
+  {
+   "sees": "The screen displays a starry night sky with constellations, a moon, and text including 'the sun at midsummer' and time markers like '1pm', '3pm', and '6am'",
+   "text_on_text": false,
+   "cut_off": true,
+   "blank": false,
+   "system_dialog": false,
+   "odd": "text partially cut off on left edge",
+   "shot": "03-push-1s.png",
+   "focus": "tv.graphene/tv.graphene.MainActivity"
+  },
+  {
+   "sees": "A star map showing celestial objects like the Plough, Dubhe, Mars, Jupiter, the Lion, Pole Star, Cassiopeia, Capella, the Twins, Regulus, Saturn, Aldebaran, Betelgeuse, Pollux, Castor, Procyon, Schedar, and The Moon with labels.",
+   "text_on_text": false,
+   "cut_off": false,
+   "blank": false,
+   "system_dialog": false,
+   "odd": "",
+   "shot": "04-push-3s.png",
+   "focus": "tv.graphene/tv.graphene.MainActivity"
+  },
+  {
+   "sees": "The screen displays a star map with labeled stars including Jupiter, Saturn, Pollux, Castor (the Twins), Procyon, Capella, Betelgeuse, Orion, the hunter, Sirius, and Aldebaran (described as 'the Bull's eye, an orange giant, about 65 light years away').",
+   "text_on_text": false,
+   "cut_off": false,
+   "blank": false,
+   "system_dialog": false,
+   "odd": "",
+   "shot": "05-9s.png",
+   "focus": "tv.graphene/tv.graphene.MainActivity"
+  },
+  {
+   "sees": "A star map showing celestial objects like Capella, the Plough, Mars, Jupiter, and Saturn with labels such as 'the Lion', 'the Twins', and 'Orion, the hunter'",
+   "text_on_text": false,
+   "cut_off": false,
+   "blank": false,
+   "system_dialog": false,
+   "odd": "",
+   "shot": "06-24s.png",
+   "focus": "tv.graphene/tv.graphene.MainActivity"
+  },
+  {
+   "sees": "The screen displays a star map with labels like 'the sun at midsummer', 'Mars', 'Pole Star', time markers (9am, 12pm, 3pm, etc.), and 'Today' and 'Tomorrow' indicators.",
+   "text_on_text": false,
+   "cut_off": true,
+   "blank": false,
+   "system_dialog": false,
+   "odd": "",
+   "shot": "07-after-back.png",
+   "focus": "tv.graphene/tv.graphene.MainActivity"
+  }
+ ],
+ "summary": "The tester launched the app to view a star map, navigating through various celestial views with labeled stars and time markers. The interface remained responsive throughout the session without any crashes or system dialogs appearing. No real faults were noticed as all screens displayed content correctly within acceptable frame times."
+}

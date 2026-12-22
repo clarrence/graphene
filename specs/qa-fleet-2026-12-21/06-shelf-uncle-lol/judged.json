@@ -1,0 +1,117 @@
+{
+ "valid": true,
+ "name": "06-shelf-uncle-lol",
+ "port": 5602,
+ "shots": [
+  {
+   "shot": "01-shelf.png",
+   "focus": "tv.graphene/tv.graphene.MainActivity"
+  },
+  {
+   "shot": "02-right1.png",
+   "focus": "tv.graphene/tv.graphene.MainActivity"
+  },
+  {
+   "shot": "03-right2.png",
+   "focus": "tv.graphene/tv.graphene.MainActivity"
+  },
+  {
+   "shot": "04-right3.png",
+   "focus": "tv.graphene/tv.graphene.MainActivity"
+  },
+  {
+   "shot": "05-right4.png",
+   "focus": "tv.graphene/tv.graphene.MainActivity"
+  },
+  {
+   "shot": "06-down.png",
+   "focus": "tv.graphene/tv.graphene.MainActivity"
+  },
+  {
+   "shot": "07-back-home.png",
+   "focus": "tv.graphene/tv.graphene.MainActivity"
+  }
+ ],
+ "frames": {
+  "Total frames rendered": "366",
+  "50th percentile": "200ms",
+  "90th percentile": "250ms",
+  "99th percentile": "650ms"
+ },
+ "draws_in_last_10s": 88,
+ "crashes": 0,
+ "crash_head": [],
+ "verdicts": [
+  {
+   "sees": "The screen displays a TV launcher interface with sections WATCH (including 'Films & TV not installed'), PLAY, MORE, and LISTEN, showing app icons, time 23:01, and weather details at the bottom.",
+   "text_on_text": false,
+   "cut_off": false,
+   "blank": false,
+   "system_dialog": false,
+   "odd": "",
+   "shot": "01-shelf.png",
+   "focus": "tv.graphene/tv.graphene.MainActivity"
+  },
+  {
+   "sees": "A TV launcher screen showing sections WATCH (Films & TV not installed, YouTube), PLAY (icons), MORE (sliders), LISTEN (NTS, icons), time 23:01, weather 6\u00b0 some cloud 9 km/h, and bottom status life, toads, music: listener off.",
+   "text_on_text": false,
+   "cut_off": false,
+   "blank": false,
+   "system_dialog": false,
+   "odd": "",
+   "shot": "02-right1.png",
+   "focus": "tv.graphene/tv.graphene.MainActivity"
+  },
+  {
+   "sees": "A TV launcher screen showing sections WATCH (Films & TV not installed, YouTube), PLAY (PC games highlighted), MORE (with sliders), LISTEN (NTS, blue diamond, circular icon, yellow face with mic), time 23:01, weather info, and 'On-telly voice helper unavailable' at the bottom.",
+   "text_on_text": false,
+   "cut_off": false,
+   "blank": false,
+   "system_dialog": false,
+   "odd": "",
+   "shot": "03-right2.png",
+   "focus": "tv.graphene/tv.graphene.MainActivity"
+  },
+  {
+   "sees": "A TV launcher screen showing sections WATCH (Films & TV not installed, YouTube icon), PLAY (icons), MORE (Retro games, sliders), LISTEN (NTS, other icons), time 23:01, weather 6\u00b0 some cloud 9 km/h, and bottom status life, toads, music: listener off",
+   "text_on_text": false,
+   "cut_off": false,
+   "blank": false,
+   "system_dialog": false,
+   "odd": "",
+   "shot": "04-right3.png",
+   "focus": "tv.graphene/tv.graphene.MainActivity"
+  },
+  {
+   "sees": "A TV launcher screen showing sections WATCH (Films & TV not installed, YouTube), PLAY (icons), MORE (Settings), LISTEN (NTS, etc.), time 23:01, weather 6\u00b0 some cloud 9 km/h, and bottom status life toads music: listener off",
+   "text_on_text": false,
+   "cut_off": false,
+   "blank": false,
+   "system_dialog": false,
+   "odd": "",
+   "shot": "05-right4.png",
+   "focus": "tv.graphene/tv.graphene.MainActivity"
+  },
+  {
+   "sees": "A TV launcher screen showing sections WATCH (Films & TV not installed, YouTube), PLAY (icons), MORE (sliders), and LISTEN (NTS, blue diamond, circular icon, highlighted \u00d3r\u00f3 icon) with time 23:01, weather info, and status bar elements",
+   "text_on_text": false,
+   "cut_off": false,
+   "blank": false,
+   "system_dialog": false,
+   "odd": "",
+   "shot": "06-down.png",
+   "focus": "tv.graphene/tv.graphene.MainActivity"
+  },
+  {
+   "sees": "A TV launcher screen showing time 23:01, Monday 21 December, four icons labeled Dillian (triangle), Leilani (circle), Sam (square), Uncle Lol (blue semicircle), and status text at the bottom including 'life', 'toads', 'music: listener off', 'Sun up in 9 hours', 'Moon growing, full on Christmas Eve', 'The shortest day', '6\u00b0 some cloud 9 km/h'",
+   "text_on_text": false,
+   "cut_off": false,
+   "blank": false,
+   "system_dialog": false,
+   "odd": "",
+   "shot": "07-back-home.png",
+   "focus": "tv.graphene/tv.graphene.MainActivity"
+  }
+ ],
+ "summary": "The tester navigated through the TV launcher's WATCH, PLAY, MORE, and LISTEN sections before returning to the home screen showing user profiles. The interface remained stable with no crashes or system dialogs appearing during the session. No real faults were noticed as all screens displayed correctly with consistent content."
+}

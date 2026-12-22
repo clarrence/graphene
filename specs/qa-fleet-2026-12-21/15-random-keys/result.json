@@ -1,0 +1,24 @@
+{
+ "valid": true,
+ "name": "15-random-keys",
+ "port": 5604,
+ "shots": [
+  {
+   "shot": "01-after-220-keys.png",
+   "focus": "tv.graphene/tv.graphene.MainActivity"
+  },
+  {
+   "shot": "02-after-backs.png",
+   "focus": "tv.graphene/tv.graphene.MainActivity"
+  }
+ ],
+ "frames": {
+  "Total frames rendered": "868",
+  "50th percentile": "200ms",
+  "90th percentile": "300ms",
+  "99th percentile": "400ms"
+ },
+ "draws_in_last_10s": 139,
+ "crashes": 0,
+ "crash_head": []
+}

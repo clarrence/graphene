@@ -1,0 +1,36 @@
+{
+ "valid": true,
+ "name": "07-big-sky",
+ "port": 5604,
+ "shots": [
+  {
+   "shot": "01-sky.png",
+   "focus": "tv.graphene/tv.graphene.MainActivity"
+  },
+  {
+   "shot": "02-later.png",
+   "focus": "tv.graphene/tv.graphene.MainActivity"
+  },
+  {
+   "shot": "03-later2.png",
+   "focus": "tv.graphene/tv.graphene.MainActivity"
+  },
+  {
+   "shot": "04-now.png",
+   "focus": "tv.graphene/tv.graphene.MainActivity"
+  },
+  {
+   "shot": "05-down-again.png",
+   "focus": "tv.graphene/tv.graphene.MainActivity"
+  }
+ ],
+ "frames": {
+  "Total frames rendered": "346",
+  "50th percentile": "200ms",
+  "90th percentile": "300ms",
+  "99th percentile": "400ms"
+ },
+ "draws_in_last_10s": 89,
+ "crashes": 0,
+ "crash_head": []
+}

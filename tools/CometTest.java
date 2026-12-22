@@ -181,12 +181,15 @@ public final class CometTest {
             named.home(0f, 0f);
             double nearest = distance;
             boolean arrived = false, stayedBoundBeyondLabelRadius = false;
+            double widestAfterArrival = 0, widestLate = 0;
             for (int i = 0; i < 4000; i++) {
                 named.advance(25, x, y, visible);
                 double r = Math.hypot(named.x, named.y);
                 nearest = Math.min(nearest, r);
                 arrived |= named.bound == 0;
                 stayedBoundBeyondLabelRadius |= arrived && r > 400 && named.bound == 0;
+                if (arrived) widestAfterArrival = Math.max(widestAfterArrival, r);
+                if (arrived && i >= 3000) widestLate = Math.max(widestLate, r);
                 check(Float.isFinite(named.x) && Float.isFinite(named.y), "named orbit became non-finite");
             }
             Comet toSun = new Comet();
@@ -205,7 +208,11 @@ public final class CometTest {
             check(reachedSun, "a spoken Sun destination was not captured as an orbit");
             check(nearest < 160 && arrived, "named target was missed at distance " + distance
                     + " (nearest=" + nearest + ", bound=" + named.bound + ", final=" + named.x + "," + named.y + ")");
-            if (distance >= 1000) check(stayedBoundBeyondLabelRadius, "named orbit lost binding outside the label radius at distance " + distance);
+            // Either it never swings past the label radius (orbits now settle), or it stays bound out there.
+            if (distance >= 1000) check(stayedBoundBeyondLabelRadius || widestAfterArrival <= 400,
+                    "named orbit lost binding outside the label radius at distance " + distance);
+            check(named.bound == 0, "a settled named orbit came unbound at distance " + distance);
+            check(widestLate < 300, "a named orbit still swings off screen after settling: " + widestLate + " px at distance " + distance);
         }
         Comet returner = new Comet();
         returner.home(0f, 0f);

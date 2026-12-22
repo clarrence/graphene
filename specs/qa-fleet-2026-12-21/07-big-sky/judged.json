@@ -1,0 +1,89 @@
+{
+ "valid": true,
+ "name": "07-big-sky",
+ "port": 5604,
+ "shots": [
+  {
+   "shot": "01-sky.png",
+   "focus": "tv.graphene/tv.graphene.MainActivity"
+  },
+  {
+   "shot": "02-later.png",
+   "focus": "tv.graphene/tv.graphene.MainActivity"
+  },
+  {
+   "shot": "03-later2.png",
+   "focus": "tv.graphene/tv.graphene.MainActivity"
+  },
+  {
+   "shot": "04-now.png",
+   "focus": "tv.graphene/tv.graphene.MainActivity"
+  },
+  {
+   "shot": "05-down-again.png",
+   "focus": "tv.graphene/tv.graphene.MainActivity"
+  }
+ ],
+ "frames": {
+  "Total frames rendered": "346",
+  "50th percentile": "200ms",
+  "90th percentile": "300ms",
+  "99th percentile": "400ms"
+ },
+ "draws_in_last_10s": 89,
+ "crashes": 0,
+ "crash_head": [],
+ "verdicts": [
+  {
+   "sees": "Time 23:01, four shapes labeled Dillian (triangle), Leilani (circle), Sam (square), Uncle Lol (semicircle), weather label 'Now \u00b7 some cloud', bottom text 'On-telly voice helper unavailable', 'Sun up in 9 hours \u00b7 Moon growing, full on Christmas Eve \u00b7 The shortest day', and '6\u00b0 some cloud 9 km/h'",
+   "text_on_text": false,
+   "cut_off": false,
+   "blank": false,
+   "system_dialog": false,
+   "odd": "",
+   "shot": "01-sky.png",
+   "focus": "tv.graphene/tv.graphene.MainActivity"
+  },
+  {
+   "sees": "A TV launcher screen showing the time 23:01, a moon, stars, a horizon with city lights, four geometric shapes labeled Dillian, Leilani, Sam, and Uncle Lol, a weather note 'Midnight tonight \u00b7 clear', and bottom text including 'Sun up in 9 hours \u00b7 Moon growing, full on Christmas Eve \u00b7 The shortest day' and '6\u00b0 some cloud 9 km/h'",
+   "text_on_text": false,
+   "cut_off": false,
+   "blank": false,
+   "system_dialog": false,
+   "odd": "",
+   "shot": "02-later.png",
+   "focus": "tv.graphene/tv.graphene.MainActivity"
+  },
+  {
+   "sees": "A TV launcher screen showing time 23:01, a moon, stars, four shapes labeled Dillian, Leilani, Sam, Uncle Lol, weather text 'Midnight tonight \u00b7 clear', and bottom text including 'On-telly voice helper unavailable', 'Sun up in 9 hours \u00b7 Moon growing, full on Christmas Eve \u00b7 The shortest day', and '6\u00b0 some cloud 9 km/h'",
+   "text_on_text": false,
+   "cut_off": false,
+   "blank": false,
+   "system_dialog": false,
+   "odd": "",
+   "shot": "03-later2.png",
+   "focus": "tv.graphene/tv.graphene.MainActivity"
+  },
+  {
+   "sees": "A TV launcher screen showing time 23:01, names Dillian, Leilani, Sam, Uncle Lol with geometric shapes, 'Sun down 16:04', and bottom text 'Sun up in 9 hours \u00b7 Moon growing, full on Christmas Eve \u00b7 The shortest day' with weather info",
+   "text_on_text": false,
+   "cut_off": false,
+   "blank": false,
+   "system_dialog": false,
+   "odd": "",
+   "shot": "04-now.png",
+   "focus": "tv.graphene/tv.graphene.MainActivity"
+  },
+  {
+   "sees": "A TV launcher screen showing time 23:01, date Monday 21 December, weather info including 'Sun up in 9 hours', 'Moon growing, full on Christmas Eve', 'The shortest day', temperature '6\u00b0 some cloud 9 km/h', and four icons labeled Dillian (yellow triangle), Leilani (black circle), Sam (black square), Uncle Lol (black semicircle) with time markers 8am and 4pm.",
+   "text_on_text": false,
+   "cut_off": false,
+   "blank": false,
+   "system_dialog": false,
+   "odd": "",
+   "shot": "05-down-again.png",
+   "focus": "tv.graphene/tv.graphene.MainActivity"
+  }
+ ],
+ "summary": "The tester pressed keys on the TV launcher, resulting in zero crashes and consistent frame times between 200ms and 400ms. The vision model successfully described five sequential screenshots showing the home screen with changing weather details and time markers. No real faults were noticed during this valid run."
+}

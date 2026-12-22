@@ -1,0 +1,117 @@
+{
+ "valid": true,
+ "name": "16-voice-words",
+ "port": 5606,
+ "shots": [
+  {
+   "shot": "01-moon.png",
+   "focus": "tv.graphene/tv.graphene.MainActivity"
+  },
+  {
+   "shot": "02-saturn.png",
+   "focus": "tv.graphene/tv.graphene.MainActivity"
+  },
+  {
+   "shot": "03-what-is-the-weather.png",
+   "focus": "tv.graphene/tv.graphene.MainActivity"
+  },
+  {
+   "shot": "04-play-music.png",
+   "focus": "tv.graphene/tv.graphene.MainActivity"
+  },
+  {
+   "shot": "05-blah-blah-nonsense.png",
+   "focus": "tv.graphene/tv.graphene.MainActivity"
+  },
+  {
+   "shot": "06-friend.png",
+   "focus": "tv.graphene/tv.graphene.MainActivity"
+  },
+  {
+   "shot": "07-home.png",
+   "focus": "tv.graphene/tv.graphene.MainActivity"
+  }
+ ],
+ "frames": {
+  "Total frames rendered": "516",
+  "50th percentile": "200ms",
+  "90th percentile": "350ms",
+  "99th percentile": "450ms"
+ },
+ "draws_in_last_10s": 97,
+ "crashes": 0,
+ "crash_head": [],
+ "verdicts": [
+  {
+   "sees": "A TV launcher screen showing time 23:04, date Monday 21 December, four icons labeled Dillian (yellow triangle), Leilani (black circle), Sam (black square), Uncle Lol (black semicircle), and bottom text including 'life', 'toads', 'music: listener off', 'Sun up in 9 hours', 'Moon growing, full on Christmas Eve', 'The shortest day', '6\u00b0 some cloud 9 km/h'",
+   "text_on_text": false,
+   "cut_off": false,
+   "blank": false,
+   "system_dialog": false,
+   "odd": "",
+   "shot": "01-moon.png",
+   "focus": "tv.graphene/tv.graphene.MainActivity"
+  },
+  {
+   "sees": "A TV launcher screen showing time 23:05, date Monday 21 December, weather icons for Dillian (yellow triangle), Leilani (black circle), Sam (black square), Uncle Lol (black semicircle), and bottom status bar with 'life', 'toads', 'music: listener off', 'Sun up in 9 hours', 'Moon growing, full on Christmas Eve', 'The shortest day', '6\u00b0 some cloud 9 km/h'",
+   "text_on_text": false,
+   "cut_off": false,
+   "blank": false,
+   "system_dialog": false,
+   "odd": "",
+   "shot": "02-saturn.png",
+   "focus": "tv.graphene/tv.graphene.MainActivity"
+  },
+  {
+   "sees": "A TV launcher screen showing time 23:05, date Monday 21 December, icons for Dillian (yellow triangle), Leilani (black circle), Sam (black square), Uncle Lol (black semicircle), and bottom text including 'life', 'toads', 'music: listener off', 'Sun up in 9 hours', 'Moon growing, full on Christmas Eve', 'The shortest day', '6\u00b0 some cloud 9 km/h'.",
+   "text_on_text": false,
+   "cut_off": false,
+   "blank": false,
+   "system_dialog": false,
+   "odd": "",
+   "shot": "03-what-is-the-weather.png",
+   "focus": "tv.graphene/tv.graphene.MainActivity"
+  },
+  {
+   "sees": "The screen displays the time 23:05, date Monday 21 December, four shapes labeled Dillian (yellow triangle), Leilani (black circle), Sam (black square), Uncle Lol (black semicircle), and the text 'That would not open' at the bottom with status bar details like 'Sun up in 9 hours' and '6\u00b0 some cloud 9 km/h'.",
+   "text_on_text": false,
+   "cut_off": false,
+   "blank": false,
+   "system_dialog": false,
+   "odd": "",
+   "shot": "04-play-music.png",
+   "focus": "tv.graphene/tv.graphene.MainActivity"
+  },
+  {
+   "sees": "A TV launcher screen showing time 23:05, date Monday 21 December, weather icons for Dillian (yellow triangle), Leilani (black circle), Sam (black square), Uncle Lol (black semicircle), and bottom text including 'life', 'toads', 'music: listener off', 'Sun up in 9 hours', 'Moon growing, full on Christmas Eve', 'The shortest day', '6\u00b0 some cloud 9 km/h'",
+   "text_on_text": false,
+   "cut_off": false,
+   "blank": false,
+   "system_dialog": false,
+   "odd": "",
+   "shot": "05-blah-blah-nonsense.png",
+   "focus": "tv.graphene/tv.graphene.MainActivity"
+  },
+  {
+   "sees": "A TV launcher screen showing time 23:05, date Monday 21 December, weather icons for Dillian (yellow triangle), Leilani (black circle), Sam (black square), Uncle Lol (black semicircle), and bottom status bar with 'life', 'toads', 'music: listener off', 'Sun up in 9 hours', 'Moon growing, full on Christmas Eve', 'The shortest day', '6\u00b0 some cloud 9 km/h'",
+   "text_on_text": false,
+   "cut_off": false,
+   "blank": false,
+   "system_dialog": false,
+   "odd": "",
+   "shot": "06-friend.png",
+   "focus": "tv.graphene/tv.graphene.MainActivity"
+  },
+  {
+   "sees": "A TV launcher screen showing time 23:05, date Monday 21 December, weather icons with names Dillian (yellow triangle), Leilani (black circle), Sam (black square), Uncle Lol (black semicircle), and bottom text including 'life', 'toads', 'music: listener off', 'Sun up in 9 hours', 'Moon growing, full on Christmas Eve', 'The shortest day', '6\u00b0 some cloud 9 km/h'",
+   "text_on_text": false,
+   "cut_off": false,
+   "blank": false,
+   "system_dialog": false,
+   "odd": "",
+   "shot": "07-home.png",
+   "focus": "tv.graphene/tv.graphene.MainActivity"
+  }
+ ],
+ "summary": "The tester pressed keys on the TV launcher, cycling through various screens that displayed consistent time, date, weather icons, and status bar text without any crashes. No system dialogs appeared, and no screens were blank or cut off during the sequence. There are no real faults to list as all visual elements remained stable and readable throughout the test run."
+}

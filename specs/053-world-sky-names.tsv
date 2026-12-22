@@ -1,0 +1,288 @@
+# The world's names for the bodies in stargazing. One row per line that may be drawn. Spec: specs/053-world-sky-names.md
+# Columns (tab): body | lead | name | meaning | source key | words that must be found on the source page (;; between) | confidence
+# The drawn line is "lead, name: meaning" (or "lead: meaning" when the source gives no name in Latin script).
+# tools/sky_names.py check  fetches each page and looks for the words;  tools/sky_names.py bake  writes them into SkyNames.java.
+Sirius	in China	Tiānláng	the Celestial Wolf	S:chinese/index.json	Tiānláng;;Celestial Wolf	high
+Sirius	to the Boorong	Warepil	the wedge-tailed eagle	S:boorong/description.md	Warepil | Wedge tailed eagle | Sirius	high
+Sirius	to the Sotho	Kgogamashego	drawer up of the night	ASSA	The Sotho knew it as Kgogamashego, “Drawer Up of the Night”	high
+Sirius	in Hawaiian	‘A‘a	burning brightly	HOK	‘A‘a ("Burning brightly")	high
+Sirius	to the Anutans	Te Tino A Manu	the bird's body	S:anutan/description.md	Sirius is `The Bird's Body` (_Te Tino A Manu_)	high
+Arcturus	in Hawaiian	Hokule‘a	star of gladness	HOK	Hokule'a ("Star of Gladness"	high
+Arcturus	in China	Dàjiǎo	the Great Horn	S:chinese/index.json	Dàjiǎo;;Great Horn	high
+Arcturus	in India	Svātī	the honest one	S:indian/index.json	Svātī;;The honest one	high
+Arcturus	to the Sámi	Favdna	the hunter who aims at the elk	S:sami/description.md	is the star Arcturus, and represents the Hunter who aims at the elk	high
+Vega	in Arabic, before Islam		the swooping eagle	IAU	al-waqi', "the Swooping Eagle	high
+Vega	in China	Zhinǚ	the Weaving Girl	S:chinese/index.json	Zhinǚ;;Weaving Girl	high
+Vega	to the Boorong	Neilloan	the mallee fowl	S:boorong/description.md	Neilloan | Mallee fowl	high
+Vega	in India	Abhijit	the invincible one	S:indian/index.json	Abhijit;;The invincible one	high
+Capella	in Hawaiian	Hoku-lei	star-wreath	HOK	Hoku-lei ("Star-Wreath")	high
+Capella	to the Boorong	Purra	the red kangaroo	S:boorong/description.md	Purra |Red kangaroo | Capella	high
+Capella	to the Zulu	iNtshola	the cattle thief	ASSA	The Zulu call it iNtshola, “The Cattle Thief”	high
+Rigel	in Arabic	rijl al-jauza'	the foot of al-jauza'	IAU	rijl al-jauza', the Foot of al-jauza'	high
+Rigel	in Hawaiian	Puana-kau	suspended blossom	HOK	Puana-kau ("Suspended Blossom"	high
+Rigel	to the Boorong	Colowgulloric Warepil	the female eagle, wife of Warepil	S:boorong/index.json	Colowgulloric Warepil;;Female eagle, wife of Warepil	high
+Procyon	to the Anutans	Te Kapakau Pakatokerau	the north wing	S:anutan/description.md	Procyon is `The North Wing` (_Te Kapakau Pakatokerau_)	high
+Procyon	to the /Xam		the male eland	ASSA	Procyon. The /Xam Bushmen considered it “The Male Eland”	high
+Betelgeuse	in Arabic	yad al-jauza'	the hand of al-jauza'	IAU	yad al-jauza', "the Hand of al-jauza'"	high
+Betelgeuse	in Hawaiian	Kauluakoko	brilliant red star	HOK	Kauluakoko ("Brilliant red star"	high
+Betelgeuse	in India	Ārdrā	the moist one	S:indian/index.json	Ārdrā;;The moist one	high
+Altair	in Arabic		the flying eagle	IAU	α Aql Altair Aql Applied with various spellings since medieval times, from an abbreviation of its Arabic name;;"the Flying Ea	high
+Altair	to the Boorong	Totyarguil	the purple-crowned lorikeet	S:boorong/description.md	Totyarguil |Purple crowned lorikeet | Altair	high
+Altair	to the Anutans	Te Aamonga	the carrying stick	S:anutan/description.md	Altair is `The Carrying Stick` (_Te Aamonga_)	high
+Altair	in India	Śravaṇa	the ear	S:indian/index.json	Śravaṇa;;The Ear	high
+Aldebaran	in Arabic	al-dabaran	possibly the follower	IAU	al-dabaran, possibly meaning "the Follower,"	high
+Aldebaran	in Hawaiian	Hoku'ula	red star	HOK	Hoku'ula ("Red star")	high
+Aldebaran	to the Boorong	Gellarlec	the pink cockatoo	S:boorong/index.json	Gellarlec;;Pink cockatoo	high
+Aldebaran	in India	Rohiṇī	the spirited one	S:indian/index.json	Rohiṇī;;The spirited one	high
+Aldebaran	to the /Xam		the male hartebeest	ASSA	The /Xam Bushmen saw Aldebaran as “The Male Hartebeest”	high
+Spica	in India	Chitrā	the bright one	S:indian/index.json	Chitrā;;The bright one	high
+Antares	in Hawaiian	Lehuakona	southern lehua blossom	HOK	Lehuakona ("Southern Lehua blossom")	high
+Antares	to the Boorong	Djuit	the red-rumped parrot	S:boorong/index.json	Djuit;;Red-rumped parrot	high
+Antares	in India	Jyeṣṭhā	the eldest one	S:indian/index.json	Jyeṣṭhā;;The eldest one	high
+Antares	to the !Xu		the fire-finishing star	ASSA	Antares. This star was called by the !Xu Bushmen “The Fire-Finishing Star”	high
+Pole Star	in Hawaiian	Hokupa'a	fixed star	HOK	Hokupa'a ("Fixed star")	high
+Pole Star	to the Inuit	Nuuttuittuq	never moves	S:inuit/index.json	"english": "Never Moves", "native": "Nuuttuittuq"	high
+Pole Star	to the Sámi	Boahjenaste	the sky support	S:sami/description.md	_Boahjenaste_, the Sky Support (the star Polaris)	high
+Pole Star	to the Blackfoot		the star that stands still	S:blackfoot/description.md	The North Star is called the `Star that Stands Still`	high
+Pollux	in Hawaiian	Nana-hope	look behind	HOK	Nana-hope ("Look behind")	high
+Pollux	to the Boorong	Wanjel	the long-necked tortoise	S:boorong/description.md	Wanjel | Long-necked tortoise | Pollux	high
+Castor	in Hawaiian	Nana-mua	look forward	HOK	Nana-mua ("Look forward")	high
+Castor	to the Boorong	Yurree	the fan-tailed cockatoo	S:boorong/description.md	Yurree | Fan-tailed cockatoo | Castor	high
+Deneb	in Arabic		tail	IAU	α Cyg Deneb Cyg "Tail" in Arabic	high
+Deneb	in China, part of	Tiānjīn	the Celestial Ford	S:chinese/index.json	Tiānjīn;;Celestial Ford IV	high
+Regulus	in India	Maghā	the bountiful one	S:indian/index.json	Maghā;;The bountiful one	high
+Dubhe	in Hawaiian	Hiku-kahi	seven-one	HOK	Hiku-kahi ["Seven-one" / Dubhe]	high
+Dubhe	in China		the Celestial Pivot	S:chinese/index.json	The Celestial Pivot	high
+Schedar	in Arabic	al-sadr	the breast	IAU	al-sadr, "the breast,"	high
+Fomalhaut	in China	Běiluò Shīmén	north gate of the military camp	S:chinese/index.json	Běiluò Shīmén;;North Gate of the Military Camp	high
+Elnath	in Arabic	al-naṭh	the butting, with the horns	IAU	al-naṭh, "the Butting (with the horns),"	high
+Alnilam	in Arabic, the belt	al-nizam	the string of pearls	IAU	al-nizam, "the String of Pearls,"	high
+Mintaka	in Arabic, the belt	mintaqat al-jauza'	the belt of al-jauza'	IAU	mintaqat al-jauza', "the B	high
+Alioth	in Arabic	al-jaun	the black horse, or bull	IAU	al-jaun, "the Black Horse, or Bull,"	high
+Alioth	in China		the Jade Sighting-Tube	S:chinese/index.json	The Jade Sighting-Tube	high
+Alkaid	in Arabic	al-qa'id	the leader	IAU	al-qa'id, "the Leader"	high
+Alkaid	in China		the Twinkling Brilliance	S:chinese/index.json	The Twinkling Brilliance	high
+Mizar	in China		the Opener of Heat	S:chinese/index.json	The Opener of Heat	high
+Merak	in China		the Celestial Rotating Jade	S:chinese/index.json	The Celestial Rotating Jade	high
+Phecda	in China		the Celestial Shining Pearl	S:chinese/index.json	The Celestial Shining Pearl	high
+Megrez	in China		the Celestial Balance	S:chinese/index.json	The Celestial Balance	high
+Mirfak	in Arabic	mirfaq al-thurayya	the elbow of the Pleiades	IAU	mirfaq al-thurayya, "the Elbow of the Pleiades,"	high
+Alhena	in Arabic	al-bana	possibly the mark on a camel's neck	IAU	al-bana, possibly meaning "the Mark on the Neck of a	high
+Hamal	in Arabic, its constellation	al-hamal	the lamb	IAU	al-hamal, "the Lamb"	high
+Almach	in Arabic	ʿanaq al-ard	the caracal	IAU	ʿanaq al-ard, "the Caracal"	high
+Algol	in Arabic	ras al-ghul	the demon's head	IAU	ras al-ghul "the Demon's Head"	high
+Denebola	in Arabic	dhanab al-asad	the lion's tail	IAU	dhanab al-asad, "the Lion's	high
+Denebola	in India	Uttara phālgunī	the latter red one	S:indian/index.json	Uttara phālgunī;;The latter red one	high
+Caph	in Arabic	al-kaff al-khadib	the stained hand	IAU	al-kaff al-khadib "the Stained Hand,"	high
+Alphard	in Arabic	al-fard	the solitary one	IAU	al-fard, "the Solitary One,"	high
+Sadr	in Arabic		breast	IAU	γ Cyg Sadr Cyg "Breast" in Arabic	high
+Eltanin	in Arabic, its constellation	al-tinnīn	the serpent	IAU	al-tinnīn, “the serpent”	high
+Zubeneschamali	in Arabic		the northern claw of the scorpion	IAU	"the Northern Claw (of the Sc	high
+Unukalhai	in Arabic	'unuq al-hayya	the serpent's neck	IAU	'unuq al-hayya, "the Serpent's Neck."	high
+Dschubba	in Arabic	jabhat al-'aqrab	the scorpion's forehead	IAU	jabhat al-'aqrab, "the Scorpion's For	high
+Alphecca	to the Blackfoot, its crown		the lodge of the Spider Man	S:blackfoot/description.md	Lodge of the Spider Man	high
+Alcyone	to the Boorong, the Pleiades	Lamankurrk	girls, young women	S:boorong/index.json	Lamankurrk;;Girls, young women	high
+Alcyone	in Hawaiian, the Pleiades	Makali‘i	little eyes	HOK	Makali‘i ("Little eyes" or "Little stars")	high
+Alcyone	to the Inuit, the Pleiades	Sakiattiak	the breastbone	S:inuit/index.json	"english": "Breastbone", "native": "Sakiattiak"}, "description": "The Pleiades	high
+Alcyone	in India, the Pleiades	Kṛittikā	nurses of Kārtikeya	S:indian/index.json	Kṛittikā;;Nurses of kartiikeya	high
+Alcyone	to the Blackfoot, the Pleiades		the Lost Children, six poor children	S:blackfoot/description.md	(called `Lost Children` or `Bunched Stars`) represent six poor children	high
+Alcyone	to the Sámi, the Pleiades	Rougot	the dog pack	S:sami/description.md	The Pleiades are called _Rougot_ (dog pack)	high
+Alcyone	in Swahili, the Pleiades	Kilimia	the digging stars	ASSA	Kilimia, “The Ploughing Stars” or “The Digging Stars”	high
+Alcyone	to the Namaqua Khoikhoi	Khunuseti	the stars of spring	ASSA	the Pleiades as the “Stars of Spring” and called them the Khunuseti	high
+Alcyone	to the Anutans, the Pleiades	Matariki	small face, or small eyes	S:anutan/description.md	The Pleiades are `Small Face` or `Small Eyes` (_Matariki_)	high
+Orion, the hunter	in Scottish Gaelic	An Sealgair Mòr	the great hunter	LG:663	The great hunter and the Pleiades An Sealgair Mòr agus An Grioglachan	high
+Orion, the hunter	to the Inuit, the belt	Ullaktut	runners, three hunters after the polar bear	S:inuit/index.json	Orion's Belt is Ullaktut, three hunters lost on a hunting trip for Nanuk, the polar bear.;;"english": "Runners"	high
+Orion, the hunter	to the Sámi, the belt	Gallabarneck	the ski runners	S:sami/description.md	_Gallabarneck_ (Orion's belt), the "Ski Runners"	high
+Orion, the hunter	to the Anutans, the belt	Ara Toru	the path of three	S:anutan/description.md	Orion’s belt is `Path of Three` (_Ara Toru_)	high
+Orion, the hunter	to the Nyae Nyae !Kung, the belt		the three zebras	ASSA	To the Nyae Nyae !Kung Bushmen, Orion’s Belt was “The Three Zebras”	high
+Orion, the hunter	to the Sotho, the belt	Makolobe	three pigs	ASSA	three pigs by the Sotho (Makolobe)	high
+Orion, the hunter	in Arabic, the belt	al-nizam	the string of pearls	IAU	al-nizam, "the String of Pearls," for δ, ε, and ζ Ori	high
+Orion, the hunter	in Tongan, the belt	Toloa	the wild duck	S:tongan/index.json	[[26727, 26311, 25930]], "common_name": {"english": "Wild Duck", "native": "Toloa	high
+the Plough	in Irish	An Camchéachta	the Plough	TEA:camch%C3%A9achta	camchéachta, m . ( gs . ~ ). Astr : An C~, the Plough.	high
+the Plough	in Hawaiian	Na Hiku	the seven	HOK	Na Hiku (The Seven; Big Dipper)	high
+the Plough	to the Inuit	Tukturjuit	the caribou	S:inuit/index.json	The big dipper is Tukturjuit, the caribou.	high
+the Plough	in China	Běidǒu	the Northern Dipper	S:chinese/index.json	Běidǒu;;Northern Dipper	high
+the Plough	to the Blackfoot		seven brothers and their sister, chased by a bear	S:blackfoot/description.md	`Seven Brothers and Their Sister` (identified with the Western Big Dipper) represents siblings who escape to the sky when being chased by a bear	high
+Cassiopeia	in Scottish Gaelic	A’ Chathair	the seat	LG:665	That’s A’ Chathair – the seat.	high
+Cassiopeia	to the Inuit	Pituaq	the lamp stand	S:inuit/index.json	Pituaq;;Lamp Stand	high
+the Twins	in Hawaiian	Na Mahoe	the twins	HOK	Na Mahoe ("The Twins")	high
+the Twins	in Tongan	Lua tangata	two men	S:tongan/index.json	[[36850, 37826]], "common_name": {"english": "Two Men", "native": "Lua tangata"	high
+the Twins	to the Blackfoot		Ashes-Chief and Stuck-Behind, twins	S:blackfoot/description.md	`Ashes-Chief and Stuck-Behind`, twins	high
+the Twins	to the /Xam		the female elands	ASSA	considered by the /Xam Bushmen to be “The Female Elands”	high
+the Twins	in India	Punarvasu	the restorers of goods	S:indian/index.json	Punarvasu;;The restorers of goods	high
+The Moon	to the Boorong	Mityan	the quoll	S:boorong/index.json	Mityan;;Quoll	high
+Venus	to the Boorong	Chargee Gnowee	elder sister of the sun	S:boorong/index.json	Chargee Gnowee;;Elder sister, sister of the sun	high
+Venus	to the Herero, at dawn	okanumaihi	little drinker of sweet milk	ASSA	The Herero called it okanumaihi, “Little Drinker of Sweet Milk”	high
+Venus	to the Blackfoot		Morning Star, the boy's father	S:blackfoot/description.md	Venus is known as `Morning Star`, the boy's father.	high
+Venus	in China		the Metal Star	S:chinese/description.md	Venus is named Metal Star	high
+Mars	in China		the Fire Star	S:chinese/description.md	Mars is named Fire Star	high
+Jupiter	to the Boorong	Ginabongbearp	sulphur-crested cockatoo, pulling up daylight	S:boorong/index.json	Ginabongbearp;;Sulphur-crested white cockatoo; pulling up daylight	high
+Jupiter	in China		the Wood Star	S:chinese/description.md	Jupiter is named Wood Star	high
+Saturn	in China		the Earth Star	S:chinese/description.md	Saturn is named Earth Star	high
+the Swan	in Belarus	Petrou Krest	the Cross of Saint Peter	S:belarusian/index.json	Petrou Krest;;The Cross of Saint Peter	high
+the Swan	in Romania	Crucea mare	the Great Cross	S:romanian/index.json	Crucea mare;;The Great Cross	high
+the Swan	in Mongolia	Num Sum	the Bow and the Arrow	S:mongolian/index.json	Num Sum;;The Bow and the Arrow	high
+the Swan	in Korea, across	CheonJin	Ferry of Sky	S:korean/index.json	CheonJin;;Ferry of Sky	high
+Deneb	in Sardinia, its cross	Sa Rughe de Santu Antinu	the Cross of St. Constantine	S:sardinian/index.json	Sa Rughe de Santu Antinu;;The Cross of St. Constantine	high
+Deneb	in Mongolia, one of	Gurvan Maral Od	the Three Stags	S:mongolian/index.json	Gurvan Maral Od;;The Three Stags	high
+Vega	in Mongolia, one of	Gurvan Maral Od	the Three Stags	S:mongolian/index.json	Gurvan Maral Od;;The Three Stags	high
+the Lion	in Romania	Calul	the Horse	S:romanian/index.json	Calul;;The Horse	high
+the Lion	in Sardinia, the head of	Sa Frache	the Sickle	S:sardinian/index.json	Sa Frache;;The Sickle	high
+the Lion	to the Bugis, across	Watang-mpata	Job's tears stalk	S:bugis/index.json	Watang-mpata;;Job’s Tears Stalk	high
+the Plough	in Belarus	Illyouo voz	Elias's Cart	S:belarusian/index.json	Illyouo voz;;Elias's Cart	high
+the Plough	in Romania	Carul Mare	the Great Chariot	S:romanian/index.json	Carul Mare;;The Great Chariot	high
+the Plough	in Macedonia	Aramii	thieves	S:macedonian/index.json	Aramii;;Thieves	high
+the Plough	in Mongolia	Doloon Burkhan	the Seven Buddhas	S:mongolian/index.json	Doloon Burkhan;;The Seven Buddhas	high
+the Plough	in Sardinia	Sos Sette Frades	the Seven Brothers	S:sardinian/index.json	Sos Sette Frades;;The Seven Brothers	high
+the Plough	to the Mandar, across	Bittoéng Panjala	fishing net	S:mandar/index.json	Bittoéng Panjala;;Fishing Net	high
+the Plough	to the Tukano	Sipé Phairó	snake	S:tukano/index.json	Sipé Phairó;;Snake	high
+Cassiopeia	in Mongolia	Hun Tavan Od	the Five Stars Woman	S:mongolian/index.json	Hun Tavan Od;;The Five Stars Woman	high
+Cassiopeia	in Romania	Tronul	God's Chair	S:romanian/index.json	Tronul;;God’s Chair	high
+Cassiopeia	in Sardinia	Sa Tona	the Throne	S:sardinian/index.json	Sa Tona;;The Throne	high
+Cassiopeia	in Macedonia	Ushi	ears	S:macedonian/index.json	Ushi;;Ears	high
+Orion, the hunter	in Belarus	Kreselca Pana Jezusa	the Throne of Jesus	S:belarusian/index.json	Kreselca Pana Jezusa;;The Throne of Jesus	high
+Orion, the hunter	in Belarus, the belt	Kastsy	the Mowers	S:belarusian/index.json	Kastsy;;The Mowers	high
+Orion, the hunter	in Sardinia, the belt	Sas Tres Marias	Three Marias	S:sardinian/index.json	Sas Tres Marias;;Three Marias	high
+Orion, the hunter	in Romania, the belt	Trisfetitele	the Three Saints	S:romanian/index.json	Trisfetitele;;The Three Saints	high
+Orion, the hunter	to the Mandar, around the belt	Bittoéng Tallu-tallu	group of three stars	S:mandar/index.json	Bittoéng Tallu-tallu;;Group of Three Stars	high
+Orion, the hunter	to the Bugis	Bintoéng Rakkalaé	plough	S:bugis/index.json	Bintoéng Rakkalaé;;Plough	high
+Orion, the hunter	in Romania	Rarita	the Little Plough	S:romanian/index.json	Rarita;;The Little Plough	high
+Orion, the hunter	in Sardinia	Sos Bacheddos	the Sticks	S:sardinian/index.json	Sos Bacheddos;;The Sticks	high
+Orion, the hunter	to the Tukano	Sioyahpu	adze handle	S:tukano/index.json	Sioyahpu;;Adze Handle	high
+Orion, the hunter	in China	Shēnxiù	Three Stars	S:chinese/index.json	Shēnxiù;;Three Stars	high
+the Twins	in Belarus	Blizniuki	the Twins	S:belarusian/index.json	Blizniuki;;The Twins	high
+the Twins	in Romania	Fratii	the Brothers	S:romanian/index.json	Fratii;;The Brothers	high
+the Twins	in Korea	BuukHa	Northern River	S:korean/index.json	BuukHa;;Northern River	high
+the Twins	in China	Běihé	North River	S:chinese/index.json	Běihé;;North River	high
+Alcyone	in Belarus, the Pleiades	Kurki	the Hens	S:belarusian/index.json	Kurki;;The Hens	high
+Alcyone	in Macedonia, the Pleiades	Kvachka	Mother Hen	S:macedonian/index.json	Kvachka;;Mother Hen	high
+Alcyone	in Romania, the Pleiades	Closca cu pui	the Hatching Hen with Her Chicks	S:romanian/index.json	Closca cu pui;;The Hatching Hen with Her Chicks	high
+Alcyone	in Sardinia, the Pleiades	S'Udrone	the Bunch	S:sardinian/index.json	S'Udrone;;The Bunch	high
+Alcyone	to the Tukano, the Pleiades	Nhorkoatero	group of stars	S:tukano/index.json	Nhorkoatero;;Group of Stars	high
+Vega	in Belarus, part of	Niavesta	the Bride	S:belarusian/index.json	Niavesta;;The Bride	high
+Vega	in Korea, part of	JikNyeo	the Weaver	S:korean/index.json	JikNyeo;;The Weaver	high
+Vega	in Romania, part of	Ciobanul cu oile	the Shepherd with His Sheep	S:romanian/index.json	Ciobanul cu oile;;The Shepherd with His Sheep	high
+Capella	in Belarus	Kaza	the She-Goat	S:belarusian/index.json	Kaza;;The She-Goat	high
+Capella	in Romania, part of	Capra	the She-Goat with Three She-Goat's Kids	S:romanian/index.json	Capra;;The She-Goat with Three She-Goat’s Kids	high
+Capella	in Sardinia, part of	Sa Mandra	the Fence for Sheep	S:sardinian/index.json	Sa Mandra;;The Fence for Sheep	high
+Menkalinan	in Sardinia, part of	Sa Mandra	the Fence for Sheep	S:sardinian/index.json	Sa Mandra;;The Fence for Sheep	high
+Elnath	in Sardinia, part of	Sa Mandra	the Fence for Sheep	S:sardinian/index.json	Sa Mandra;;The Fence for Sheep	high
+Elnath	in Macedonia	Petal	rooster	S:macedonian/index.json	Petal;;Rooster	high
+Pole Star	in Belarus	Gvozd	the Nail	S:belarusian/index.json	Gvozd;;The Nail	high
+Pole Star	in Mongolia	Altan Hadaas	Golden Stake	S:mongolian/index.json	Altan Hadaas;;Golden Stake	high
+Kochab	in Belarus, part of	Maly Vos	the Small Cart	S:belarusian/index.json	Maly Vos;;The Small Cart	high
+Kochab	in Romania, part of	Carul mic	the Little Chariot	S:romanian/index.json	Carul mic;;The Little Chariot	high
+Pherkad	in Belarus, part of	Maly Vos	the Small Cart	S:belarusian/index.json	Maly Vos;;The Small Cart	high
+Pherkad	in Romania, part of	Carul mic	the Little Chariot	S:romanian/index.json	Carul mic;;The Little Chariot	high
+Aldebaran	to the Bugis	Wara-wara	burning coal	S:bugis/index.json	Wara-wara;;Burning Coal	high
+Aldebaran	in Belarus, part of	Vuzhy	the Grass Snakes	S:belarusian/index.json	Vuzhy;;The Grass Snakes	high
+Aldebaran	in Sardinia, part of	Su Pinnetu	the Hut	S:sardinian/index.json	Su Pinnetu;;The Hut	high
+Altair	to the Bugis	Bintoéng Timoro'	Eastern Star	S:bugis/index.json	Bintoéng Timoro';;Eastern Star	high
+Altair	in Romania, part of	Fata de imparat	the Emperor's Daughter with a Yoke	S:romanian/index.json	Fata de imparat;;The Emperor’s Daughter with a Yoke	high
+Altair	to the Tukano, part of	Pamõ	armadillo	S:tukano/index.json	Pamõ;;Armadillo	high
+Altair	in China, part of	Hégǔ	the Drum at the River	S:chinese/index.json	Hégǔ;;Drum at the River	high
+Sirius	to the Bugis, part of	Manu'	chicken	S:bugis/index.json	Manu';;Chicken	high
+Procyon	to the Bugis, part of	Manu'	chicken	S:bugis/index.json	Manu';;Chicken	high
+Sirius	in Romania, part of	Dulaul	the Mastiff	S:romanian/index.json	Dulaul;;The Mastiff	high
+Procyon	in Romania, part of	Catelul	the Little Dog	S:romanian/index.json	Catelul;;The Little Dog	high
+Procyon	in China, part of	Nánhé	the South River	S:chinese/index.json	Nánhé;;South River	high
+Arcturus	in Belarus, part of	Rataj	the Ploughman	S:belarusian/index.json	Rataj;;The Ploughman	high
+Izar	in Romania, part of	Vacarul	the Herdsman	S:romanian/index.json	Vacarul;;The Herdsman	high
+Izar	in China, part of	Gěnghé	the Celestial Lance	S:chinese/index.json	Gěnghé;;Celestial Lance	high
+Alphecca	in Belarus, part of	Karona	the Crown	S:belarusian/index.json	Karona;;The Crown	high
+Alphecca	in Romania, part of	Hora	the Ring Dance	S:romanian/index.json	Hora;;The Ring Dance	high
+Alphecca	in Sardinia, part of	Su Ballu de sas Fiuda	the Dance of Widows	S:sardinian/index.json	Su Ballu de sas Fiuda;;The Dance of Widows	high
+Eltanin	in Belarus, part of	Zmej	the Serpent	S:belarusian/index.json	Zmej;;The Serpent	high
+Eltanin	in Romania, part of	Balaurul	the Dragon	S:romanian/index.json	Balaurul;;The Dragon	high
+Antares	to the Mandar, part of	Bittoéng Lambaru	stingray	S:mandar/index.json	Bittoéng Lambaru;;Stingray	high
+Acrab	to the Mandar, part of	Bittoéng Lambaru	stingray	S:mandar/index.json	Bittoéng Lambaru;;Stingray	high
+Dschubba	to the Mandar, part of	Bittoéng Lambaru	stingray	S:mandar/index.json	Bittoéng Lambaru;;Stingray	high
+Nunki	to the Mandar, part of	Bittoéng Mangiwang	shark	S:mandar/index.json	Bittoéng Mangiwang;;Shark	high
+Mirfak	in Romania, part of	Barda	the Axe	S:romanian/index.json	Barda;;The Axe	high
+Algol	in Romania, part of	Barda	the Axe	S:romanian/index.json	Barda;;The Axe	high
+Mirfak	in Sardinia, part of	Su Corru 'e Chervu	the Deer Horn	S:sardinian/index.json	Su Corru 'e Chervu;;The Deer Horn	high
+Algol	in Sardinia, part of	Su Corru 'e Chervu	the Deer Horn	S:sardinian/index.json	Su Corru 'e Chervu;;The Deer Horn	high
+Alderamin	in Romania, part of	Coasa	the Scythe	S:romanian/index.json	Coasa;;The Scythe	high
+Alderamin	in China, part of	Tiāngōu	the Celestial Hook	S:chinese/index.json	Tiāngōu;;Celestial Hook	high
+Venus	to the Mandar	Bittoéng Pambawa Allo	Star Carrying the Sun	S:mandar/index.json	Bittoéng Pambawa Allo;;Star Carrying the Sun	high
+Capella	in China, part of	Wǔchē	the Five Chariots	S:chinese/index.json	Wǔchē;;Five Chariots	high
+Menkalinan	in China, part of	Wǔchē	the Five Chariots	S:chinese/index.json	Wǔchē;;Five Chariots	high
+Spica	in China, part of	Jiǎoxiù	the Horn	S:chinese/index.json	Jiǎoxiù;;Horn	high
+Adhara	in China, part of	Húshǐ	the Bow and Arrow	S:chinese/index.json	Húshǐ;;Bow and Arrow	high
+Wezen	in China, part of	Húshǐ	the Bow and Arrow	S:chinese/index.json	Húshǐ;;Bow and Arrow	high
+Mirzam	in China, part of	Jūnshì	the Market for Soldiers	S:chinese/index.json	Jūnshì;;Market for Soldiers	high
+Menkar	in China, part of	Tiānqūn	the Circular Celestial Granary	S:chinese/index.json	Tiānqūn;;Circular Celestial Granary	high
+Sulafat	in China, part of	Jiàntái	the Clepsydra Terrace	S:chinese/index.json	Jiàntái;;Clepsydra Terrace	high
+Ruchbah	in China, part of	Gédào	the Flying Corridor	S:chinese/index.json	Gédào;;Flying Corridor	high
+Segin	in China, part of	Gédào	the Flying Corridor	S:chinese/index.json	Gédào;;Flying Corridor	high
+Aljanah	in China, part of	Tiānjīn	the Celestial Ford	S:chinese/index.json	Tiānjīn;;Celestial Ford	high
+Fawaris	in China, part of	Tiānjīn	the Celestial Ford	S:chinese/index.json	Tiānjīn;;Celestial Ford	high
+Nunki	in China, part of	Dǒuxiù	the Dipper	S:chinese/index.json	Dǒuxiù;;Dipper	high
+Markab	in China, part of	Shìxiù	the Encampment	S:chinese/index.json	Shìxiù;;Encampment	high
+Algenib	in China, part of	Bìxiù	the Wall	S:chinese/index.json	Bìxiù;;Wall	high
+Mebsuta	in China, part of	Jǐngxiù	the Well	S:chinese/index.json	Jǐngxiù;;Well	high
+Rasalhague	in China	Hòu	the Astrologer	S:chinese/index.json	Hòu;;Astrologer	high
+Diphda	in China	Tǔsīkōng	the Master of Constructions	S:chinese/index.json	Tǔsīkōng;;Master of Constructions	high
+Zosma	in India, part of	Pūrba phālgunī	the former red one	S:indian/index.json	Pūrba phālgunī;;The former red one	high
+Markab	in India, part of	Pūrba bhādrapada	the first of the blessed feet	S:indian/index.json	Pūrba bhādrapada;;The first of the blessed feet	high
+Algenib	in India, part of	Uttara bhādrapada	the second of the blessed feet	S:indian/index.json	Uttara bhādrapada;;The second of the blessed feet	high
+Nunki	in India, part of	Uttara āṣāṛā	the latter undefeated one	S:indian/index.json	Uttara āṣāṛā;;The latter undefeated one	high
+Acrab	in India, part of	Anurādhā	followers of Radha	S:indian/index.json	Anurādhā;;Followers of Radha	high
+Tarazed	in India, part of	Śrabaṇā	the Ear	S:indian/index.json	Śrabaṇā;;The Ear	high
+Kochab	in China		the Emperor	S:chinese/index.json	"english": "Emperor"	high
+Pherkad	in China		the Crown Prince	S:chinese/index.json	"english": "Crown Prince"	high
+Vindemiatrix	in China		the Second Eastern General	S:chinese/index.json	"english": "The Second Eastern General"	high
+Zosma	in China		the Great Western Premier	S:chinese/index.json	"english": "The Great Western Premier"	high
+Antares	in China		the Great Fire	S:chinese/index.json	"english": "Great Fire"	high
+Alnitak	in Arabic, the belt	nitaq al-jauza	the belt of al-jauza	IAU	nitaq al-jauza, "the Belt (or Girdle) of al-jauza,"	high
+Menkalinan	in Arabic		the shoulder of the rein-holder	IAU	β Aur Menkalinan;;"the Shoulder of the Reinholder"	high
+Mirach	in Arabic		the girdle	IAU	al-mi)zar, "the girdle" or "loin cloth", used in the Arabic Almagest in describing this star. The correct	high
+Algieba	in Arabic, its star group	al-jabha	the forehead	IAU	lunar mansion name al-jabha "the Forehead," for ζ, γ, η, and α Leo	high
+Rasalhague	in Arabic	ra's al-ḥawwa'	the head of the serpent collector	IAU	ra's al-ḥawwa', "the Head of the Serpent Collector."	high
+Ruchbah	in Arabic	rukbat dhat al-kursiy	the knee of the lady of the chair	IAU	rukbat dhat al-kursiy, "the Knee of the Lady of the Chair."	high
+Izar	in Arabic	izwar	girdle	IAU	Arabic word izwar, "girdle" or "loin cloth"	high
+Tarazed	in Persian, its star group	shanin-i tarazu	the scale beam	IAU	Persian asterism name shanin-i tarazu, "the Scale Beam", for α, β and γ Aql	high
+Diphda	in Arabic, before Islam	al-difdi' al-thani	the second frog	IAU	pre-Islamic Arabian name al-difdi' al-thani, "the Second Frog"	high
+Sulafat	in Arabic, its constellation	al-sulabfat	the tortoise	IAU	Arabic constellation name al-sulabfat, "the Tortoise," for Lyra	high
+Adhara	in Arabic, its star group	al-'adhara	the virgins	IAU	Arabic asterism name al-'adhara, "the Virgins", for ε, δ, η and ο2 CMa	high
+Acrab	in Arabic, its constellation	al-'Aqrab	the scorpion	IAU	Arabic name al-'Aqrab for the constellation Scorpius ("the scorpion")	high
+Dubhe	in Arabic, its constellation	al-dubb	the bear	IAU	Arabic constellation name al-dubb, "the Bear," for Ursa Major	high
+Merak	in Arabic	maraqq al-dubb al-akbar	the flank of the Greater Bear	IAU	maraqq al-dubb al-akbar, "the Flank (or Groin) of the Greater Bear."	high
+Phecda	in Arabic	fakhidh al-dubb al-akbar	the thigh of the Greater Bear	IAU	fakhidh al-dubb al-akbar, "the Thigh of the Greater Bear."	high
+Megrez	in Arabic	maghriz al-dubb al-akbar	the root of the tail of the Greater Bear	IAU	maghriz al-dubb al-akbar, "the Root (of the tail) of the Greater Bear."	high
+Pherkad	in Arabic, before Islam, with Kochab	al-farqadan	the two calves	IAU	pre-Islamic Arabian asterism name al-farqadan, "the Two Calves," for β and γ UMi	high
+Aljanah	in Arabic	al-Janāḥ	the wing	IAU	derives from Arabic al-Janāḥ, The Wing	high
+Sirius	in ancient Greek		the scorching one	IAU	From its ancient Greek name Σείριος, "the Scorching one"	high
+Arcturus	in ancient Greek		the guard, or guardian	IAU	From its ancient Greek name Ἀρκτοῦρος, "the Guard, or Guardian"	high
+Procyon	in ancient Greek		the one preceding the dog	IAU	From its ancient Greek name Προκύων, "the One Preceding the Dog"	high
+Antares	in ancient Greek		like Ares	IAU	From its ancient Greek name ἀντάρης, "like Ares"	high
+Regulus	in Sumerian	LUGAL	the king	IAU	the Sumerian name of the star: LUGAL (The King)	high
+Spica	in ancient Rome		the ear of grain	IAU	α Vir Spica;;Its ancient Roman name meaning "the Ear of Grain"	high
+Capella	in ancient Rome		the she-goat	IAU	Its ancient Roman name meaning "the She-goat"	high
+Mercury	in China		the Water Star	S:chinese/description.md	Mercury is named Water Star	high
+Mercury	in India	Budha	son of the Moon	S:indian/description.md	Budha (Mercury) | Son of Moon	high
+Mercury	in ancient Egypt	Sebegu	linked with the god Set	S:egyptian/description.md	Mercury was "Sebegu", associated with Set	medium
+Mars	in India	Maṅgala	god of war	S:indian/description.md	Maṅgala (Mars) | God of war	high
+Mars	in ancient Egypt		Horus of the Horizon	S:egyptian/description.md	Mars was "Horus of the Horizon"	medium
+Saturn	in ancient Egypt		Horus the Bull of the Sky	S:egyptian/description.md	Saturn was "Horus the Bull of the Sky"	medium
+Jupiter	in ancient Egypt		Horus Who Limits the Two Lands	S:egyptian/description.md	Jupiter was called "Horus Who Limits the Two Lands"	medium
+Venus	in ancient Egypt		the God of the Morning	S:egyptian/description.md	Venus was "the God of the Morning"	medium
+Bellatrix	to the Inuit, with Betelgeuse	Akkuttujuuk	two placed far apart	S:inuit/index.json	Akkuttujuuk;;Two Placed Far Apart	high
+Bellatrix	in China, part of	Shēnxiù	Three Stars	S:chinese/index.json	Shēnxiù;;Three Stars	high
+Saiph	in China, part of	Shēnxiù	Three Stars	S:chinese/index.json	Shēnxiù;;Three Stars	high
+Alpheratz	to the Anutans	Taki Roto	middle precursor	S:anutan/index.json	Taki Roto;;Middle Precursor	high
+Alpheratz	in China, part of	Bìxiù	the Wall	S:chinese/index.json	Bìxiù;;Wall	high
+Rastaban	in Belarus, part of	Zmej	the Serpent	S:belarusian/index.json	Zmej;;The Serpent	high
+Rastaban	in Romania, part of	Balaurul	the Dragon	S:romanian/index.json	Balaurul;;The Dragon	high
+Rastaban	in China, part of	Tiānbàng	the Celestial Flail	S:chinese/index.json	Tiānbàng;;Celestial Flail	high
+Kornephoros	in China, part of	Tiānshì Yòuyuán	the Heavenly Market Right Wall	S:chinese/index.json	Tiānshì Yòuyuán;;Heavenly Market Right Wall	high
+Kornephoros	in Romania, part of	Omul	the Man	S:romanian/index.json	Omul;;The Man	high
+Sabik	in China, part of	Tiānshì Zuǒyuán	the Heavenly Market Left Wall	S:chinese/index.json	Tiānshì Zuǒyuán;;Heavenly Market Left Wall	high
+Cor Caroli	in China, part of	Chángchén	the Royal Guards	S:chinese/index.json	Chángchén;;Royal Guards	high
+Scheat	to the Anutans, part of	Taki Mua	forward precursor	S:anutan/index.json	Taki Mua;;Forward Precursor	high
+Scheat	in China, part of	Shìxiù	the Encampment	S:chinese/index.json	Shìxiù;;Encampment	high
+Scheat	in India, part of	Pūrba bhādrapada	the first of the blessed feet	S:indian/index.json	Pūrba bhādrapada;;The first of the blessed feet	high
+Enif	in China, part of	Wēixiù	the Rooftop	S:chinese/index.json	Wēixiù;;Rooftop	high
+Kornephoros	in Greek, for Hercules		club-bearer	IAU	From the Greek word κορυνηφόρος, "club-bearer", mentioned in one Early Modern study as a name for the constellation Hercules	high
+Sabik	in Arabic, before Islam	al-sabiq	possibly the preceding one	IAU	pre-Islamic Arabian name al-sabiq, of uncertain meaning or connection. The name might mean literally "the Preceding One"	medium
+Cor Caroli	in England, 1673		named for King Charles I	IAU	The name first appeared in 1673;;He labelled the star Cor Caroli Regis Martyris, a reference to the fact that King Charles I was beheaded	medium

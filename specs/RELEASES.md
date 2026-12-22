@@ -3,6 +3,22 @@
 One entry per build that reached the stick. Newest first. Every line is measured unless marked otherwise.
 Undo any release: `adb -s 192.168.0.182:5555 install -r <previous apk>`; the previous APK is the tag named in the entry before it (`git checkout <tag> -- app && app/build.sh`).
 
+## V.002, 22 Dec 2026, 06:43: the leap, the beads, the cloud
+
+On the stick (1,450,817 bytes, `v002.apk` on OWC, fingerprint `40b58c0ec0b03c5b`, commit `b70c0cc`). Undo: install `stick-rollback-2026-12-22-c6b.apk`.
+
+Built from committed code with all candidate switches on. Preceded by six QA candidates (c1–c6b) over the night of 21–22 Dec; c5 filmed on the stick, c6b soak-tested (19 voice words, 0 crashes, 0 ANRs).
+
+- **The leap:** all four launch from the fire together, design's eight poses on quadratic lanes, 24 px dip, lean up to 7° (circle none), shut eyes while 40+ px. Push waits for the last one to lift.
+- **Beads on the comet:** four people ride the comet's tail as coloured beads, each at their own depth. Beads hide behind the star name cards (reads the real title box, not a fixed width).
+- **Scouts:** one shape flies ahead to the target star on "friend".
+- **Cloud layer:** real cloud cover from Open-Meteo drifts across the sky, slid by the wind at cloud height. Three layers (high/mid/low), baked once on the weather thread. 0 drawings at rest.
+- **Cards avoid each other:** overlapping star name cards step aside.
+- **Ice unlock (OFF):** nine spokes from real stars, cross cracks, late cracks, figures as boldest lines, red/blue fringe. Switch off, waiting for design's six-frame build table.
+- **One-name system (OFF):** brief world names (SkyNames.BRIEF), one line under the rule. Switch off, waiting for Laurie to see it.
+- **Bead hide fix:** the rule now reads the card's real title box, not a 60 px assumption.
+- Stargazing frame time: 53 ms median on the stick (GPU-bound, not any single feature). Soak: memory 22.9 MB native, CPU 52°C.
+
 ## 021, 17 Dec 2026, about 20:50: the whole screen cracks
 
 On the stick (342,412 bytes, `gra-phene-021-2026-12-17.apk` on OWC). The bonk's crack covers the whole telly, over everything. The Lottie skeleton of the show for Laurie: `design/motion-sheets/bonk-skeleton-2026-12-17.json`. Not committed.
@@ -781,3 +797,66 @@ Laurie lost the comet at 333 % and asked for joystick control and better ways to
 - Checked on the stick: 333 %, let go, joystick full right for 7 s, six stills 1.2 s apart and one 6 s after centring. The comet's head is on screen in all seven, near the right side.
 - Not fixed: a comet let go at 333 % still flies into empty sky ("very far", no names). The other faults in ANALYSIS.md are open.
 - Copy of the build it replaced (046d): `/Volumes/OWC-SSD/_unsorted/claude dumping/stick-rollback-2026-12-21-046d.apk`.
+- 047b (on the stick 21:06): **named flights end beside the star.** Seen on the stick: after "pollux" the big name showed while the comet swung hundreds of px away, off the screen (a comet caught at speed kept a long ellipse). Now, while the comet is bound to a star and nobody is pushing, the outward part of its speed is eased beyond 140 px, so each swing reaches less far; nothing snaps. The camera's safe box now counts for a caught comet too. Checked on the stick at normal pace: "pollux", "betelgeuse" and "sirius" each ended with the comet beside the star and its big name (about 26 s after the word at 35 %). "saturn" showed its name with the comet beside it, but a still 18 s later had the comet near Orion: not understood. `CometTest` now checks a named orbit stays bound and within 300 px once settled. Rollback copy of 047: `/Volumes/OWC-SSD/_unsorted/claude dumping/stick-rollback-2026-12-21-047.apk`.
+
+## 048a (built 21 Dec 2026, about 21:40; NOT on the stick: Laurie is playing on 047b)
+
+- **Big names stay.** Laurie: "I want the text about an orbiting thing to stay on until we've orbited 3 more things, and then they start to disappear." A body's big name used to go after 10 s. Now the newest three orbited bodies keep theirs, and the fourth fades over 1.2 s when a new one is orbited. Any star or planet the comet orbits gets one (before, mostly only spoken ones); the Sun only when named. A kept name that is off the screen is not drawn; only the newest shows an edge arrow.
+- Not seen on a screen. Known risk: more big names on screen at once means more of them sitting on small names (already a fault). The built file waits at `/Volumes/OWC-SSD/_unsorted/claude dumping/gra-phene-048a-not-installed.apk`.
+- Laurie's brief for what comes next: `specs/048-family-comet.md`.
+
+## 048b (on the stick 21 Dec 2026, about 22:05)
+
+- 048a went on the stick at about 21:50 and showed its known risk at once: three full big names sat on each other and on the small names (`specs/qa-048b/before-048a.jpg`).
+- **Fix:** only the newest big name keeps its lines of facts. Older ones shrink to the name alone (60 px to 40 px over 0.6 s). Each big name picks a side of its star that is on screen and on no other big name, and keeps that side. A small name whose place is under a big name waits out of sight.
+- **Checked on the stick:** five stars named in turn (Pollux, Betelgeuse, Sirius, Capella, Procyon), a still after each: `specs/qa-048b/after-048b.jpg`. No big name sits on another; Betelgeuse's went once three more had been orbited. Still seen: "Orion, the hunter" close under Betelgeuse's name; the Earth disc over one line of Capella's facts. Movement between stills was not watched.
+- Built from committed work plus this change only: two other chats had unfinished edits in the same file, so the build was made from a clean copy. The built file: `/Volumes/OWC-SSD/_unsorted/claude dumping/stick-2026-12-21-048b.apk`.
+
+## 049 (on the stick 21 Dec 2026, 21:38)
+
+- **PlayStation shelf** (from the PlayStation chat, commit `2f86761`): games of one series stand as a stack of jewel cases; OK fans the stack out on an arc with the shelf blurred behind; the shelf is ordered by genre; OK on a second game while one is being fetched puts it in a line.
+- **Sam is a grown-up** (Laurie, 21 Dec: "Sam is 40 years old"): his football games no longer count as a child's.
+- **Checked on the stick, with the real covers:** the shelf, the Crash stack fanning out (7 cases), moving along the fan, Back to the shelf: `specs/qa-stacks-2026-12-21/6-on-the-stick-049.jpg`. Stargazing was not re-walked on this build; its code is unchanged from 048b.
+- **Slow:** over that walk, half the frames took 97 ms or more (about 10 a second), 636 frames. Laurie's mirror window was running, which takes about 1.5 of the 4 cores, so the true figure is better than this and unmeasured.
+- **Not checked:** fetching several games in a line from the Shard (nothing was fetched), disc labels, the genre calls.
+- Seen: the fan's last case runs off the right edge at 7 cases; a genre label ("Adventure") sits tight between two rows.
+
+## 050 (built 21 Dec 2026, about 21:50; NOT on the stick: it is full)
+
+- **The family's spring.** From the study of Laurie's films: every landing settles at 2.0 swings a second, dying away at 2.0 a second, first a little smaller than rest and then over; 5.5 % for a shape, 1.8 % for the circle; even in both directions. Used when the choice moves to a person on the home screen, and on the two touch-downs of the now-and-then jump. `GridView.FAMILY_SPRING` switches it off.
+- **Not seen anywhere.** Three installs failed without my noticing ("not enough space"); the measurements I took were of build 049. The stick still runs 049.
+- **Why it is full:** six PlayStation games (about 2 GB) arrived between 21:43 and 21:47. Free space is about 250 MB; the stick refuses installs under 10 % free (516 MB).
+- **Slimming done first (21:45):** every app's cache cleared, loose test pictures and recordings, the shop's ad-picture cache, a leftover speech model and emulator part in the test folder (copies are on the Mac). That freed about 360 MB before the games arrived.
+- **Seen on 049 and unexplained:** the home screen draws 20 to 40 frames a second at rest at night. "At rest, zero frames" is not true there.
+
+## 050 is on the stick (21 Dec 2026, 21:55)
+
+- **Low-space limit lowered** on Laurie's yes ("Lower the limit"): `adb shell settings put global sys_storage_threshold_percentage 3` (was 10). Undo: the same line with 10. The stick had 249 MB free, under the old 516 MB limit, so it refused installs.
+- **Installed and proved:** the file on the stick and the built file have the same fingerprint (sha256 begins `f8583ca91565568a`). From now on every install is checked this way.
+- **The spring, measured on the stick** from a recording, the choice moving to Uncle Lol: the shape's area went 6.6 % smaller, then 4.7 % over, then 1.8 % under, 1.0 % over, 0.9 % under, and still. The formula predicts 8.0 under, 5.1 over, 3.2 under, 1.9 over, 1.1 under. Same shape; the recording is coarse (the stick draws about 10 to 15 frames a second while it records). Not judged by eye at three metres.
+
+## 051a: on the stick, 21 Dec 2026, 23:47 (voice words and star names)
+- **Install proved:** the stick's file and the built file have the same fingerprint (`7e8239857d210ed9`). Rollback copy of 050: `/Volumes/OWC-SSD/_unsorted/claude dumping/stick-rollback-2026-12-21-050.apk`.
+- **Star names:** four stars carried a neighbour's name (found against design's catalogue). Now Aljanah, Zubeneschamali, Nunki, Pherkad. All 78 matched stars within 0.01 degrees.
+- **Voice:** "Orion", "the Plough", "Cassiopeia", "the Twins", "the Lion", "the Swan" (and "big dipper", "gemini", "leo", "cygnus", "hunter") go to the shape's chief star. One short stray word after a name is forgiven.
+- **Tested on the stick's own ear** with 96 synthetic clips (8 Kokoro voices, 12 words, a little room noise): 68 of 96 word-for-word before. After: Orion 8 of 8 (was 0), the Plough 8 of 8 (was 0). Still weak: Betelgeuse 5 of 8, Capella 5 of 8. No real voice and no child's voice was tested.
+- **Not checked:** that saying "orion" flies the comet to Betelgeuse on the stick (the still was taken but not looked at).
+- **Rest, measured on the stick with the mirror running:** home screen 214 drawings in 10 s one minute after a key, 12 in 10 s at 2.5 minutes, 433 in 10 s at 3 minutes. Read from code by a helper: dust drifts about 75 s after any key or return, and a flare runs 15 s every 4 minutes. So the home screen is rarely at true rest.
+- **Stargazing with the mirror on:** 44 ms a frame in orbit (about 23 a second).
+
+## 051b: on the stick, 22 Dec 2026, 01:35 (the Earth marker gone)
+- **Install proved:** stick and built file share the fingerprint `71438ef9388b3e6c`. Built from committed work only (`a249b0a`). Rollback copy of 051a: `/Volumes/OWC-SSD/_unsorted/claude dumping/stick-rollback-2026-12-22-051a.apk`.
+- **Changed for the eye:** the blue and green Earth marker and its edge sign are not drawn in stargazing (`EARTH_MARKER = false`). Menu still flies home.
+- **Also inside, all switched off:** family beads, scouts, world sky names, cloud-height wind. The weather question now asks six more fields.
+- **Seen on the stick:** saying "orion" flies to Betelgeuse and shows "Orion, the hunter"; no marker; no crash. Picture: `specs/qa-earth-marker/5-on-the-stick-orion-no-marker.jpg`.
+- **Faults seen in that picture:** Betelgeuse's three lore lines sit on top of Orion's joined lines; the comet's head rests on the last letter of "Orion, the hunter".
+- **A first install failed safely:** a copy made with `git archive` has no signing key (the key is not in git), so the build made a new key and the stick refused it. Copy `app/graphene-ec.keystore` into a clean copy before building.
+
+## 001B candidate 3: on the stick, 22 Dec 2026, 03:18 (Laurie: "install the new version on the stick and test it")
+- **Install proved:** stick and built file share the fingerprint `adb94693dbc8ff3d`. Built in a scratch copy from `6bb358e` with these turned on there only: family beads, scouts, the leap, cloud wind, cards that step aside. World names are on in the commit. Earth marker off. Rollback copy of 051b: `/Volumes/OWC-SSD/_unsorted/claude dumping/stick-rollback-2026-12-22-051b.apk`.
+- **Tested on the stick, 03:18 to 03:27, no mirror running, no crash:** home at rest, the way in twice, eleven flights by typed word, Menu to the Earth, Back home, the day line scrubbed.
+- **Measured:** home at rest 15 ms a drawing (210 drawings in 10 s, one minute after a key). Stargazing 44 to 53 ms a drawing, every one slower than a screen refresh; the launcher used about half of one core's share (55 %). Memory 225 MB. CPU 52 °C, GPU 37 °C, skin 37 °C at start and end (the reading did not change; it may be cached).
+- **Seen working:** the leap from the fire (film strip `specs/qa-001B/c3-stick-leap-strip.jpg`), beads in their own colours, world lines in several tongues, cards stepping aside, Sirius below the horizon.
+- **Faults seen:** the leap's shapes overlap and have no eyes; "the Twins" label prints across Pollux's and Castor's card text; the comet's head can sit on a card's underline (Dubhe); stargazing is 4 to 5 times slower than the 9 to 12 ms measured on 20 Dec, cause not found.
+- **Not tested:** Laurie's voice (asked for two names; nothing was heard in 45 s), the PlayStation fan's speed, a controller.
+- **Film:** `specs/qa-001B/c3-stick-3min.mp4` (3 minutes, small copy); full size on the OWC drive beside the candidate.

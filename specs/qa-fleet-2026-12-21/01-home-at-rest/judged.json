@@ -1,0 +1,47 @@
+{
+ "valid": true,
+ "name": "01-home-at-rest",
+ "port": 5600,
+ "shots": [
+  {
+   "shot": "01-home.png",
+   "focus": "tv.graphene/tv.graphene.MainActivity"
+  },
+  {
+   "shot": "02-home-20s.png",
+   "focus": "tv.graphene/tv.graphene.MainActivity"
+  }
+ ],
+ "frames": {
+  "Total frames rendered": "199",
+  "50th percentile": "250ms",
+  "90th percentile": "450ms",
+  "99th percentile": "650ms"
+ },
+ "draws_in_last_10s": 76,
+ "crashes": 0,
+ "crash_head": [],
+ "verdicts": [
+  {
+   "sees": "The screen displays a clock showing 22:59 on Monday 21 December, four shapes labeled Dillian, Leilani, Sam, and Uncle Lol, with weather details like 'Sun up in 9 hours' and '6\u00b0 some cloud 9 km/h'",
+   "text_on_text": false,
+   "cut_off": false,
+   "blank": false,
+   "system_dialog": false,
+   "odd": "",
+   "shot": "01-home.png",
+   "focus": "tv.graphene/tv.graphene.MainActivity"
+  },
+  {
+   "sees": "A TV launcher screen showing 23:00 Monday 21 December with four icons labeled Dillian, Leilani, Sam, and Uncle Lol, plus bottom text including 'Sun up in 9 hours', 'Moon growing, full on Christmas Eve', 'The shortest day', '6\u00b0 some cloud 9 km/h', and a 'life' icon.",
+   "text_on_text": false,
+   "cut_off": false,
+   "blank": false,
+   "system_dialog": false,
+   "odd": "",
+   "shot": "02-home-20s.png",
+   "focus": "tv.graphene/tv.graphene.MainActivity"
+  }
+ ],
+ "summary": "The TV launcher displayed the home screen with correct time progression from 22:59 to 23:00 on December 21 without crashing. The weather details and app icons remained visible and consistent throughout the sequence. No real faults were noticed in this run."
+}

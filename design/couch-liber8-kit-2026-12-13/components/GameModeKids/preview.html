@@ -1,0 +1,118 @@
+<!-- @dsCard group="The surfaces" height=660 subtitle="4 · GAME MODE: KIDS: pick a buddy, three cartridges, time drawn and said" width=960 -->
+<!DOCTYPE html><html><head><meta charset="utf-8"><style>
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--field);color:var(--ink);font-family:var(--font-ui)}
+.f{position:relative;width:960px;height:540px;overflow:hidden}
+.s{position:absolute;left:0;top:0;width:1920px;height:1080px;transform:scale(.5);transform-origin:0 0;background:var(--field);color:var(--ink);font-family:var(--font-ui);overflow:hidden}
+.m{position:relative;width:464px;height:261px;overflow:hidden;border-radius:6px;border:1px solid var(--line)}
+.m .s{transform:scale(.2417)}
+.cap{font:14px/1.45 var(--font-ui);color:var(--ink-muted);margin:6px 0 0}
+.cap b{color:var(--ink)}
+.note{font:13px/1.5 var(--font-ui);color:var(--ink-muted);padding:8px 16px 12px;margin:0}
+.mono{font-family:var(--font-mono)}
+.t-display{font:700 96px/104px var(--font-ui)}.t-headline{font:700 64px/76px var(--font-ui)}.t-title{font:700 44px/56px var(--font-ui)}
+.t-bodylg{font:400 40px/54px var(--font-ui)}.t-body{font:400 36px/50px var(--font-ui)}.t-label{font:700 28px/36px var(--font-ui)}.t-caption{font:400 28px/36px var(--font-ui)}
+.t-dname{font:400 28px/36px var(--font-mono)}.t-dage{font:400 28px/36px var(--font-mono)}
+.t-kidtitle{font:700 72px/88px var(--font-ui)}.t-kidlabel{font:700 48px/60px var(--font-ui)}
+.tile{position:absolute;width:320px;height:180px;border-radius:var(--radius-md);background:var(--tile);color:var(--tile-ink);padding:var(--space-3) 24px;display:flex;flex-direction:column;justify-content:space-between}
+.tile.focus{background:var(--tile-focus);transform:scale(1.08);box-shadow:var(--focus-ring);z-index:2}
+.tl{font:400 28px/36px var(--font-ui)}
+.st{font:400 28px/36px var(--font-mono);color:var(--ink-muted)}
+.st.stale{color:var(--ink-stale)}
+.orb{border-radius:50%;position:relative}
+.sw{display:flex;gap:10px;padding:10px 16px;align-items:center;flex-wrap:wrap}
+.sw button{font:700 14px var(--font-ui);background:transparent;color:var(--ink);border:2px solid var(--line);border-radius:var(--radius-pill);padding:4px 14px;cursor:pointer}
+.sw button[aria-pressed=true]{background:var(--ink);color:var(--field);border-color:var(--ink)}
+.sw button:focus-visible{outline:none;box-shadow:var(--focus-ring)}
+.pill{display:inline-block;border:3px solid var(--line);border-radius:var(--radius-pill);padding:4px 24px;font:700 28px/36px var(--font-ui);color:var(--ink)}
+
+.stars{position:absolute;inset:0;pointer-events:none;display:none}
+[data-theme=home] .stars,[data-theme=home]>.stars{display:block}
+.stars i{position:absolute;display:block;background:var(--ink-muted);animation:twinkle var(--dur-twinkle) steps(2,jump-none) infinite}
+@keyframes twinkle{0%{opacity:.9}100%{opacity:.35}}
+@media (prefers-reduced-motion:reduce){.stars i{animation:none}}
+</style></head><body><div style="background:var(--field);color:var(--ink);min-height:660px"><style>
+.c-circle{fill:var(--cast-circle)}.c-square{fill:var(--cast-square)}.c-tri{fill:var(--cast-tri)}.c-leaf{fill:var(--cast-leaf)}
+.eye{fill:var(--cast-eye);transform-box:fill-box;transform-origin:center;transition:transform 120ms}
+.x{stroke:var(--cast-eye);stroke-width:7;stroke-linecap:round;fill:none}
+.cross{display:none}.cr.crossed .eyes{display:none}.cr.crossed .cross{display:inline}
+.cr.closed .eye{transform:scaleY(.14)}
+.cr.look .eye{transform:translate(9px,-6px)}
+.cr.guide .eye{transform:translate(var(--lx,0px),var(--ly,0px))}
+.cr{overflow:visible}
+.ground{fill:var(--cast-ground);transform-box:fill-box;transform-origin:center}
+.body{transform-box:fill-box;transform-origin:50% 100%}
+.ghost{fill:var(--cast-ghost)}
+/* gestures measured from Laurie's Lotties; curves are the easing tokens written out */
+@keyframes press{0%{transform:scale(1);animation-timing-function:cubic-bezier(0.4,0,1,1)}17.75%{transform:scale(.96);animation-timing-function:cubic-bezier(0.75,0,0.25,1)}100%{transform:scale(1)}}
+@keyframes pop{0%{transform:scale(1);animation-timing-function:cubic-bezier(0.75,0,0.25,1)}38.5%{transform:scale(1.31);animation-timing-function:cubic-bezier(0.75,0,0.25,1)}61.5%{transform:scale(.945);animation-timing-function:cubic-bezier(0.75,0,0.25,1)}100%{transform:scale(1)}}
+@keyframes excite{0%{transform:scale(1);animation-timing-function:cubic-bezier(0.17,0,0.83,1)}12%{transform:scale(1.09)}35%{transform:scale(.97)}60%{transform:scale(1.03)}80%{transform:scale(.995)}100%{transform:scale(1)}}
+@keyframes hop{0%{transform:translateY(0) scale(1);animation-timing-function:cubic-bezier(0.2,0.8,0.2,1)}37.3%{transform:translateY(-8.5%) scale(1);animation-timing-function:cubic-bezier(0.4,0,1,1)}59.7%{transform:translateY(0) scale(1.06,.93);animation-timing-function:cubic-bezier(0.17,0,0.83,1)}100%{transform:translateY(0) scale(1)}}
+@keyframes hopground{0%{transform:scale(1);animation-timing-function:cubic-bezier(0.2,0.8,0.2,1)}37.3%{transform:scale(.79);animation-timing-function:cubic-bezier(0.4,0,1,1)}59.7%{transform:scale(1.55);animation-timing-function:cubic-bezier(0.17,0,0.83,1)}100%{transform:scale(1)}}
+@keyframes bob{0%,50%,100%{transform:translateY(0) rotate(0);animation-timing-function:cubic-bezier(0.7,0,0.3,1)}25%{transform:translateY(-9%) rotate(4deg);animation-timing-function:cubic-bezier(0.7,0,0.3,1)}75%{transform:translateY(-9%) rotate(-6deg);animation-timing-function:cubic-bezier(0.7,0,0.3,1)}}
+@keyframes wiggle{0%{transform:rotate(-3deg)}100%{transform:rotate(3deg)}}
+.g-press .body{animation:press 507ms}
+.g-pop .body{animation:pop 1084ms}
+.g-excite .body{animation:excite 600ms}
+.g-hop .body{animation:hop 1117ms}.g-hop .ground{animation:hopground 1117ms}
+.g-bob .body{animation:bob 1668ms}
+.g-wiggle .body{animation:wiggle 2400ms ease-in-out infinite alternate}
+@media (prefers-reduced-motion: reduce){.cr *,.ghost{animation:none!important}}
+</style><style>
+.wm{position:absolute;left:96px;top:44px;font:700 110px/121px var(--font-retro);color:var(--ink)}
+.step{position:absolute;inset:0}.step[hidden]{display:none}
+.pl{position:absolute;top:400px;width:320px;cursor:pointer}
+.pb{width:320px;height:320px;border-radius:var(--radius-kid);background:var(--cast-ghost);display:flex;align-items:flex-end;justify-content:center;padding-bottom:44px;transition:transform var(--dur-bloom-in) var(--ease-settle),box-shadow var(--dur-bloom-in) var(--ease-settle)}
+.pb .cr{width:210px;height:210px}
+.pl.focus .pb{transform:scale(1.08);box-shadow:var(--focus-ring)}
+.ct{position:absolute;top:262px;width:400px;cursor:pointer}
+.cb{position:relative;width:400px;height:400px;border-radius:var(--radius-kid);background:var(--tile);display:flex;align-items:center;justify-content:center;overflow:hidden;transition:transform var(--dur-bloom-in) var(--ease-settle),box-shadow var(--dur-bloom-in) var(--ease-settle)}
+.cb img{margin-top:36px}
+/* the only iridescence at rest: the cartridge's label strip */
+.strip{position:absolute;left:0;right:0;top:0;height:56px;background:linear-gradient(90deg,var(--iri-mint),var(--iri-violet) 35%,var(--iri-pink) 65%,var(--iri-butter))}
+.ct.focus .cb{transform:scale(1.08);box-shadow:var(--focus-ring),var(--bloom);overflow:visible}
+/* generous shimmer: the sweep crosses the whole sticker once per focus */
+.cb::after{content:"";position:absolute;inset:0;border-radius:inherit;opacity:0;pointer-events:none;background:linear-gradient(115deg,transparent 30%,var(--iri-mint) 40%,var(--iri-violet) 47%,var(--iri-pink) 54%,var(--iri-butter) 61%,transparent 71%);background-size:300% 100%;background-position:130% 0}
+.ct.focus .cb::after{animation:gsweep var(--dur-shimmer) var(--ease-settle) 1 both}
+@keyframes gsweep{0%{background-position:130% 0;opacity:0}15%{opacity:var(--shimmer)}100%{background-position:-30% 0;opacity:0}}
+.time{position:absolute;right:96px;top:60px;text-align:right}
+.blk{display:flex;gap:12px;justify-content:flex-end;margin-bottom:14px}
+.blk i{display:block;width:52px;height:52px;border:6px solid var(--ink);box-sizing:border-box}
+.blk i.on{background:var(--iri-butter);border-color:var(--iri-butter)}
+.banner{position:absolute;left:50%;top:132px;transform:translateX(-50%);background:var(--warn);color:var(--tile-ink);border-radius:var(--radius-pill);padding:6px 36px;display:none}
+.banner.on{display:block}
+.buddy{position:absolute;left:104px;top:802px;width:200px;height:200px}.buddy.two{left:300px}
+.buddy .cr{width:100%;height:100%;display:block}
+.cr.guide .eye{transition:transform var(--dur-press) linear}
+.cr.yawn .eye{transform:scaleY(.4)}
+.hints{position:absolute;right:96px;bottom:60px;display:flex;gap:16px}
+#log{font:13px/1.4 var(--font-mono);color:var(--ink-muted)}
+@media (prefers-reduced-motion:reduce){.ct.focus .cb::after{animation:none}}
+</style><div class="f"><div class="s " data-theme="arcade"><div class="wm">GAME MODE</div><div class="step" id="who"><div class="t-kidtitle" style="position:absolute;left:0;right:0;top:232px;text-align:center">Who’s playing?</div><div class="pl focus" data-i="0" data-k="circle" style="left:272px"><div class="pb"><svg class="cr circle " viewBox="-150 -270 300 300" overflow="visible" ><ellipse class="ground" cx="0" cy="10" rx="70" ry="10"/><g class="body"><circle class="c-circle" cx="0" cy="-119" r="119"/><g class="eyes"><ellipse class="eye" cx="-34" cy="-150" rx="9.2" ry="23.1"/><ellipse class="eye" cx="14" cy="-146" rx="9.2" ry="23.1"/></g><g class="cross"><path class="x" d="M-46 -162 L-22 -138 M-22 -162 L-46 -138"/><path class="x" d="M2 -158 L26 -134 M26 -158 L2 -134"/></g></g></svg></div><div class="t-kidlabel" style="text-align:center;margin-top:28px">Circle</div></div><div class="pl" data-i="1" data-k="square" style="left:624px"><div class="pb"><svg class="cr square " viewBox="-150 -270 300 300" overflow="visible" ><ellipse class="ground" cx="0" cy="10" rx="70" ry="10"/><g class="body"><rect class="c-square" x="-118" y="-237" width="237" height="237"/><g class="eyes"><ellipse class="eye" cx="-54" cy="-176" rx="9.2" ry="23.1"/><ellipse class="eye" cx="-8" cy="-172" rx="9.2" ry="23.1"/></g><g class="cross"><path class="x" d="M-66 -188 L-42 -164 M-42 -188 L-66 -164"/><path class="x" d="M-20 -184 L4 -160 M4 -184 L-20 -160"/></g></g></svg></div><div class="t-kidlabel" style="text-align:center;margin-top:28px">Square</div></div><div class="pl" data-i="2" data-k="tri" style="left:976px"><div class="pb"><svg class="cr tri " viewBox="-150 -270 300 300" overflow="visible" ><ellipse class="ground" cx="0" cy="10" rx="70" ry="10"/><g class="body"><polygon class="c-tri" points="-97,-196 -72,-2 97,-222"/><g class="eyes"><ellipse class="eye" cx="-58" cy="-172" rx="9.2" ry="23.1"/><ellipse class="eye" cx="-24" cy="-176" rx="9.2" ry="23.1"/></g><g class="cross"><path class="x" d="M-70 -184 L-46 -160 M-46 -184 L-70 -160"/><path class="x" d="M-36 -188 L-12 -164 M-12 -188 L-36 -164"/></g></g></svg></div><div class="t-kidlabel" style="text-align:center;margin-top:28px">Triangle</div></div><div class="pl" data-i="3" data-k="leaf" style="left:1328px"><div class="pb"><svg class="cr leaf " viewBox="-150 -270 300 300" overflow="visible" ><ellipse class="ground" cx="0" cy="10" rx="70" ry="10"/><g class="body"><path class="c-leaf" d="M127 0 L127 -254 A254 254 0 0 0 -127 0 Z"/><g class="eyes"><ellipse class="eye" cx="28" cy="-112" rx="9.2" ry="23.1"/><ellipse class="eye" cx="70" cy="-106" rx="9.2" ry="23.1"/></g><g class="cross"><path class="x" d="M16 -124 L40 -100 M40 -124 L16 -100"/><path class="x" d="M58 -118 L82 -94 M82 -118 L58 -94"/></g></g></svg></div><div class="t-kidlabel" style="text-align:center;margin-top:28px">Leaf</div></div></div><div class="step" id="games" hidden><div class="time"><div class="blk" id="blk"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class=""></i><i class=""></i></div><div class="t-title" id="left">20 minutes left</div></div><div class="banner t-title" id="banner">Last go</div><div class="ct focus" data-i="0" style="left:296px"><div class="cb"><span class="strip"></span><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAACXBIWXMAAC4jAAAuIwF4pT92AAAAG3RFWHRTb2Z0d2FyZQBDZWxzeXMgU3R1ZGlvIFRvb2zBp+F8AAABgklEQVRYw2P8//8/AzbAyMiIXYJM8P//f0as9mBzACMj4//79+8zrFqxmiEsIhRF7tH9WwxyimoofHzgxMmLDBbm+gz2Tu5YHYHTAZ3tXQxfv35l4ObmpsjnMDPKK8tId4CFuT5Vgv/EyYvkO2Dzlj0UWe7r40I9B1y6f50oS/UUNWnjAJukJ0Q54Mg8mWHmgEv3rzPoKWqO4BAYdcCoAygpBQesKIZZTrEDBrwy6u6/ylBaqM3Q3X8VLo/MLy3Upq0DBjwE4L6uqGVgYGBg6O5oJspCBgYGuH66OABmKQMDA8PfFecZGBgYGJgjDBkszPUpcwDMYnSA7JATJy+iWDrgDli7fg2KGoocAAtamKHBgSEo8YsvimA5iK6JEGYp1XMBesomBuzdd4zB2cmKNuUArMOBzka3fO++Y9TvF5w4eZFh7fo1DN0dzShsbJbTJARKK2rhFiKzsVlOkxAgNu4pCoGD+3ZijVt0ixgYGBicnazISoA4HUDt7jkuyxkYGBgAiSBf3w5mQH4AAAAASUVORK5CYII=" width="256" height="256" style="image-rendering:pixelated;display:block" alt=""></div><div class="t-kidlabel" style="text-align:center;margin-top:28px">Game Boy</div></div><div class="ct" data-i="1" style="left:760px"><div class="cb"><span class="strip"></span><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAACXBIWXMAAC4jAAAuIwF4pT92AAAAG3RFWHRTb2Z0d2FyZQBDZWxzeXMgU3R1ZGlvIFRvb2zBp+F8AAABoElEQVRYw+2WLW7DQBCF394jNuoNHBpYqTJaUBJLpVZJDWqVVHJYy1yQkspSaUoXGZakML5BiePcYwqqtfYvyaZSVLKPWF7b876Z/RkzIsJ/igWAABAAAoALgDF2FioiYgcBpHHf9+PYdrtFHMfa1Ue7YbDG5llmgYwAjDHq+/6ogRACnHPrar4DAEVRAACWyyUAYJokmEQRZrPZCMGIyNvcR6r5+1MMALi8+RrHTQgGwGme5zkAoGkap4EpWQ0184fbTwDA3eOF9p0KwQDQer22AkqARVVhEkXe2ZuZq+PqdHDO3QDS2JRZiUPr4/X5W8u8KAqrGhrAx2o1ZrkPwKcSssxyUaqZX1+9AQBemhRCCEyTBPMsswFkkLZtAQBpmmrzJoQYny2qCpuus+6lzMzV+BpAWZbWVnKtgWPmkyjCbhhGCM457vNWy1yab7oOdV3vBzC3zSkyIVzxhBC/APIccEHsm+Nj4pxrEOb2k+ZExLSTsCxLjdo0ruvaC8AnjnYSmr1ABpCSxq5m4uxwJ8Tx6oa+xn+JE35IAkAACAA/GWRs3lbex9IAAAAASUVORK5CYII=" width="256" height="256" style="image-rendering:pixelated;display:block" alt=""></div><div class="t-kidlabel" style="text-align:center;margin-top:28px">Super Nintendo</div></div><div class="ct" data-i="2" style="left:1224px"><div class="cb"><span class="strip"></span><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAACXBIWXMAAC4jAAAuIwF4pT92AAAAG3RFWHRTb2Z0d2FyZQBDZWxzeXMgU3R1ZGlvIFRvb2zBp+F8AAAB9UlEQVRYw+2WMUtCURTH/5foIzg4udTQoghRPAoJHHqhhmBL0G6LUNCQHyCECAqc3IMWBTGltwghhBSBPRcHXZwc/AgRt6Vzu/f63k0paHlnUXzvnv/vnHPPOTLOOf7TWAAQAAQAiwAwxuZ6mXPO/gxAFk3aWaysrhnfHw0HaDv1uWF8AUg4XyjOCJhMB6yUS0YQTwDGGM8XikJsOhmLZ1bCFt/T6RSazZb4BIBuxxHPQ+GIgKqUS54QMwC6uG7TyRhWwkY6nRK/yeIkCgAnp2d4fnlE9+nVF0IB0MVzB4cAgFr1zhNCNl0cAKytdWxu7ODm+so3EwJAF287ddh7GQCA83CPpJ011lrOGEXeqNbQd3tI2llRRithKxCMcy7EyRFF3qjdAgD2c0czmTAB6JFPJ2NcXJaR2d1GNBZXIBQAcrLMPjzr/86XFAC6B81mC6PhwBh53+2Js/lC8RsAgBI9pR+AUgKaA3Q3XPdNtBjB/xR53+2JDFCLegKY7gCJe1m34xgjJx9UPiOAnIl5xOW74Bd5KBxRfAgAecR69T9dSjroNyPIB2VCj1wWp5E90wWygJ+wPOtlk1NMENFYHMeFc8UPRa90gWnR6MK+c/1rf+i19ltYAkA/LB+Ut9u8a3YRX5674Df7fVFfwV+yACAACAA+AYptzNj1v91UAAAAAElFTkSuQmCC" width="256" height="256" style="image-rendering:pixelated;display:block" alt=""></div><div class="t-kidlabel" style="text-align:center;margin-top:28px">Mega Drive</div></div><div class="buddy" id="buddy"></div><div class="buddy two" id="buddy2"></div><div class="hints"><span class="pill">A  play</span><span class="pill">B  back to Kids</span></div></div></div></div><div class="sw" id="stp"><button data-s="0" aria-pressed="true">1 · Who’s playing?</button><button data-s="1" aria-pressed="false">2 · Cartridges</button><button id="p2" aria-pressed="false">Second pad joins</button></div><div class="sw" id="tm"><span class="cap" style="margin:0">Play time</span><button data-m="30" aria-pressed="false">30 min</button><button data-m="20" aria-pressed="true">20 min</button><button data-m="5" aria-pressed="false">5 min (last go)</button><button data-m="0" aria-pressed="false">0</button><span id="log">← → move · Enter picks · Esc goes back</span></div><p class="note">Pixel type is the wordmark only (Pixelify Sans Bold 110, 10px pixels); every label is Atkinson. Cartridges are 400px targets with pack icons at 8× (256px), nearest-neighbour. The buddy sits bottom-left: its eyes follow the focused game, it hops once per move and pops when a game starts. One block = 5 minutes, and the words say it too. At 5 minutes the buddy yawns and “Last go” shows; at 0 the launcher stops offering games (it cannot promise to interrupt a running one: flag 17). No scores, streaks or rewards. Systems and times are samples.</p><script>
+const CRE={circle:'<svg class="cr circle guide" viewBox="-150 -270 300 300" overflow="visible" ><ellipse class="ground" cx="0" cy="10" rx="70" ry="10"/><g class="body"><circle class="c-circle" cx="0" cy="-119" r="119"/><g class="eyes"><ellipse class="eye" cx="-34" cy="-150" rx="9.2" ry="23.1"/><ellipse class="eye" cx="14" cy="-146" rx="9.2" ry="23.1"/></g><g class="cross"><path class="x" d="M-46 -162 L-22 -138 M-22 -162 L-46 -138"/><path class="x" d="M2 -158 L26 -134 M26 -158 L2 -134"/></g></g></svg>',square:'<svg class="cr square guide" viewBox="-150 -270 300 300" overflow="visible" ><ellipse class="ground" cx="0" cy="10" rx="70" ry="10"/><g class="body"><rect class="c-square" x="-118" y="-237" width="237" height="237"/><g class="eyes"><ellipse class="eye" cx="-54" cy="-176" rx="9.2" ry="23.1"/><ellipse class="eye" cx="-8" cy="-172" rx="9.2" ry="23.1"/></g><g class="cross"><path class="x" d="M-66 -188 L-42 -164 M-42 -188 L-66 -164"/><path class="x" d="M-20 -184 L4 -160 M4 -184 L-20 -160"/></g></g></svg>',tri:'<svg class="cr tri guide" viewBox="-150 -270 300 300" overflow="visible" ><ellipse class="ground" cx="0" cy="10" rx="70" ry="10"/><g class="body"><polygon class="c-tri" points="-97,-196 -72,-2 97,-222"/><g class="eyes"><ellipse class="eye" cx="-58" cy="-172" rx="9.2" ry="23.1"/><ellipse class="eye" cx="-24" cy="-176" rx="9.2" ry="23.1"/></g><g class="cross"><path class="x" d="M-70 -184 L-46 -160 M-46 -184 L-70 -160"/><path class="x" d="M-36 -188 L-12 -164 M-12 -188 L-36 -164"/></g></g></svg>',leaf:'<svg class="cr leaf guide" viewBox="-150 -270 300 300" overflow="visible" ><ellipse class="ground" cx="0" cy="10" rx="70" ry="10"/><g class="body"><path class="c-leaf" d="M127 0 L127 -254 A254 254 0 0 0 -127 0 Z"/><g class="eyes"><ellipse class="eye" cx="28" cy="-112" rx="9.2" ry="23.1"/><ellipse class="eye" cx="70" cy="-106" rx="9.2" ry="23.1"/></g><g class="cross"><path class="x" d="M16 -124 L40 -100 M40 -124 L16 -100"/><path class="x" d="M58 -118 L82 -94 M82 -118 L58 -94"/></g></g></svg>'};
+const GX=[496,960,1424],who=document.getElementById('who'),games=document.getElementById('games'),log=document.getElementById('log');
+const pls=[...document.querySelectorAll('.pl')],cts=[...document.querySelectorAll('.ct')],buddy=document.getElementById('buddy'),buddy2=document.getElementById('buddy2');
+let step=0,pi=0,gi=0,mins=20;
+function gesture(el,g){const c=el.querySelector('.cr');if(!c)return;['g-hop','g-pop'].forEach(k=>c.classList.remove(k));void c.getBoundingClientRect();c.classList.add('g-'+g)}
+function look(){[buddy,buddy2].forEach(b=>{const c=b.querySelector('.cr');if(!c)return;const bx=b.offsetLeft+100,by=b.offsetTop+60,dx=GX[gi]-bx,dy=462-by,d=Math.hypot(dx,dy)||1;
+ c.style.setProperty('--lx',Math.round(dx/d*9)+'px');c.style.setProperty('--ly',Math.round(dy/d*9)+'px')})}
+function show(){who.hidden=step!==0;games.hidden=step!==1;document.querySelectorAll('#stp button[data-s]').forEach((b,i)=>b.setAttribute('aria-pressed',i===step));
+ pls.forEach((p,i)=>p.classList.toggle('focus',i===pi));cts.forEach((c,i)=>c.classList.toggle('focus',i===gi));if(step===1)look()}
+function pick(i){pi=i;buddy.innerHTML=CRE[pls[i].dataset.k];step=1;show();gesture(buddy,'pop');log.textContent='buddy: '+pls[i].dataset.k+' · pops in'}
+function move(d){if(step===0){pi=Math.max(0,Math.min(3,pi+d));show();return}
+ const n=Math.max(0,Math.min(2,gi+d));if(n===gi)return;gi=n;show();gesture(buddy,'hop');if(buddy2.firstChild)setTimeout(()=>gesture(buddy2,'hop'),120);log.textContent='focus → '+cts[gi].querySelector('.t-kidlabel').textContent+' · eyes follow, one hop'}
+function ok(){if(step===0){pick(pi);return}if(mins<=0){log.textContent='no time left: nothing starts';return}gesture(buddy,'pop');log.textContent='starting '+cts[gi].querySelector('.t-kidlabel').textContent+' · buddy pops (sample: nothing launches here)'}
+function back(){if(step===1){step=0;show();log.textContent='back to “Who’s playing?” (in the app: Back goes to KIDS)'}}
+function time(m){mins=m;const on=Math.ceil(m/5);[...document.getElementById('blk').children].forEach((b,i)=>b.classList.toggle('on',i<on));
+ document.getElementById('left').textContent=m>0?(m+' minutes left'):'Game time is done';document.getElementById('banner').classList.toggle('on',m>0&&m<=5);
+ [buddy,buddy2].forEach(b=>{const c=b.querySelector('.cr');if(c)c.classList.toggle('yawn',m<=5)});
+ games.querySelectorAll('.ct').forEach(c=>c.style.opacity=m>0?1:.4);
+ document.querySelectorAll('#tm button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.m===m))}
+pls.forEach((p,i)=>p.addEventListener('click',()=>pick(i)));
+cts.forEach((c,i)=>c.addEventListener('click',()=>{if(i===gi)ok();else move(i-gi)}));
+addEventListener('keydown',e=>{if(e.key==='ArrowRight'){move(1);e.preventDefault()}else if(e.key==='ArrowLeft'){move(-1);e.preventDefault()}else if(e.key==='Enter'){ok();e.preventDefault()}else if(e.key==='Escape'||e.key==='Backspace'){back();e.preventDefault()}});
+document.getElementById('stp').addEventListener('click',e=>{const b=e.target.closest('button[data-s]');if(!b)return;if(b.dataset.s==='1'){if(!buddy.firstChild)buddy.innerHTML=CRE.circle;step=1}else step=0;show()});
+document.getElementById('tm').addEventListener('click',e=>{const b=e.target.closest('button');if(b)time(+b.dataset.m)});
+document.getElementById('p2').addEventListener('click',e=>{if(step!==1){if(!buddy.firstChild)buddy.innerHTML=CRE.circle;step=1;show()}e.currentTarget.setAttribute('aria-pressed',!buddy2.firstChild);if(buddy2.firstChild){buddy2.innerHTML='';log.textContent='second pad left'}else{buddy2.innerHTML=CRE.tri;look();gesture(buddy2,'pop');log.textContent='second pad joined · a second buddy pops in'}});
+show();time(20);
+</script></div></body></html>

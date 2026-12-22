@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- gra-phene's Flash player (specs/051-flash-games.md): one screen that plays one .swf file with Ruffle, the open-source
+     Flash player, inside the stick's own web engine. No internet permission: it cannot phone anywhere, and neither can a game.
+     Reads the games folder only (granted from the Mac: adb shell pm grant tv.graphene.flash android.permission.READ_EXTERNAL_STORAGE). -->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    package="tv.graphene.flash" android:versionCode="1" android:versionName="0.1">
+    <uses-sdk android:minSdkVersion="28" android:targetSdkVersion="29" />
+    <uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE" />
+    <application android:label="gra-phene flash" android:allowBackup="false" android:hasCode="true"
+        android:requestLegacyExternalStorage="true" android:hardwareAccelerated="true"
+        android:theme="@android:style/Theme.Black.NoTitleBar.Fullscreen">
+        <!-- Opened by gra-phene with the game's path in the "swf" extra. Not on any app list. -->
+        <activity android:name=".Play" android:exported="true" android:screenOrientation="landscape"
+            android:configChanges="keyboard|keyboardHidden|navigation|orientation|screenSize" />
+    </application>
+</manifest>

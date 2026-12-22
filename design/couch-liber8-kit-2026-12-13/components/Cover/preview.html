@@ -1,0 +1,66 @@
+<!-- @dsCard height=336 -->
+<!DOCTYPE html><html><head><meta charset="utf-8"><style>
+.c-circle{fill:var(--cast-circle)}.c-square{fill:var(--cast-square)}.c-tri{fill:var(--cast-tri)}.c-leaf{fill:var(--cast-leaf)}
+.eye{fill:var(--cast-eye);transform-box:fill-box;transform-origin:center;transition:transform 120ms}
+.x{stroke:var(--cast-eye);stroke-width:7;stroke-linecap:round;fill:none}
+.cross{display:none}.cr.crossed .eyes{display:none}.cr.crossed .cross{display:inline}
+.cr.closed .eye{transform:scaleY(.14)}
+.cr.look .eye{transform:translate(9px,-6px)}
+.cr.guide .eye{transform:translate(var(--lx,0px),var(--ly,0px))}
+.cr{overflow:visible}
+.ground{fill:var(--cast-ground);transform-box:fill-box;transform-origin:center}
+.body{transform-box:fill-box;transform-origin:50% 100%}
+.ghost{fill:var(--cast-ghost)}
+/* gestures measured from Laurie's Lotties; curves are the easing tokens written out */
+@keyframes press{0%{transform:scale(1);animation-timing-function:cubic-bezier(0.4,0,1,1)}17.75%{transform:scale(.96);animation-timing-function:cubic-bezier(0.75,0,0.25,1)}100%{transform:scale(1)}}
+@keyframes pop{0%{transform:scale(1);animation-timing-function:cubic-bezier(0.75,0,0.25,1)}38.5%{transform:scale(1.31);animation-timing-function:cubic-bezier(0.75,0,0.25,1)}61.5%{transform:scale(.945);animation-timing-function:cubic-bezier(0.75,0,0.25,1)}100%{transform:scale(1)}}
+@keyframes excite{0%{transform:scale(1);animation-timing-function:cubic-bezier(0.17,0,0.83,1)}12%{transform:scale(1.09)}35%{transform:scale(.97)}60%{transform:scale(1.03)}80%{transform:scale(.995)}100%{transform:scale(1)}}
+@keyframes hop{0%{transform:translateY(0) scale(1);animation-timing-function:cubic-bezier(0.2,0.8,0.2,1)}37.3%{transform:translateY(-8.5%) scale(1);animation-timing-function:cubic-bezier(0.4,0,1,1)}59.7%{transform:translateY(0) scale(1.06,.93);animation-timing-function:cubic-bezier(0.17,0,0.83,1)}100%{transform:translateY(0) scale(1)}}
+@keyframes hopground{0%{transform:scale(1);animation-timing-function:cubic-bezier(0.2,0.8,0.2,1)}37.3%{transform:scale(.79);animation-timing-function:cubic-bezier(0.4,0,1,1)}59.7%{transform:scale(1.55);animation-timing-function:cubic-bezier(0.17,0,0.83,1)}100%{transform:scale(1)}}
+@keyframes bob{0%,50%,100%{transform:translateY(0) rotate(0);animation-timing-function:cubic-bezier(0.7,0,0.3,1)}25%{transform:translateY(-9%) rotate(4deg);animation-timing-function:cubic-bezier(0.7,0,0.3,1)}75%{transform:translateY(-9%) rotate(-6deg);animation-timing-function:cubic-bezier(0.7,0,0.3,1)}}
+@keyframes wiggle{0%{transform:rotate(-3deg)}100%{transform:rotate(3deg)}}
+.g-press .body{animation:press 507ms}
+.g-pop .body{animation:pop 1084ms}
+.g-excite .body{animation:excite 600ms}
+.g-hop .body{animation:hop 1117ms}.g-hop .ground{animation:hopground 1117ms}
+.g-bob .body{animation:bob 1668ms}
+.g-wiggle .body{animation:wiggle 2400ms ease-in-out infinite alternate}
+@media (prefers-reduced-motion: reduce){.cr *,.ghost{animation:none!important}}
+</style><style>
+html,body{margin:0;background:var(--field)}svg.cv{display:block}
+.g{fill:var(--field)}
+.n{font:700 88px var(--font-ui);fill:var(--ink);letter-spacing:-1px}.tag{font:400 14px var(--font-ui);fill:var(--ink-muted)}
+@keyframes drift{0%{transform:translate(0,0) rotate(0)}50%{transform:translate(10px,-8px) rotate(6deg)}100%{transform:translate(0,0) rotate(0)}}
+.gh{transform-box:fill-box;transform-origin:center;animation:drift 9600ms cubic-bezier(0.17,0.17,0.83,0.83) infinite}
+.gh.b{animation-duration:12000ms;animation-delay:-3000ms}.gh.c{animation-duration:8400ms;animation-delay:-5000ms}
+.loop .body,.loop .ground{animation-iteration-count:infinite}
+.k1 .body{animation:hopc 6400ms infinite}.k1 .ground{animation:hopg 6400ms infinite}
+.k2 .body{animation:pressc 6400ms infinite}
+.k3 .body{animation:excitec 6400ms infinite}
+.k4 .body{animation:bobc 6400ms infinite}
+.k1 .eye{animation:blink 6400ms infinite}
+/* each gesture runs once per 6.4 s loop, staggered: hop 0 s, press 1.6 s, excite 2.6 s, bob 3.6 s (same keys as the Cast card) */
+@keyframes hopc{0%{transform:translateY(0) scale(1);animation-timing-function:cubic-bezier(0.2,0.8,0.2,1)}6.5%{transform:translateY(-8.5%) scale(1);animation-timing-function:cubic-bezier(0.4,0,1,1)}10.4%{transform:translateY(0) scale(1.06,.93);animation-timing-function:cubic-bezier(0.17,0,0.83,1)}17.5%,100%{transform:translateY(0) scale(1)}}
+@keyframes hopg{0%{transform:scale(1);animation-timing-function:cubic-bezier(0.2,0.8,0.2,1)}6.5%{transform:scale(.79);animation-timing-function:cubic-bezier(0.4,0,1,1)}10.4%{transform:scale(1.55);animation-timing-function:cubic-bezier(0.17,0,0.83,1)}17.5%,100%{transform:scale(1)}}
+@keyframes pressc{0%,25%{transform:scale(1);animation-timing-function:cubic-bezier(0.4,0,1,1)}26.4%{transform:scale(.96);animation-timing-function:cubic-bezier(0.75,0,0.25,1)}32.9%,100%{transform:scale(1)}}
+@keyframes excitec{0%,40.6%{transform:scale(1);animation-timing-function:cubic-bezier(0.17,0,0.83,1)}41.8%{transform:scale(1.09)}43.9%{transform:scale(.97)}46.2%{transform:scale(1.03)}48%{transform:scale(.995)}50%,100%{transform:scale(1)}}
+@keyframes bobc{0%,56.25%,62.75%,69.25%{transform:translateY(0) rotate(0);animation-timing-function:cubic-bezier(0.7,0,0.3,1)}59.5%{transform:translateY(-9%) rotate(4deg);animation-timing-function:cubic-bezier(0.7,0,0.3,1)}66%{transform:translateY(-9%) rotate(-6deg);animation-timing-function:cubic-bezier(0.7,0,0.3,1)}100%{transform:translateY(0) rotate(0)}}
+@keyframes blink{0%,78%,81%,100%{transform:scaleY(1)}79.5%{transform:scaleY(.14)}}
+@media (prefers-reduced-motion: reduce){.gh,.cr *{animation:none!important}}
+</style></head><body>
+<svg class="cv" width="960" height="336" viewBox="0 0 960 336" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="couch-liber8">
+<!-- blocks: the cast as the blocks: cast-circle, cast-square, cast-tri, cast-leaf at 0.36 of their 300-unit artboards, on cast-ground; ghosts in cast-ghost behind
+     arrangement: four creatures standing on one ground line at y=300, right of x=480, ghosts drifting above like your mastheads
+     pattern: literal motif, your own shape cast (circle, square, triangle, quarter-circle) with eyes; chosen because the cast is the brand now
+     steps: gestures dur-beat 417 / dur-snap 250, ease-snap, ease-pop, ease-easy; name in Atkinson Hyperlegible Next Bold 88px (the Transport stand-in; pixel type is for the game modes only), tagline 14px.
+     theme: the frame's first theme is Day, so the cover is light: deeper cast bodies, navy eyes.
+     Note: the type's cover brief asks for no motion and no mascots; Laurie asked for a moving cast here, so this cover breaks that rule on purpose. -->
+<rect class="g" width="960" height="336"/>
+<g class="gh"><rect class="ghost" x="560" y="40" width="70" height="70" transform="rotate(42 595 75)"/></g>
+<g class="gh b"><polygon class="ghost" points="700,60 780,40 760,104"/></g>
+<g class="gh c"><path class="ghost" d="M900 120 L900 50 A70 70 0 0 0 830 120 Z"/></g>
+<g class="gh b"><circle class="ghost" cx="660" cy="150" r="26"/></g>
+<g transform="translate(562 300) scale(0.36)"><svg x="-150" y="-270" width="300" height="300" class="cr circle k1" viewBox="-150 -270 300 300" overflow="visible" ><ellipse class="ground" cx="0" cy="10" rx="70" ry="10"/><g class="body"><circle class="c-circle" cx="0" cy="-119" r="119"/><g class="eyes"><ellipse class="eye" cx="-34" cy="-150" rx="9.2" ry="23.1"/><ellipse class="eye" cx="14" cy="-146" rx="9.2" ry="23.1"/></g><g class="cross"><path class="x" d="M-46 -162 L-22 -138 M-22 -162 L-46 -138"/><path class="x" d="M2 -158 L26 -134 M26 -158 L2 -134"/></g></g></svg></g><g transform="translate(676 300) scale(0.36)"><svg x="-150" y="-270" width="300" height="300" class="cr square k2" viewBox="-150 -270 300 300" overflow="visible" ><ellipse class="ground" cx="0" cy="10" rx="70" ry="10"/><g class="body"><rect class="c-square" x="-118" y="-237" width="237" height="237"/><g class="eyes"><ellipse class="eye" cx="-54" cy="-176" rx="9.2" ry="23.1"/><ellipse class="eye" cx="-8" cy="-172" rx="9.2" ry="23.1"/></g><g class="cross"><path class="x" d="M-66 -188 L-42 -164 M-42 -188 L-66 -164"/><path class="x" d="M-20 -184 L4 -160 M4 -184 L-20 -160"/></g></g></svg></g><g transform="translate(786 300) scale(0.36)"><svg x="-150" y="-270" width="300" height="300" class="cr tri k3" viewBox="-150 -270 300 300" overflow="visible" ><ellipse class="ground" cx="0" cy="10" rx="70" ry="10"/><g class="body"><polygon class="c-tri" points="-97,-196 -72,-2 97,-222"/><g class="eyes"><ellipse class="eye" cx="-58" cy="-172" rx="9.2" ry="23.1"/><ellipse class="eye" cx="-24" cy="-176" rx="9.2" ry="23.1"/></g><g class="cross"><path class="x" d="M-70 -184 L-46 -160 M-46 -184 L-70 -160"/><path class="x" d="M-36 -188 L-12 -164 M-12 -188 L-36 -164"/></g></g></svg></g><g transform="translate(890 300) scale(0.36)"><svg x="-150" y="-270" width="300" height="300" class="cr leaf k4" viewBox="-150 -270 300 300" overflow="visible" ><ellipse class="ground" cx="0" cy="10" rx="70" ry="10"/><g class="body"><path class="c-leaf" d="M127 0 L127 -254 A254 254 0 0 0 -127 0 Z"/><g class="eyes"><ellipse class="eye" cx="28" cy="-112" rx="9.2" ry="23.1"/><ellipse class="eye" cx="70" cy="-106" rx="9.2" ry="23.1"/></g><g class="cross"><path class="x" d="M16 -124 L40 -100 M40 -124 L16 -100"/><path class="x" d="M58 -118 L82 -94 M82 -118 L58 -94"/></g></g></svg></g>
+<text class="n" x="44" y="170">couch-</text><text class="n" x="44" y="264">liber8</text>
+<text class="tag" x="48" y="300">A launcher that shows what the stick is doing.</text>
+</svg></body></html>

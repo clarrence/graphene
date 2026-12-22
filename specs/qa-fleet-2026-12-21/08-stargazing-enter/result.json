@@ -1,0 +1,44 @@
+{
+ "valid": true,
+ "name": "08-stargazing-enter",
+ "port": 5606,
+ "shots": [
+  {
+   "shot": "01-after-up.png",
+   "focus": "tv.graphene/tv.graphene.MainActivity"
+  },
+  {
+   "shot": "02-after-up-up.png",
+   "focus": "tv.graphene/tv.graphene.MainActivity"
+  },
+  {
+   "shot": "03-push-1s.png",
+   "focus": "tv.graphene/tv.graphene.MainActivity"
+  },
+  {
+   "shot": "04-push-3s.png",
+   "focus": "tv.graphene/tv.graphene.MainActivity"
+  },
+  {
+   "shot": "05-9s.png",
+   "focus": "tv.graphene/tv.graphene.MainActivity"
+  },
+  {
+   "shot": "06-24s.png",
+   "focus": "tv.graphene/tv.graphene.MainActivity"
+  },
+  {
+   "shot": "07-after-back.png",
+   "focus": "tv.graphene/tv.graphene.MainActivity"
+  }
+ ],
+ "frames": {
+  "Total frames rendered": "615",
+  "50th percentile": "150ms",
+  "90th percentile": "250ms",
+  "99th percentile": "350ms"
+ },
+ "draws_in_last_10s": 144,
+ "crashes": 0,
+ "crash_head": []
+}

@@ -65,7 +65,8 @@ final class Friend {
     /** How far in GridView pushes on the star wheel: 1 at rest, up to 1.3 by the time grandad comes, and back out as it leaves. */
     float zoom(long n) {
         if (at == 0) return 1f;
-        float z = 0.3f * Bonk.soft((n - at) / (gazeEntry ? 2200f : 3000f));
+        float late = GridView.FAMILY_LEAP && plain && gazeEntry ? Leap.PUSH_AT : 0f;      // with the leap, the push waits until the last of the four has left the ground
+        float z = 0.3f * Bonk.soft((n - at - late) / (gazeEntry ? 2200f : 3000f));
         if (left > 0) z *= 1f - Bonk.soft((n - left) / (float) LEAVE);
         return 1f + z;
     }

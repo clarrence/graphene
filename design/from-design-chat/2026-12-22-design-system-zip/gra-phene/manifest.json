@@ -1,0 +1,522 @@
+{
+  "manifestVersion": 3,
+  "name": "gra-phene",
+  "namespace": "CouchLiber8",
+  "files": [
+    "assets/RetroIcons/README.md",
+    "assets/Screens/README.md",
+    "components/Cast/README.md",
+    "components/Clock/README.md",
+    "components/Consoles/README.md",
+    "components/DayLine/README.md",
+    "components/Life/README.md",
+    "components/Motion/README.md",
+    "components/Shelf/README.md",
+    "components/bundle.js",
+    "fonts/AtkinsonHyperlegibleMono-Regular.woff2",
+    "fonts/AtkinsonHyperlegibleNext-Bold.woff2",
+    "fonts/AtkinsonHyperlegibleNext-Regular.woff2",
+    "fonts/Micro5-Regular.woff2",
+    "fonts/PixelifySans-Bold.woff2",
+    "fonts/PixelifySans-Regular.woff2",
+    "licences/OFL-AtkinsonHyperlegibleMono.txt",
+    "licences/OFL-AtkinsonHyperlegibleNext.txt",
+    "licences/OFL-Micro5.txt",
+    "licences/OFL-PixelifySans.txt",
+    "lore.md",
+    "motion.md",
+    "open.md",
+    "sky.md",
+    "stargazing.md",
+    "tokens.css"
+  ],
+  "libraries": [],
+  "components": [
+    {
+      "name": "Cast",
+      "group": "People",
+      "summary": "The four people: flat bodies with two tall oval eyes, the brand's only characters."
+    },
+    {
+      "name": "Clock",
+      "group": "Sky and time",
+      "summary": "The time as iridescent glass: the one place glass is used."
+    },
+    {
+      "name": "Consoles",
+      "group": "Screens",
+      "summary": "The Consoles screen: one card per machine, Laurie's pixel pictures on pale plates."
+    },
+    {
+      "name": "DayLine",
+      "group": "Sky and time",
+      "summary": "The day line: the horizon across the people screen, carrying the real sun or moon, her field's light, the clouds and the hours."
+    },
+    {
+      "name": "Life",
+      "group": "Screens",
+      "summary": "Life mode: the month outside, and the basket of what is in season."
+    },
+    {
+      "name": "Motion",
+      "group": "People",
+      "summary": "How each person jumps and blinks, measured from Laurie's films and replayed in code."
+    },
+    {
+      "name": "Shelf",
+      "group": "Screens",
+      "summary": "A person's shelf: their apps as tiles under row headings, with the day line across the top."
+    }
+  ],
+  "assetGroups": [
+    {
+      "name": "Screens",
+      "tile": "l",
+      "order": [
+        "ice-unlock-proposal.png",
+        "strip-proposal.png",
+        "beads-on-the-tail-proposal.png",
+        "stargazing-as-it-is.png",
+        "fire-from-behind-night.png",
+        "day-line-midday.png",
+        "day-line-dusk.png",
+        "people-at-rest.png",
+        "bottom-row.png",
+        "consoles-screen.png",
+        "vegetable-panel.png",
+        "clock-band.png",
+        "now-band.png",
+        "shelf.png",
+        "life.png",
+        "cover-sky.png"
+      ],
+      "files": [
+        {
+          "path": "assets/Screens/ice-unlock-proposal.png",
+          "id": "ef075d6dffda02109666e88bb8c7b8e7"
+        },
+        {
+          "path": "assets/Screens/strip-proposal.png",
+          "id": "14037e66b50534864f6122cf98fff480"
+        },
+        {
+          "path": "assets/Screens/beads-on-the-tail-proposal.png",
+          "id": "a3ab1c402422b98361d002a504a0ef0e"
+        },
+        {
+          "path": "assets/Screens/stargazing-as-it-is.png",
+          "id": "5ff175b6d090f18f3800bc27d327b601"
+        },
+        {
+          "path": "assets/Screens/fire-from-behind-night.png",
+          "id": "63c8d33516e685641f080241ed7088a3"
+        },
+        {
+          "path": "assets/Screens/day-line-midday.png",
+          "id": "7d54e2481c37c87acf90aa06af27ecde"
+        },
+        {
+          "path": "assets/Screens/day-line-dusk.png",
+          "id": "d70dcff90f82de7bacc2c60fc9f7c809"
+        },
+        {
+          "path": "assets/Screens/people-at-rest.png",
+          "id": "ba4b5332f9d3d1c4d424cb4837ff0d9d"
+        },
+        {
+          "path": "assets/Screens/bottom-row.png",
+          "id": "20105722555ad6f4296d5e906e83da9e"
+        },
+        {
+          "path": "assets/Screens/consoles-screen.png",
+          "id": "2c13467773d08f9e5fc427c17b278b9b"
+        },
+        {
+          "path": "assets/Screens/vegetable-panel.png",
+          "id": "6a4863f5a07f1a3c0b7c3f54c3621c52"
+        },
+        {
+          "path": "assets/Screens/clock-band.png",
+          "id": "5316e3c966fca2a49fa25a64e450bc21"
+        },
+        {
+          "path": "assets/Screens/now-band.png",
+          "id": "b1bee44edfc2e4956a30e4d8db88fd98"
+        },
+        {
+          "path": "assets/Screens/shelf.png",
+          "id": "1a51dd887b4f657a84506064a63a3600"
+        },
+        {
+          "path": "assets/Screens/life.png",
+          "id": "0e97e7e2928154da3471abc6ad6ea6b8"
+        },
+        {
+          "path": "assets/Screens/cover-sky.png",
+          "id": "2c0a71365a95a2b7f8d3e773815932dd"
+        }
+      ]
+    },
+    {
+      "name": "RetroIcons",
+      "order": [
+        "DC.png",
+        "GB.png",
+        "GBA.png",
+        "GBC_1.png",
+        "GBC_2.png",
+        "GC.png",
+        "LYNX.png",
+        "MAME.png",
+        "MD_GEN.png",
+        "N64.png",
+        "NDS.png",
+        "NES.png",
+        "NGPC.png",
+        "PCE.png",
+        "PS1.png",
+        "PS2.png",
+        "PSP.png",
+        "SAT_1.png",
+        "SAT_2.png",
+        "SMS.png",
+        "SNES.png",
+        "VITA.png",
+        "WS.png"
+      ],
+      "files": [
+        {
+          "path": "assets/RetroIcons/DC.png",
+          "id": "8bfd712262ca9981aca7bce18e7e9039"
+        },
+        {
+          "path": "assets/RetroIcons/GB.png",
+          "id": "3707299c37acd01d5ff1613576b7d4c2"
+        },
+        {
+          "path": "assets/RetroIcons/GBA.png",
+          "id": "fd2d236e053fe6f2f1a24cb0030a0f76"
+        },
+        {
+          "path": "assets/RetroIcons/GBC_1.png",
+          "id": "95b5d360875ee868295a49edeeeec9db"
+        },
+        {
+          "path": "assets/RetroIcons/GBC_2.png",
+          "id": "3cb795420542a0473af70439b824e2e2"
+        },
+        {
+          "path": "assets/RetroIcons/GC.png",
+          "id": "9b439f5ced4f0649589b6c0b1b2c8c38"
+        },
+        {
+          "path": "assets/RetroIcons/LYNX.png",
+          "id": "0c36860caeb1cac88eb7b819db09ee79"
+        },
+        {
+          "path": "assets/RetroIcons/MAME.png",
+          "id": "6c3d2486c6065fb30f2eee22648d0d3f"
+        },
+        {
+          "path": "assets/RetroIcons/MD_GEN.png",
+          "id": "7cef8b11f1f20e3911a8654156c34a40"
+        },
+        {
+          "path": "assets/RetroIcons/N64.png",
+          "id": "aa2932c7644cdaf6cd2c8f8ef84f1013"
+        },
+        {
+          "path": "assets/RetroIcons/NDS.png",
+          "id": "604f72bc41c98af129743d684d6fe23a"
+        },
+        {
+          "path": "assets/RetroIcons/NES.png",
+          "id": "0855c34db9fd27aca72c5e1b931be3c5"
+        },
+        {
+          "path": "assets/RetroIcons/NGPC.png",
+          "id": "47e926a044fceeff23723b6b54cb6274"
+        },
+        {
+          "path": "assets/RetroIcons/PCE.png",
+          "id": "9fa245d00270da13a2318c3d54489564"
+        },
+        {
+          "path": "assets/RetroIcons/PS1.png",
+          "id": "8190e8089ece0410dd0205bca70a0e63"
+        },
+        {
+          "path": "assets/RetroIcons/PS2.png",
+          "id": "53f2972bef565b4f37e105774261a4cf"
+        },
+        {
+          "path": "assets/RetroIcons/PSP.png",
+          "id": "8365587c5fb465247b540667f6ee45eb"
+        },
+        {
+          "path": "assets/RetroIcons/SAT_1.png",
+          "id": "48ced331538a3a00061c850401f1aa27"
+        },
+        {
+          "path": "assets/RetroIcons/SAT_2.png",
+          "id": "f072f6c3883950c3cb397352ff420a7e"
+        },
+        {
+          "path": "assets/RetroIcons/SMS.png",
+          "id": "044709b2e89d0d3bd1825cf8e6bb2ae7"
+        },
+        {
+          "path": "assets/RetroIcons/SNES.png",
+          "id": "4ebcd0f163aed7af8c9fa1943c10e0cf"
+        },
+        {
+          "path": "assets/RetroIcons/VITA.png",
+          "id": "8256839a07e72a3406b3c8db5d9ea0ec"
+        },
+        {
+          "path": "assets/RetroIcons/WS.png",
+          "id": "72d42a8660facbc6c5a83fa60082d3b3"
+        }
+      ]
+    }
+  ],
+  "storage": {
+    "files": {
+      "assets/RetroIcons/DC.png": {
+        "store": "blob",
+        "id": "8bfd712262ca9981aca7bce18e7e9039",
+        "bytes": 699,
+        "type": "image/png"
+      },
+      "assets/RetroIcons/GB.png": {
+        "store": "blob",
+        "id": "3707299c37acd01d5ff1613576b7d4c2",
+        "bytes": 503,
+        "type": "image/png"
+      },
+      "assets/RetroIcons/GBA.png": {
+        "store": "blob",
+        "id": "fd2d236e053fe6f2f1a24cb0030a0f76",
+        "bytes": 522,
+        "type": "image/png"
+      },
+      "assets/RetroIcons/GBC_1.png": {
+        "store": "blob",
+        "id": "95b5d360875ee868295a49edeeeec9db",
+        "bytes": 485,
+        "type": "image/png"
+      },
+      "assets/RetroIcons/GBC_2.png": {
+        "store": "blob",
+        "id": "3cb795420542a0473af70439b824e2e2",
+        "bytes": 487,
+        "type": "image/png"
+      },
+      "assets/RetroIcons/GC.png": {
+        "store": "blob",
+        "id": "9b439f5ced4f0649589b6c0b1b2c8c38",
+        "bytes": 804,
+        "type": "image/png"
+      },
+      "assets/RetroIcons/LYNX.png": {
+        "store": "blob",
+        "id": "0c36860caeb1cac88eb7b819db09ee79",
+        "bytes": 427,
+        "type": "image/png"
+      },
+      "assets/RetroIcons/MAME.png": {
+        "store": "blob",
+        "id": "6c3d2486c6065fb30f2eee22648d0d3f",
+        "bytes": 633,
+        "type": "image/png"
+      },
+      "assets/RetroIcons/MD_GEN.png": {
+        "store": "blob",
+        "id": "7cef8b11f1f20e3911a8654156c34a40",
+        "bytes": 618,
+        "type": "image/png"
+      },
+      "assets/RetroIcons/N64.png": {
+        "store": "blob",
+        "id": "aa2932c7644cdaf6cd2c8f8ef84f1013",
+        "bytes": 649,
+        "type": "image/png"
+      },
+      "assets/RetroIcons/NDS.png": {
+        "store": "blob",
+        "id": "604f72bc41c98af129743d684d6fe23a",
+        "bytes": 509,
+        "type": "image/png"
+      },
+      "assets/RetroIcons/NES.png": {
+        "store": "blob",
+        "id": "0855c34db9fd27aca72c5e1b931be3c5",
+        "bytes": 395,
+        "type": "image/png"
+      },
+      "assets/RetroIcons/NGPC.png": {
+        "store": "blob",
+        "id": "47e926a044fceeff23723b6b54cb6274",
+        "bytes": 497,
+        "type": "image/png"
+      },
+      "assets/RetroIcons/PCE.png": {
+        "store": "blob",
+        "id": "9fa245d00270da13a2318c3d54489564",
+        "bytes": 577,
+        "type": "image/png"
+      },
+      "assets/RetroIcons/PS1.png": {
+        "store": "blob",
+        "id": "8190e8089ece0410dd0205bca70a0e63",
+        "bytes": 540,
+        "type": "image/png"
+      },
+      "assets/RetroIcons/PS2.png": {
+        "store": "blob",
+        "id": "53f2972bef565b4f37e105774261a4cf",
+        "bytes": 538,
+        "type": "image/png"
+      },
+      "assets/RetroIcons/PSP.png": {
+        "store": "blob",
+        "id": "8365587c5fb465247b540667f6ee45eb",
+        "bytes": 452,
+        "type": "image/png"
+      },
+      "assets/RetroIcons/SAT_1.png": {
+        "store": "blob",
+        "id": "48ced331538a3a00061c850401f1aa27",
+        "bytes": 558,
+        "type": "image/png"
+      },
+      "assets/RetroIcons/SAT_2.png": {
+        "store": "blob",
+        "id": "f072f6c3883950c3cb397352ff420a7e",
+        "bytes": 582,
+        "type": "image/png"
+      },
+      "assets/RetroIcons/SMS.png": {
+        "store": "blob",
+        "id": "044709b2e89d0d3bd1825cf8e6bb2ae7",
+        "bytes": 451,
+        "type": "image/png"
+      },
+      "assets/RetroIcons/SNES.png": {
+        "store": "blob",
+        "id": "4ebcd0f163aed7af8c9fa1943c10e0cf",
+        "bytes": 533,
+        "type": "image/png"
+      },
+      "assets/RetroIcons/VITA.png": {
+        "store": "blob",
+        "id": "8256839a07e72a3406b3c8db5d9ea0ec",
+        "bytes": 486,
+        "type": "image/png"
+      },
+      "assets/RetroIcons/WS.png": {
+        "store": "blob",
+        "id": "72d42a8660facbc6c5a83fa60082d3b3",
+        "bytes": 550,
+        "type": "image/png"
+      },
+      "assets/Screens/beads-on-the-tail-proposal.png": {
+        "store": "blob",
+        "id": "a3ab1c402422b98361d002a504a0ef0e",
+        "bytes": 566743,
+        "type": "image/png"
+      },
+      "assets/Screens/bottom-row.png": {
+        "store": "blob",
+        "id": "20105722555ad6f4296d5e906e83da9e",
+        "bytes": 37623,
+        "type": "image/png"
+      },
+      "assets/Screens/clock-band.png": {
+        "store": "blob",
+        "id": "5316e3c966fca2a49fa25a64e450bc21",
+        "bytes": 71158,
+        "type": "image/png"
+      },
+      "assets/Screens/consoles-screen.png": {
+        "store": "blob",
+        "id": "2c13467773d08f9e5fc427c17b278b9b",
+        "bytes": 134532,
+        "type": "image/png"
+      },
+      "assets/Screens/cover-sky.png": {
+        "store": "blob",
+        "id": "2c0a71365a95a2b7f8d3e773815932dd",
+        "bytes": 290996,
+        "type": "image/png"
+      },
+      "assets/Screens/day-line-dusk.png": {
+        "store": "blob",
+        "id": "d70dcff90f82de7bacc2c60fc9f7c809",
+        "bytes": 204538,
+        "type": "image/png"
+      },
+      "assets/Screens/day-line-midday.png": {
+        "store": "blob",
+        "id": "7d54e2481c37c87acf90aa06af27ecde",
+        "bytes": 292984,
+        "type": "image/png"
+      },
+      "assets/Screens/fire-from-behind-night.png": {
+        "store": "blob",
+        "id": "63c8d33516e685641f080241ed7088a3",
+        "bytes": 728767,
+        "type": "image/png"
+      },
+      "assets/Screens/ice-unlock-proposal.png": {
+        "store": "blob",
+        "id": "ef075d6dffda02109666e88bb8c7b8e7",
+        "bytes": 899288,
+        "type": "image/png"
+      },
+      "assets/Screens/life.png": {
+        "store": "blob",
+        "id": "0e97e7e2928154da3471abc6ad6ea6b8",
+        "bytes": 366125,
+        "type": "image/png"
+      },
+      "assets/Screens/now-band.png": {
+        "store": "blob",
+        "id": "b1bee44edfc2e4956a30e4d8db88fd98",
+        "bytes": 55270,
+        "type": "image/png"
+      },
+      "assets/Screens/people-at-rest.png": {
+        "store": "blob",
+        "id": "ba4b5332f9d3d1c4d424cb4837ff0d9d",
+        "bytes": 38934,
+        "type": "image/png"
+      },
+      "assets/Screens/shelf.png": {
+        "store": "blob",
+        "id": "1a51dd887b4f657a84506064a63a3600",
+        "bytes": 226452,
+        "type": "image/png"
+      },
+      "assets/Screens/stargazing-as-it-is.png": {
+        "store": "blob",
+        "id": "5ff175b6d090f18f3800bc27d327b601",
+        "bytes": 992771,
+        "type": "image/png"
+      },
+      "assets/Screens/strip-proposal.png": {
+        "store": "blob",
+        "id": "14037e66b50534864f6122cf98fff480",
+        "bytes": 107325,
+        "type": "image/png"
+      },
+      "assets/Screens/vegetable-panel.png": {
+        "store": "blob",
+        "id": "6a4863f5a07f1a3c0b7c3f54c3621c52",
+        "bytes": 303715,
+        "type": "image/png"
+      }
+    },
+    "blobBytesUsed": 5329716
+  }
+}

@@ -325,6 +325,15 @@ final class SkyLabels {
         }
     }
 
+    /** Whether a point is on, or within `clear` of, a small name now showing. */
+    boolean covers(float x, float y, float clear) {
+        for (int i = 0; i < MAX_LABELS; i++) {
+            Label label = layout.label(i);
+            if (label.id != null && label.alpha > 0f && x > label.left - clear && x < label.right + clear
+                    && y > label.top - clear && y < label.bottom + clear) return true;
+        }
+        return false;
+    }
     boolean needsAnimation() { return layout.needsAnimation(); }
     long nextFrameDelay() { return layout.nextFrameDelay(); }
 }

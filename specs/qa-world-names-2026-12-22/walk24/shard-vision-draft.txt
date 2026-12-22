@@ -1,0 +1,24 @@
+wide/01-sirius.jpg OVERLAP=no; TEXT_ON_TEXT=none; TEXT_ON_LINE=none; BIG=Sirius
+wide/02-rigel.jpg OVERLAP=no; TEXT_ON_TEXT=none; TEXT_ON_LINE=none; BIG=Rigel
+wide/03-bellatrix.jpg OVERLAP=no; TEXT_ON_TEXT=none; TEXT_ON_LINE=none; BIG=Bellatrix
+wide/04-aldebaran.jpg OVERLAP=no; TEXT_ON_TEXT=none; TEXT_ON_LINE=Aldebaran; BIG=Aldebaran
+wide/05-capella.jpg OVERLAP=no; TEXT_ON_TEXT=none; TEXT_ON_LINE=Capella; BIG=Capella
+wide/06-castor.jpg OVERLAP=no; TEXT_ON_TEXT=none; TEXT_ON_LINE=none; BIG=Castor
+wide/07-procyon.jpg OVERLAP=no; TEXT_ON_TEXT=none; TEXT_ON_LINE=none; BIG=Procyon
+wide/08-regulus.jpg OVERLAP=yes; TEXT_ON_TEXT=Regulus and Jupiter; TEXT_ON_LINE=none; BIG=Regulus
+wide/09-denebola.jpg OVERLAP=no; TEXT_ON_TEXT=none; TEXT_ON_LINE=none; BIG=Denebola
+wide/10-algieba.jpg OVERLAP=no; TEXT_ON_TEXT=none; TEXT_ON_LINE=Regulus; BIG=Algieba
+wide/11-dubhe.jpg OVERLAP=no; TEXT_ON_TEXT=none; TEXT_ON_LINE=none; BIG=Dubhe
+wide/12-mizar.jpg OVERLAP=no; TEXT_ON_TEXT=none; TEXT_ON_LINE=none; BIG=Mizar
+wide/13-alkaid.jpg OVERLAP=no; TEXT_ON_TEXT=none; TEXT_ON_LINE=none; BIG=Alkaid
+wide/14-arcturus.jpg OVERLAP=no; TEXT_ON_TEXT=none; TEXT_ON_LINE=Arcturus; BIG=Arcturus
+wide/15-spica.jpg OVERLAP=no; TEXT_ON_TEXT=none; TEXT_ON_LINE=none; BIG=Spica
+wide/16-cor-caroli.jpg OVERLAP=no; TEXT_ON_TEXT=none; TEXT_ON_LINE=none; BIG=Cor Caroli
+wide/17-pole-star.jpg OVERLAP=no; TEXT_ON_TEXT=none; TEXT_ON_LINE=none; BIG=Pole Star
+wide/18-kochab.jpg OVERLAP=no; TEXT_ON_TEXT=none; TEXT_ON_LINE=Kochab; BIG=Kochab
+wide/19-schedar.jpg OVERLAP=no; TEXT_ON_TEXT=none; TEXT_ON_LINE=none; BIG=Schedar
+wide/20-mars.jpg OVERLAP=yes; TEXT_ON_TEXT=Mars and Regulus; TEXT_ON_LINE=none; BIG=Mars
+wide/21-alphard.jpg OVERLAP=no; TEXT_ON_TEXT=none; TEXT_ON_LINE=none; BIG=Alphard
+wide/22-vega.jpg OVERLAP=no; TEXT_ON_TEXT=none; TEXT_ON_LINE=Vega; BIG=Vega
+wide/23-deneb.jpg OVERLAP=no; TEXT_ON_TEXT=none; TEXT_ON_LINE=Deneb; BIG=Deneb
+wide/24-saturn.jpg OVERLAP=no; TEXT_ON_TEXT=none; TEXT_ON_LINE=none; BIG=Saturn

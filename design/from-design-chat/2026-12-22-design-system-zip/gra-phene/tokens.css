@@ -1,0 +1,146 @@
+/* gra-phene — generated from tokens.json */
+:root, [data-theme="night"] {
+  --field: #0a0d12; /* Background under everything, below the sky's light. Night is the face of the stick today; Day is in the code (Theme.java) but switched off (THEME_FOLLOWS_SUN = false). */
+  --panel: #121722; /* A shelf tile at rest, and the vegetable panel's backing. `ink` and `ink-muted` read on it in both themes. */
+  --panel-raised: #1c2433; /* A chosen shelf tile. */
+  --panel-warm: #171412; /* A tile on a child's shelf at rest: same lightness as `panel`, warmer, so the children's side tells apart (S5, 13 Dec, waiting on Laurie's eye). */
+  --panel-warm-raised: #221d18; /* A chosen tile on a child's shelf. */
+  --ink: #eef1f6; /* Clock, date, names, tile names and every sentence, on `field`, `panel`, `panel-raised` and both warm panels (13.7:1 or more at night, 15.2:1 or more by day). */
+  --ink-muted: #aeb8c9; /* Second lines: ages, hints, the sun and moon words, the eyes of a resting person. On `field` and every panel (7.8:1 or more at night, 6.6:1 or more by day). On `body-resting` it is only 2.7:1: that pair is the build's, kept exact and flagged. */
+  --line: #5d6b85; /* The day line, hour ticks, hairlines, and the body of a person who is not chosen. 3.6:1 on `field` at night. */
+  --body-resting: var(--line); /* A person's body when someone else is chosen: flat slate, eyes in `ink-muted`. */
+  --eye: #0f173e; /* Every lit body's eyes, in every theme. Never another colour. */
+  --ring: #ffd166; /* The theme's own focus colour where no person is chosen. On a shelf the ring takes the chosen person's colour instead. */
+  --person-triangle: #ffb900; /* The triangle: a child's shape. Body when lit, the ring and tile border on their shelf. `eye` on it: 10.1:1. */
+  --person-triangle-pale: #ffe999; /* The triangle's pale partner: their name pill (navy text, 14.3:1). */
+  --person-circle: #ee5a22; /* The circle: a child's shape. `eye` on it: 5.0:1. */
+  --person-circle-pale: #fce3d6; /* The circle's name pill. */
+  --person-square: #aaea49; /* The square: the parent's shape. `eye` on it: 12.0:1. */
+  --person-square-pale: #dcf7b1; /* The square's name pill. */
+  --person-quarter: #2a85ff; /* The quarter-circle: Uncle Lol (Laurie). `eye` on it: 4.9:1. */
+  --person-quarter-pale: #d2e3fd; /* The quarter-circle's name pill. */
+  --audio: #a78bff; /* Music only: the glow round the music button while something plays, and the 32-bit era. A violet none of the four people has. 7.2:1 on `field`. */
+  --sun-low: #e7a27c; /* The sun's veil on the line (Turner's rose-ochre). Blended toward `sun-mid` as it climbs to 8 degrees. */
+  --sun-mid: #f3cf8e; /* The sun's veil from 8 degrees (Naples yellow). */
+  --sun-high: #fbf0cf; /* The sun's veil from about 36 degrees up: near white. */
+  --sun-heart: #fffdf4; /* The small white-gold heart of the sun, 30 px across at rest, no outline. */
+  --glass-naples: #fbe7b5; /* The clock's glass, first stop. The five glass stops repeat along a slant that turns 9 px a minute and leans toward the sun. */
+  --glass-rose: #f2cdbe; /* The clock's glass, second stop. */
+  --glass-grey-blue: #d3dce6; /* The clock's glass, third stop. */
+  --glass-warm-white: #fff6e3; /* The clock's glass, fourth stop. */
+  --glass-ochre: #e9c98f; /* The clock's glass, fifth stop. */
+  --consoles-field: #0a0620; /* The Consoles screen's own night. Only there. */
+  --consoles-card: #1b1140; /* A machine's card on the Consoles screen, tinted 6% toward its era colour (20% when chosen). */
+  --consoles-ink: #f2eeff; /* Names on the Consoles screen (15.4:1 on `consoles-card`). */
+  --consoles-dim: #a79fcb; /* Second lines and machines not set up on the Consoles screen (7.0:1 on `consoles-card`). */
+  --era-arcade: #ff5fd2; /* Arcade's colour on the Consoles screen. Its plate is this blended 72% toward white. */
+  --era-8bit: #ffd166; /* 8-bit's colour. */
+  --era-16bit: #35d0ff; /* 16-bit's colour. */
+  --era-handheld: #5ff0c0; /* Handheld's colour. */
+  --era-32bit: var(--audio); /* 32-bit's colour (the music violet). */
+  --era-64bit: #ff8a5f; /* 64-bit's colour. */
+  --era-pc: #7c9bff; /* PC classics' colour. */
+  --era-shard: #e9dcff; /* The Shard's colour. */
+  --clock-shadow: 0 4px 22px rgba(0, 0, 0, 0.6); /* Pass 1 of the glass clock: soft dark shadow under a breath of white, so the time reads on any sky. */
+}
+[data-theme="day"] {
+  --field: #e6edf3;
+  --panel: #f8fafc;
+  --panel-raised: #ffffff;
+  --panel-warm: #fcf8f4;
+  --panel-warm-raised: #fffbf5;
+  --ink: #0f1722;
+  --ink-muted: #44536a;
+  --line: #6b7a90;
+  --body-resting: var(--line);
+  --ring: #1e1e4e;
+  --era-32bit: var(--audio);
+}
+:root {
+  --edge: 48px; /* No text closer than this to a screen edge (spec 040). */
+  --safe-x: 96px; /* Left and right margin of titles and rows. */
+  --tile-w: 320px; /* A shelf tile's width. */
+  --tile-h: 180px; /* A shelf tile's height. */
+  --tile-pitch: 352px; /* Tile to tile, left edge to left edge (32 px gap). */
+  --person-size: 150px; /* A person's body box on the people screen. */
+  --person-pitch: 270px; /* Person to person, centre to centre. */
+  --ring-width: 6px; /* The chosen ring's stroke; the tile grows 9 px under it. */
+  --radius-tile: 8px; /* Shelf tiles. */
+  --radius-ring: 17px; /* The chosen ring round a tile. */
+  --radius-plate: 20px; /* The pale plate behind a console picture. */
+  --radius-card: 28px; /* A machine's card on the Consoles screen. */
+  --eye-width: 11px; /* An open eye: a tall oval 11 x 27 px. Never a round dot. */
+  --eye-height: 27px; /* An open eye's height. Shut, it becomes a dash about 17 x 6 px, wider than the open eye. */
+  --eye-gap: 28px; /* Centre to centre of the two eyes. */
+  --triangle-tip: 82; /* Degrees the triangle turns, in one rigid move with a small overshoot, from sitting on a short side to standing on its point when chosen. */
+  --glass-breath: 0.19; /* Pass 1: white under the shadow. */
+  --glass-body: 0.8; /* Pass 2: the rainbow glass body. */
+  --glass-upper: 0.28; /* Pass 3: white over the upper half of the glyphs only, as glass catches light. */
+  --glass-rim: 0.7; /* Pass 4: a 1.5 px white hairline round each glyph. */
+  --font-ui: Roboto, system-ui, sans-serif;
+  --font-clock: "Space Grotesk", Roboto, sans-serif;
+  --text-clock: 500 160px/1 var(--font-clock); /* The time on the people screen and login, as glass (see the Clock card). Space Grotesk 500, trimmed in the app to the digits, the colon and n, o, w (2,468 bytes). Chosen, it reads "now". */
+  --text-title: 700 64px/1.1 var(--font-ui); /* A screen's own title (Consoles, the vegetable panel's name). */
+  --text-date: 400 38px/1.2 var(--font-ui); /* The date under the clock, full `ink` with a soft shadow. */
+  --text-name: 700 36px/1.2 var(--font-ui); /* People's names, tile names, machine names. */
+  --text-line: 400 34px/1.3 var(--font-ui); /* Lines on the people screen. */
+  --text-shelf-line: 400 28px/1.3 var(--font-ui); /* Lines on a shelf and the Consoles screen's subtitle. */
+  --text-label: 700 28px/1.2 var(--font-ui); /* Row headings, capitals, spaced. */
+  --text-floor: 400 26px/1.3 var(--font-ui); /* The smallest text allowed anywhere (brief v2). Hints and states. */
+}
+.clock {
+  font-family: var(--font-clock);
+  font-size: 160px;
+  line-height: 1;
+  font-weight: 500;
+  letter-spacing: 0;
+}
+.title {
+  font-family: var(--font-ui);
+  font-size: 64px;
+  line-height: 1.1;
+  font-weight: 700;
+  letter-spacing: 0;
+}
+.date {
+  font-family: var(--font-ui);
+  font-size: 38px;
+  line-height: 1.2;
+  font-weight: 400;
+  letter-spacing: 0;
+}
+.name {
+  font-family: var(--font-ui);
+  font-size: 36px;
+  line-height: 1.2;
+  font-weight: 700;
+  letter-spacing: 0;
+}
+.line {
+  font-family: var(--font-ui);
+  font-size: 34px;
+  line-height: 1.3;
+  font-weight: 400;
+  letter-spacing: 0;
+}
+.shelf-line {
+  font-family: var(--font-ui);
+  font-size: 28px;
+  line-height: 1.3;
+  font-weight: 400;
+  letter-spacing: 0;
+}
+.label {
+  font-family: var(--font-ui);
+  font-size: 28px;
+  line-height: 1.2;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+}
+.floor {
+  font-family: var(--font-ui);
+  font-size: 26px;
+  line-height: 1.3;
+  font-weight: 400;
+  letter-spacing: 0;
+}

@@ -1,0 +1,74 @@
+<!-- @dsCard group="People" height=820 subtitle="Four bodies, measured eyes. Drawn from the build's numbers on a 150 px body." -->
+<!doctype html>
+<html><head><meta charset="utf-8">
+<style>
+  body{margin:0;background:var(--field);color:var(--ink);font-family:var(--font-ui);}
+  .wrap{padding:24px 28px;}
+  .row{display:flex;gap:28px;align-items:flex-end;margin-bottom:6px;}
+  .cell{width:190px;text-align:center;}
+  .cap{font-size:13px;color:var(--ink-muted);margin:6px 0 20px;line-height:1.35}
+  h3{font-size:14px;font-weight:700;margin:0 0 10px;color:var(--ink-muted);letter-spacing:.06em;text-transform:uppercase}
+  .tri{fill:var(--person-triangle)} .cir{fill:var(--person-circle)} .squ{fill:var(--person-square)} .qua{fill:var(--person-quarter)}
+  .rest{fill:var(--body-resting)} .eye{fill:var(--eye)} .eye-rest{fill:var(--ink-muted)}
+  .pill{display:inline-block;padding:4px 14px;border-radius:999px;font-weight:700;font-size:15px;color:var(--eye)}
+</style></head>
+<body><div class="wrap">
+<h3>Chosen: lit, navy eyes</h3>
+<div class="row">
+  <!-- triangle standing on its point (chosen). Point (x0,y0); right angle (x0-21,y0-151); far corner (x0+128,y0-170). Eyes 11 x 27 at (x0+37,y0-129) and (x0+64,y0-134), leaning. -->
+  <div class="cell"><svg width="190" height="190" viewBox="0 0 190 190">
+    <g transform="translate(55,182)">
+      <path class="tri" d="M0 0 L-21 -151 L128 -170 Z"/>
+      <ellipse class="eye" cx="37" cy="-129" rx="5.5" ry="13.5" transform="rotate(-7.5 37 -129)"/>
+      <ellipse class="eye" cx="64" cy="-134" rx="5.5" ry="13.5" transform="rotate(-7.5 64 -134)"/>
+    </g></svg><div><span class="pill" style="background:var(--person-triangle-pale)">triangle</span></div></div>
+  <div class="cell"><svg width="190" height="190" viewBox="0 0 190 190">
+    <g transform="translate(20,32)">
+      <circle class="cir" cx="75" cy="75" r="75"/>
+      <ellipse class="eye" cx="61" cy="72" rx="5.5" ry="13.5"/><ellipse class="eye" cx="89" cy="72" rx="5.5" ry="13.5"/>
+    </g></svg><div><span class="pill" style="background:var(--person-circle-pale)">circle</span></div></div>
+  <div class="cell"><svg width="190" height="190" viewBox="0 0 190 190">
+    <g transform="translate(20,32)">
+      <rect class="squ" x="0" y="0" width="150" height="150"/>
+      <ellipse class="eye" cx="66" cy="60" rx="5.5" ry="13.5"/><ellipse class="eye" cx="94" cy="60" rx="5.5" ry="13.5"/>
+    </g></svg><div><span class="pill" style="background:var(--person-square-pale)">square</span></div></div>
+  <div class="cell"><svg width="190" height="190" viewBox="0 0 190 190">
+    <g transform="translate(20,32)">
+      <path class="qua" d="M0 150 L0 0 A150 150 0 0 1 150 150 Z"/>
+      <ellipse class="eye" cx="61" cy="78" rx="5.5" ry="13.5"/><ellipse class="eye" cx="89" cy="78" rx="5.5" ry="13.5"/>
+    </g></svg><div><span class="pill" style="background:var(--person-quarter-pale)">quarter-circle</span></div></div>
+</div>
+<p class="cap">Eyes are tall ovals 11 x 27 px, 28 px apart, measured from Laurie's films. The triangle stands on its point only when chosen.</p>
+
+<h3>Resting: slate, pale eyes</h3>
+<div class="row">
+  <!-- triangle sitting on a short side (not chosen): the same half-square, turned 82 degrees back. Eye places here are approximate. -->
+  <div class="cell"><svg width="190" height="190" viewBox="0 0 190 190">
+    <g transform="translate(20,32)">
+      <path class="rest" d="M0 0 L0 150 L150 150 Z"/>
+      <ellipse class="eye-rest" cx="24" cy="104" rx="5.5" ry="13.5"/><ellipse class="eye-rest" cx="52" cy="104" rx="5.5" ry="13.5"/>
+    </g></svg></div>
+  <div class="cell"><svg width="190" height="190" viewBox="0 0 190 190">
+    <g transform="translate(20,32)">
+      <circle class="rest" cx="75" cy="75" r="75"/>
+      <ellipse class="eye-rest" cx="61" cy="72" rx="5.5" ry="13.5"/><ellipse class="eye-rest" cx="89" cy="72" rx="5.5" ry="13.5"/>
+    </g></svg></div>
+  <div class="cell"><svg width="190" height="190" viewBox="0 0 190 190">
+    <g transform="translate(20,32)">
+      <rect class="rest" x="0" y="0" width="150" height="150"/>
+      <!-- shut: a dash wider than the open eye -->
+      <rect class="eye-rest" x="57.5" y="57" width="17" height="6" rx="3"/><rect class="eye-rest" x="85.5" y="57" width="17" height="6" rx="3"/>
+    </g></svg></div>
+  <div class="cell"><svg width="190" height="190" viewBox="0 0 190 190">
+    <g transform="translate(20,32)">
+      <path class="rest" d="M0 150 L0 0 A150 150 0 0 1 150 150 Z"/>
+      <ellipse class="eye-rest" cx="61" cy="78" rx="5.5" ry="13.5"/><ellipse class="eye-rest" cx="89" cy="78" rx="5.5" ry="13.5"/>
+    </g></svg></div>
+</div>
+<p class="cap">Resting: the triangle sits on a short side. The square here is mid-blink: a shut eye is a dash about 17 x 6 px. Resting eyes are 2.7:1 on slate, kept exact from the build.</p>
+
+<h3>The build, for comparison</h3>
+<img src="/_blob/ba4b5332f9d3d1c4d424cb4837ff0d9d" alt="The four people on the stick at midday: the gold triangle chosen and standing on its point, the others resting in slate." style="width:100%;max-width:900px;display:block;border-radius:6px">
+</div>
+<script>/* static: nothing to mount */</script>
+</body></html>

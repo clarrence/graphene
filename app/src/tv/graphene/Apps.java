@@ -44,6 +44,7 @@ final class Apps {
     static final String CORES_DIR = "/data/user/0/com.retroarch.ra32/cores/";
     static final String ROMS_DIR  = "/storage/emulated/0/RetroArch/roms/";
     static final String RA_ACTIVITY = "com.retroarch.browser.retroactivity.RetroActivityFuture";
+    static final String FLASH = "tv.graphene.flash";      // the Flash player beside us (flash/, specs/051-flash-games.md)
     static final String ML_TRAMPOLINE = "com.limelight.ShortcutTrampoline";
     static final String SUNSHINE_UUID = "C15C94FB-5564-EE0C-CA8D-FFC206491C7A";
     static final String SUNSHINE_NAME = "The Shard";
@@ -133,7 +134,8 @@ final class Apps {
      * it had before. Saturn, Dreamcast, 3DO and CD-i have cores in RetroArch but no card: likely too slow here (unmeasured).
      */
     static final String[][][] FOLDERS = {
-        {{"arcade", "zip|7z", "fbneo"}, {"mame", "zip", "mame2003_plus"}},
+        {{"arcade", "zip|7z", "fbneo"}, {"mame", "zip", "mame2003_plus"},
+         {"flash", "swf", "flash"}},      // Flash games (specs/051-flash-games.md): not RetroArch; FLASH, our own small player, opens them
         {{"nes", "nes|unf|fds|zip", "fceumm"}, {"mastersystem", "sms|zip", "genesis_plus_gx"}, {"atari2600", "a26|bin|zip", "stella2014"},
          {"atari5200", "a52|bin|zip", "a5200"}, {"atari7800", "a78|bin|zip", "prosystem"}, {"atari800", "atr|xex|xfd|car|zip", "atari800"},
          {"colecovision", "col|rom|zip", "gearcoleco"}, {"intellivision", "int|bin|rom|zip", "freeintv"}, {"odyssey2", "bin|zip", "o2em"},
@@ -254,7 +256,7 @@ final class Apps {
 
     /** Is this app on any child's shelf? What is not, a child is never offered (spec 046). */
     static boolean kidsMay(String pkg) {
-        for (String[] f : FOOTBALL) if (f[1].equals(pkg)) return true;      // Sam is a child, and these are his
+        // Laurie, 21 Dec 2026: Sam is 40, a grown-up; Dillian and Leilani are the children. His football games are not a child's.
         for (int t = 0; t < TILES.length; t++)
             if (TILES[t][0].equals(pkg))
                 for (int p = 0; p < PEOPLE.length; p++) if (!GROWN_UP[p] && sees(p, t)) return true;

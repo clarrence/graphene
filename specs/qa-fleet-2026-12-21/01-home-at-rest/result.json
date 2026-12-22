@@ -1,0 +1,24 @@
+{
+ "valid": true,
+ "name": "01-home-at-rest",
+ "port": 5600,
+ "shots": [
+  {
+   "shot": "01-home.png",
+   "focus": "tv.graphene/tv.graphene.MainActivity"
+  },
+  {
+   "shot": "02-home-20s.png",
+   "focus": "tv.graphene/tv.graphene.MainActivity"
+  }
+ ],
+ "frames": {
+  "Total frames rendered": "199",
+  "50th percentile": "250ms",
+  "90th percentile": "450ms",
+  "99th percentile": "650ms"
+ },
+ "draws_in_last_10s": 76,
+ "crashes": 0,
+ "crash_head": []
+}

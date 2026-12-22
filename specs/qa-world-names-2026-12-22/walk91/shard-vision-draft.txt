@@ -1,0 +1,91 @@
+all1/01-Acrab.jpg OVERLAP=no; TEXT_ON_TEXT=none; TEXT_ON_LINE=none; BIG=Castor
+all1/02-Adhara.jpg OVERLAP=no; TEXT_ON_TEXT=none; TEXT_ON_LINE=none; BIG=Acrab
+all1/03-Alcyone.jpg OVERLAP=yes; TEXT_ON_TEXT=Alcyone and Aldebaran; TEXT_ON_LINE=none; BIG=Alcyone
+all1/04-Aldebaran.jpg OVERLAP=no; TEXT_ON_TEXT=none; TEXT_ON_LINE=Aldebaran; BIG=Aldebaran
+all1/05-Alderamin.jpg OVERLAP=no; TEXT_ON_TEXT=none; TEXT_ON_LINE=none; BIG=Alderamin
+all1/06-Algenib.jpg OVERLAP=no; TEXT_ON_TEXT=none; TEXT_ON_LINE=none; BIG=Algenib
+all1/07-Algieba.jpg OVERLAP=no; TEXT_ON_TEXT=none; TEXT_ON_LINE=none; BIG=Algieba
+all1/08-Algol.jpg OVERLAP=no; TEXT_ON_TEXT=none; TEXT_ON_LINE=none; BIG=Algol
+all1/09-Alhena.jpg OVERLAP=no; TEXT_ON_TEXT=none; TEXT_ON_LINE=Alhena; BIG=Alhena
+all1/10-Alioth.jpg OVERLAP=no; TEXT_ON_TEXT=none; TEXT_ON_LINE=Alioth; BIG=Alioth
+all1/11-Aljanah.jpg OVERLAP=no; TEXT_ON_TEXT=none; TEXT_ON_LINE=Aljanah; BIG=Aljanah
+all1/12-Alkaid.jpg OVERLAP=no; TEXT_ON_TEXT=none; TEXT_ON_LINE=none; BIG=Alkaid
+all1/13-Almach.jpg OVERLAP=no; TEXT_ON_TEXT=none; TEXT_ON_LINE=Almach; BIG=Almach
+all1/14-Alnilam.jpg OVERLAP=no; TEXT_ON_TEXT=none; TEXT_ON_LINE=Alnilam; BIG=Alnilam
+all1/15-Alnitak.jpg OVERLAP=no; TEXT_ON_TEXT=none; TEXT_ON_LINE=Alnitak; BIG=Alnitak
+all1/16-Alphard.jpg OVERLAP=no; TEXT_ON_TEXT=none; TEXT_ON_LINE=none; BIG=Alphard
+all1/17-Alphecca.jpg OVERLAP=yes; TEXT_ON_TEXT=Alphecca and Venus; TEXT_ON_LINE=none; BIG=Alphecca
+all1/18-Alpheratz.jpg OVERLAP=no; TEXT_ON_TEXT=none; TEXT_ON_LINE=none; BIG=Alpheratz
+all1/19-Altair.jpg OVERLAP=no; TEXT_ON_TEXT=none; TEXT_ON_LINE=Alpheratz; BIG=Altair
+all1/20-Antares.jpg OVERLAP=no; TEXT_ON_TEXT=none; TEXT_ON_LINE=Antares; BIG=Antares
+all1/21-Arcturus.jpg OVERLAP=no; TEXT_ON_TEXT=none; TEXT_ON_LINE=Arcturus; BIG=Arcturus
+all1/22-Bellatrix.jpg OVERLAP=no; TEXT_ON_TEXT=none; TEXT_ON_LINE=none; BIG=Bellatrix
+all1/23-Betelgeuse.jpg OVERLAP=no; TEXT_ON_TEXT=none; TEXT_ON_LINE=none; BIG=Betelgeuse
+all1/24-Capella.jpg OVERLAP=no; TEXT_ON_TEXT=none; TEXT_ON_LINE=Capella; BIG=Capella
+all1/25-Caph.jpg OVERLAP=no; TEXT_ON_TEXT=none; TEXT_ON_LINE=Caph; BIG=Caph
+all1/26-Cassiopeia.jpg OVERLAP=no; TEXT_ON_TEXT=none; TEXT_ON_LINE=none; BIG=Schedar
+all1/27-Castor.jpg OVERLAP=yes; TEXT_ON_TEXT=Castor and the Twins; TEXT_ON_LINE=none; BIG=Castor
+all1/28-Cor-Caroli.jpg OVERLAP=no; TEXT_ON_TEXT=none; TEXT_ON_LINE=none; BIG=Cor Caroli
+all1/29-Deneb.jpg OVERLAP=no; TEXT_ON_TEXT=none; TEXT_ON_LINE=Deneb; BIG=Deneb
+all1/30-Denebola.jpg OVERLAP=no; TEXT_ON_TEXT=none; TEXT_ON_LINE=none; BIG=Denebola
+all1/31-Diphda.jpg OVERLAP=no; TEXT_ON_TEXT=none; TEXT_ON_LINE=none; BIG=Denebola
+all1/32-Dschubba.jpg OVERLAP=no; TEXT_ON_TEXT=none; TEXT_ON_LINE=none; BIG=Diphda
+all1/33-Dubhe.jpg OVERLAP=no; TEXT_ON_TEXT=none; TEXT_ON_LINE=Dubhe; BIG=Dubhe
+all1/34-Elnath.jpg OVERLAP=no; TEXT_ON_TEXT=none; TEXT_ON_LINE=none; BIG=Elnath
+all1/35-Eltanin.jpg OVERLAP=no; TEXT_ON_TEXT=none; TEXT_ON_LINE=none; BIG=Eltanin
+all1/36-Enif.jpg OVERLAP=no; TEXT_ON_TEXT=none; TEXT_ON_LINE=none; BIG=Enif
+all1/37-Fawaris.jpg OVERLAP=no; TEXT_ON_TEXT=none; TEXT_ON_LINE=Fawaris; BIG=Fawaris
+all1/38-Fomalhaut.jpg OVERLAP=no; TEXT_ON_TEXT=none; TEXT_ON_LINE=none; BIG=Fomalhaut
+all1/39-Hamal.jpg OVERLAP=no; TEXT_ON_TEXT=none; TEXT_ON_LINE=Hamal; BIG=Hamal
+all1/40-Izar.jpg OVERLAP=no; TEXT_ON_TEXT=none; TEXT_ON_LINE=none; BIG=Izar
+all1/41-Jupiter.jpg OVERLAP=no; TEXT_ON_TEXT=none; TEXT_ON_LINE=Jupiter; BIG=Jupiter
+all1/42-Kochab.jpg OVERLAP=no; TEXT_ON_TEXT=none; TEXT_ON_LINE=Kochab; BIG=Kochab
+all1/43-Kornephoros.jpg OVERLAP=no; TEXT_ON_TEXT=none; TEXT_ON_LINE=Kornephoros; BIG=Kornephoros
+all1/44-Markab.jpg OVERLAP=no; TEXT_ON_TEXT=none; TEXT_ON_LINE=none; BIG=Markab
+all1/45-Mars.jpg OVERLAP=yes; TEXT_ON_TEXT=Mars and Regulus; TEXT_ON_LINE=none; BIG=Mars
+all1/46-Mebsuta.jpg OVERLAP=no; TEXT_ON_TEXT=none; TEXT_ON_LINE=Mebsuta; BIG=Mebsuta
+all1/47-Megrez.jpg OVERLAP=yes; TEXT_ON_TEXT=Megrez and the Plough; TEXT_ON_LINE=none; BIG=Megrez
+all1/48-Menkalinan.jpg OVERLAP=no; TEXT_ON_TEXT=none; TEXT_ON_LINE=none; BIG=Menkalinan
+all1/49-Menkar.jpg OVERLAP=no; TEXT_ON_TEXT=none; TEXT_ON_LINE=none; BIG=Menkar
+all1/50-Merak.jpg OVERLAP=no; TEXT_ON_TEXT=none; TEXT_ON_LINE=none; BIG=Merak
+all1/51-Mercury.jpg OVERLAP=no; TEXT_ON_TEXT=none; TEXT_ON_LINE=Mercury; BIG=Mercury
+all1/52-Mintaka.jpg OVERLAP=no; TEXT_ON_TEXT=none; TEXT_ON_LINE=Mercury; BIG=Mercury
+all1/53-Mirach.jpg OVERLAP=no; TEXT_ON_TEXT=none; TEXT_ON_LINE=none; BIG=Mirach
+all1/54-Mirfak.jpg OVERLAP=no; TEXT_ON_TEXT=none; TEXT_ON_LINE=none; BIG=Mirfak
+all1/55-Mirzam.jpg OVERLAP=no; TEXT_ON_TEXT=none; TEXT_ON_LINE=Mirzam; BIG=Mirzam
+all1/56-Mizar.jpg OVERLAP=yes; TEXT_ON_TEXT=Mizar and Dubhe; TEXT_ON_LINE=none; BIG=Mizar
+all1/57-Nunki.jpg OVERLAP=no; TEXT_ON_TEXT=none; TEXT_ON_LINE=none; BIG=Nunki
+all1/58-Orion-the-hunter.jpg OVERLAP=no; TEXT_ON_TEXT=none; TEXT_ON_LINE=none; BIG=Nunki
+all1/59-Phecda.jpg OVERLAP=no; TEXT_ON_TEXT=none; TEXT_ON_LINE=Phecda; BIG=Phecda
+all1/60-Pherkad.jpg OVERLAP=no; TEXT_ON_TEXT=none; TEXT_ON_LINE=none; BIG=Pherkad
+all1/61-Pole-Star.jpg OVERLAP=no; TEXT_ON_TEXT=none; TEXT_ON_LINE=Pole Star; BIG=Pole Star
+all1/62-Pollux.jpg OVERLAP=no; TEXT_ON_TEXT=none; TEXT_ON_LINE=Pollux; BIG=Pollux
+all1/63-Procyon.jpg OVERLAP=no; TEXT_ON_TEXT=none; TEXT_ON_LINE=Procyon; BIG=Procyon
+all1/64-Rasalhague.jpg OVERLAP=no; TEXT_ON_TEXT=none; TEXT_ON_LINE=Rasalhague; BIG=Rasalhague
+all1/65-Rastaban.jpg OVERLAP=no; TEXT_ON_TEXT=none; TEXT_ON_LINE=none; BIG=Rastaban
+all1/66-Regulus.jpg OVERLAP=no; TEXT_ON_TEXT=none; TEXT_ON_LINE=Regulus; BIG=Regulus
+all1/67-Rigel.jpg OVERLAP=no; TEXT_ON_TEXT=none; TEXT_ON_LINE=none; BIG=Rigel
+all1/68-Ruchbah.jpg OVERLAP=no; TEXT_ON_TEXT=none; TEXT_ON_LINE=none; BIG=Ruchbah
+all1/69-Sabik.jpg OVERLAP=no; TEXT_ON_TEXT=none; TEXT_ON_LINE=none; BIG=Sabik
+all1/70-Sadr.jpg OVERLAP=no; TEXT_ON_TEXT=none; TEXT_ON_LINE=none; BIG=Sadr
+all1/71-Saiph.jpg OVERLAP=no; TEXT_ON_TEXT=none; TEXT_ON_LINE=Beteigeuse; BIG=Saiph
+all1/72-Saturn.jpg OVERLAP=no; TEXT_ON_TEXT=none; TEXT_ON_LINE=none; BIG=Saturn
+all1/73-Scheat.jpg OVERLAP=no; TEXT_ON_TEXT=none; TEXT_ON_LINE=none; BIG=Scheat
+all1/74-Schedar.jpg OVERLAP=no; TEXT_ON_TEXT=none; TEXT_ON_LINE=none; BIG=Schedar
+all1/75-Segin.jpg OVERLAP=no; TEXT_ON_TEXT=none; TEXT_ON_LINE=none; BIG=Segin
+all1/76-Sirius.jpg OVERLAP=no; TEXT_ON_TEXT=none; TEXT_ON_LINE=none; BIG=Sirius
+all1/77-Spica.jpg OVERLAP=no; TEXT_ON_TEXT=none; TEXT_ON_LINE=Spica; BIG=Spica
+all1/78-Sulafat.jpg OVERLAP=no; TEXT_ON_TEXT=none; TEXT_ON_LINE=none; BIG=Sulafat
+all1/79-Tarazed.jpg OVERLAP=no; TEXT_ON_TEXT=none; TEXT_ON_LINE=Sulafat; BIG=Tarazed
+all1/80-The-Moon.jpg OVERLAP=no; TEXT_ON_TEXT=none; TEXT_ON_LINE=none; BIG=The Moon
+all1/81-Unukalhai.jpg OVERLAP=no; TEXT_ON_TEXT=none; TEXT_ON_LINE=none; BIG=The Moon
+all1/82-Vega.jpg OVERLAP=no; TEXT_ON_TEXT=none; TEXT_ON_LINE=Vega; BIG=Vega
+all1/83-Venus.jpg OVERLAP=no; TEXT_ON_TEXT=none; TEXT_ON_LINE=Venus; BIG=Venus
+all1/84-Vindemiatrix.jpg OVERLAP=no; TEXT_ON_TEXT=none; TEXT_ON_LINE=none; BIG=Vindemiatrix
+all1/85-Wezen.jpg OVERLAP=no; TEXT_ON_TEXT=none; TEXT_ON_LINE=Wezen; BIG=Wezen
+all1/86-Zosma.jpg OVERLAP=no; TEXT_ON_TEXT=Zosma and Regulus; TEXT_ON_LINE=none; BIG=Zosma
+all1/87-Zubeneschamali.jpg OVERLAP=no; TEXT_ON_TEXT=none; TEXT_ON_LINE=Zubeneshamali; BIG=Zubeneshamali
+all1/88-the-Lion.jpg OVERLAP=yes; TEXT_ON_TEXT=Regulus and the Lion; TEXT_ON_LINE=none; BIG=Regulus
+all1/89-the-Plough.jpg OVERLAP=yes; TEXT_ON_TEXT=Dubhe and the Plough; TEXT_ON_LINE=none; BIG=Dubhe
+all1/90-the-Swan.jpg OVERLAP=no; TEXT_ON_TEXT=none; TEXT_ON_LINE=none; BIG=Deneb
+all1/91-the-Twins.jpg OVERLAP=no; TEXT_ON_TEXT=none; TEXT_ON_LINE=none; BIG=Pollux
